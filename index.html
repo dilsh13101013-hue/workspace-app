@@ -8,16 +8,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="My Workspace" />
   <meta name="theme-color" id="theme-color-meta" content="#f5f1e6" />
-  <title>My Workspace — 統合執筆・学習ワークスペース</title>
+  <title>My Workspace — 安全設計・統合ワークスペース</title>
 
   <!-- ホーム画面・タブ用 SVG アイコン -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23b45309'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23b45309'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%2315803d'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%2315803d'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="manifest" id="pwa-manifest" />
 
   <style>
     /* =====================================================================
-       1. テーマ変数（完全不透明・高コントラスト設計）
+       1. テーマ変数（完全不透明・高コントラスト・生成り紙風デフォルト）
        ===================================================================== */
     :root,
     html[data-theme="paper"] {
@@ -34,10 +34,12 @@
       --accent: #a84a20;
       --accent-soft: #f2e0d4;
       --accent-text: #8c3b17;
-      --danger: #c53030;
+      --danger: #b91c1c;
       --danger-soft: #fde8e8;
-      --ok: #15803d;
       --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
       --shadow: 0 10px 28px rgba(43, 38, 35, 0.16);
     }
 
@@ -57,8 +59,10 @@
       --accent-text: #1d4ed8;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --ok: #16a34a;
       --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --ok: #16a34a;
+      --ok-soft: #dcfce7;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
     }
 
@@ -78,8 +82,10 @@
       --accent-text: #93c5fd;
       --danger: #f87171;
       --danger-soft: #3b1c1c;
-      --ok: #4ade80;
       --warn: #fbbf24;
+      --warn-soft: #3b2f14;
+      --ok: #4ade80;
+      --ok-soft: #163322;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
@@ -135,6 +141,10 @@
       background: transparent;
       padding: 0;
     }
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -143,7 +153,7 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       3. ヘッダー（通常flex子要素・不透明スペーサー付き・backdrop-filter完全無効）
+       3. ヘッダー・バナー類（不透明・backdrop-filter完全無効）
        ===================================================================== */
     .ios-top-spacer {
       width: 100%;
@@ -153,9 +163,7 @@
       display: none;
     }
     @media (max-width: 767px) {
-      .ios-top-spacer {
-        display: block;
-      }
+      .ios-top-spacer { display: block; }
     }
 
     .app-header {
@@ -260,7 +268,7 @@
       gap: 5px;
       white-space: nowrap;
     }
-    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
 
     .btn-outline {
       background-color: var(--bg-surface);
@@ -275,8 +283,21 @@
       gap: 4px;
       white-space: nowrap;
     }
-    .btn-outline:hover { background-color: var(--bg-hover); }
+    .btn-outline:hover:not(:disabled) { background-color: var(--bg-hover); }
     .btn-outline.active { background-color: var(--bg-active); color: var(--accent-text); border-color: var(--accent); }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
 
     .sync-pill {
       display: inline-flex;
@@ -310,30 +331,72 @@
       50% { opacity: 0.35; }
     }
 
-    /* エラー・警告バナー */
-    .alert-banner {
+    /* 未送信ファイル警告バナー */
+    .unsynced-banner {
+      background-color: var(--warn-soft);
+      color: var(--warn);
+      border-bottom: 1px solid var(--warn);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      z-index: 26;
+    }
+
+    /* 保存・同期・移動エラーバナー（常時表示・閉じるまで残る） */
+    .error-banner {
       background-color: var(--danger-soft);
       color: var(--danger);
       border-bottom: 1px solid var(--danger);
-      padding: 8px 14px;
+      padding: 8px 12px;
       font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
       flex-shrink: 0;
-      z-index: 25;
+      z-index: 27;
     }
-    .alert-banner-actions {
+    .banner-actions {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
+    .banner-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* 安全移動プログレスバー */
+    .progress-banner {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border-bottom: 1px solid var(--accent);
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 28;
+    }
 
     /* =====================================================================
-       4. メイン領域・サイドバー・ドロワー
+       4. メイン領域・サイドバー・ツリー・状態バッジ
        ===================================================================== */
     .app-main {
       flex: 1;
@@ -361,7 +424,7 @@
     }
 
     .sidebar {
-      width: 296px;
+      width: 300px;
       max-width: 86vw;
       background-color: var(--bg-sidebar);
       border-right: 1px solid var(--border);
@@ -379,13 +442,11 @@
         bottom: 0;
         left: 0;
         padding-top: var(--header-top-spacer);
-        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
         transform: translateX(-100%);
         box-shadow: var(--shadow);
       }
-      .sidebar.open {
-        transform: translateX(0);
-      }
+      .sidebar.open { transform: translateX(0); }
       .pc-only { display: none !important; }
     }
     @media (min-width: 768px) {
@@ -406,14 +467,27 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
     }
-
     .sidebar-actions .btn-outline {
-      padding: 6px 8px;
+      padding: 6px 7px;
       font-size: 11px;
       flex: 1;
       justify-content: center;
+    }
+
+    .sidebar-footer {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-sidebar);
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sidebar-footer .btn-outline {
+      flex: 1;
+      justify-content: center;
+      font-size: 11px;
+      padding: 7px 8px;
     }
 
     .search-box {
@@ -459,7 +533,7 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 6px 6px 24px;
+      padding: 6px 6px 18px;
     }
 
     .tree-row {
@@ -473,7 +547,6 @@
       user-select: none;
       border-top: 2px solid transparent;
       border-bottom: 2px solid transparent;
-      transition: background-color 0.12s ease;
     }
     .tree-row:hover { background-color: var(--bg-hover); }
     .tree-row.active {
@@ -502,6 +575,33 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+
+    /* ファイルごとの同期状態ドット ＆ バッジ */
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.synced { background-color: var(--ok); }
+    .status-dot.unsynced, .status-dot.local-only { background-color: var(--warn); }
+    .status-dot.error { background-color: var(--danger); }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-badge.synced { background-color: var(--ok-soft); color: var(--ok); }
+    .status-badge.unsynced, .status-badge.local-only { background-color: var(--warn-soft); color: var(--warn); }
+    .status-badge.error { background-color: var(--danger-soft); color: var(--danger); }
+    .status-badge.loading { background-color: var(--accent-soft); color: var(--accent-text); }
 
     .tree-row-btns {
       display: flex;
@@ -538,10 +638,9 @@
       align-items: center;
       justify-content: center;
     }
-    .reorder-btn:active { background-color: var(--accent); color: #ffffff; }
 
     /* =====================================================================
-       5. エディタ ＆ ライブプレビュー
+       5. エディタ ＆ ライブプレビュー ＆ ロードガード
        ===================================================================== */
     .workspace-body {
       flex: 1;
@@ -578,13 +677,6 @@
       font-weight: 600;
       color: var(--text-main);
     }
-    .unsaved-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--warn);
-      flex-shrink: 0;
-    }
 
     .editor-split {
       flex: 1;
@@ -600,7 +692,23 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
+      position: relative;
       background-color: var(--bg-surface);
+    }
+
+    .editor-loading-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: var(--bg-surface);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
     }
 
     #editor-textarea {
@@ -623,7 +731,6 @@
       #editor-textarea { padding: 26px 36px 40px; }
     }
 
-    /* 右プレビューペイン */
     .preview-pane {
       width: 45%;
       min-width: 300px;
@@ -756,15 +863,11 @@
       color: var(--accent-text);
     }
     @media (min-width: 768px) {
-      .qt-btn {
-        height: 34px;
-        font-size: 12px;
-      }
+      .qt-btn { height: 34px; font-size: 12px; }
     }
 
-    /* 一番下のステータスバー（角丸・ホームバーを避けるクッション領域） */
     .stats-bar {
-      padding: 7px 18px max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+      padding: 7px 18px max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
       border-top: 1px solid var(--border);
       background-color: var(--bg-sidebar);
       color: var(--text-muted);
@@ -777,9 +880,7 @@
     }
     .stats-bar strong { color: var(--text-main); }
     @media (min-width: 768px) {
-      .stats-bar {
-        padding: 6px 18px;
-      }
+      .stats-bar { padding: 6px 18px; }
     }
 
     /* =====================================================================
@@ -877,21 +978,21 @@
     .bm-link:hover { text-decoration: underline; }
 
     /* =====================================================================
-       8. モーダル・コンテキストメニュー・トースト
+       8. モーダル・ログ・競合比較・コンテキストメニュー・トースト
        ===================================================================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.48);
+      background-color: rgba(0, 0, 0, 0.5);
       z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       max-height: 88dvh;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -924,6 +1025,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .field label {
@@ -964,10 +1066,64 @@
     .move-folder-item:hover { background-color: var(--bg-hover); }
     .move-folder-item.current { background-color: var(--bg-active); color: var(--accent-text); font-weight: 700; }
 
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .compare-card {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .compare-preview {
+      margin-top: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      max-height: 110px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .log-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-sidebar);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .log-item.error { border-color: var(--danger); background-color: var(--danger-soft); }
+    .log-item.ok { border-color: var(--ok); }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.2s ease;
+    }
+
     .context-menu {
       position: fixed;
       z-index: 70;
-      min-width: 180px;
+      min-width: 185px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -994,7 +1150,7 @@
     #toast-container {
       position: fixed;
       right: 14px;
-      bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(108px + env(safe-area-inset-bottom, 0px));
       z-index: 80;
       display: flex;
       flex-direction: column;
@@ -1002,9 +1158,7 @@
       pointer-events: none;
       max-width: calc(100vw - 28px);
     }
-    @media (min-width: 768px) {
-      #toast-container { bottom: 24px; }
-    }
+    @media (min-width: 768px) { #toast-container { bottom: 24px; } }
     .toast {
       padding: 10px 14px;
       border-radius: 10px;
@@ -1022,12 +1176,10 @@
 </head>
 <body>
 
-  <!-- iPhone上部ぼやけ回避用・不透明スペーサー（設定モーダルで 0px / 24px / 44px 切替） -->
+  <!-- iPhone上部ぼやけ回避用・不透明スペーサー -->
   <div id="ios-top-spacer" class="ios-top-spacer"></div>
 
-  <!-- =====================================================================
-       トップヘッダー（通常のflex子要素・不透明・ぼかし無効）
-       ===================================================================== -->
+  <!-- トップヘッダー -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-left">
@@ -1055,41 +1207,54 @@
           <span id="sync-text" class="sync-text">ローカル</span>
         </button>
 
-        <button id="btn-pull-sync" class="icon-btn hidden" onclick="handleManualSyncClick()" title="GitHubから最新を強制再取得">
+        <button id="btn-pull-sync" class="icon-btn hidden" onclick="syncFromGitHub()" title="GitHubと安全同期（未送信データは保護されます）">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
         </button>
 
-        <button id="btn-header-save" class="btn-primary" onclick="saveCurrentFile()" title="保存 (Cmd+S / Ctrl+S)">
+        <button id="btn-header-save" class="btn-primary" onclick="saveCurrentFile()" title="GitHubへ保存 (Cmd+S / Ctrl+S)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           <span>保存</span>
         </button>
 
-        <button class="icon-btn" onclick="openSettingsModal()" title="設定・外観">
+        <button class="icon-btn" onclick="openSettingsModal()" title="設定・バックアップ・通信ログ">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 同期エラー・競合（409/422）通知バナー -->
-  <div id="error-banner" class="alert-banner hidden">
-    <span id="error-banner-text"></span>
-    <div class="alert-banner-actions">
-      <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="handleManualSyncClick()">今すぐ同期</button>
-      <button class="icon-btn" style="width:26px;height:26px;color:inherit;" onclick="hideErrorBanner()">✕</button>
+  <!-- 安全移動プログレスバナー -->
+  <div id="progress-banner" class="progress-banner hidden">
+    <span id="progress-banner-text">処理中...</span>
+  </div>
+
+  <!-- 未送信ファイル警告バナー -->
+  <div id="unsynced-banner" class="unsynced-banner hidden">
+    <span id="unsynced-banner-text">⚠ 未送信のデータがあります</span>
+    <div class="banner-actions">
+      <button class="banner-btn" onclick="pushAllUnsynced()">未送信をまとめて送信</button>
+      <button class="banner-btn" onclick="openUnsyncedListModal()">一覧を見る</button>
     </div>
   </div>
 
-  <!-- =====================================================================
-       メインコンテンツ
-       ===================================================================== -->
+  <!-- 保存・同期・移動エラーバナー（常時表示） -->
+  <div id="error-banner" class="error-banner hidden">
+    <span id="error-banner-text"></span>
+    <div class="banner-actions">
+      <button id="error-retry-btn" class="banner-btn" onclick="retryLastFailedAction()">再試行</button>
+      <button class="banner-btn" onclick="openLogsModal()">通信ログを見る</button>
+      <button class="icon-btn" style="width:24px;height:24px;color:inherit;" onclick="hideErrorBanner()" title="閉じる">✕</button>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
   <main class="app-main">
 
     <!-- モード1：執筆・階層ノート -->
     <section id="mode-editor" class="mode-section">
       <div id="drawer-backdrop" class="drawer-backdrop hidden mobile-only" onclick="toggleMobileDrawer(false)"></div>
 
-      <!-- 左サイドバー：階層ツリー -->
+      <!-- 左サイドバー -->
       <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
           <div class="sidebar-actions">
@@ -1111,6 +1276,12 @@
         </div>
 
         <div id="tree-container" class="tree-scroll"></div>
+
+        <!-- サイドバー下部：バックアップ ＆ 通信ログ -->
+        <div class="sidebar-footer">
+          <button class="btn-outline" onclick="openBackupModal()">📦 バックアップ</button>
+          <button class="btn-outline" onclick="openLogsModal()">📋 通信ログ</button>
+        </div>
       </aside>
 
       <!-- 中央・右：エディタ ＆ ライブプレビュー -->
@@ -1118,17 +1289,21 @@
         <div class="file-bar">
           <div class="file-path-wrap">
             <span id="current-file-path" class="file-path-text">ファイル未選択</span>
-            <span id="unsaved-dot" class="unsaved-dot hidden" title="未保存の変更があります"></span>
+            <span id="current-file-badge" class="status-badge hidden"></span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button id="btn-move-current" class="btn-outline" onclick="openMoveModal(state.currentFile)" title="別フォルダへ移動">移動</button>
+            <button id="btn-move-current" class="btn-outline" onclick="openMoveModal(state.currentFile)" title="別フォルダへ安全移動">移動</button>
             <button id="btn-toggle-preview" class="btn-outline" onclick="togglePreview()">プレビュー</button>
           </div>
         </div>
 
         <div class="editor-split">
-          <!-- エディタ本体 -->
+          <!-- エディタ本体（Load Guard付き） -->
           <div class="editor-pane">
+            <div id="editor-loading" class="editor-loading-overlay hidden">
+              <div>GitHubから読み込み中...</div>
+              <div style="font-size:11px;font-weight:400;">読み込み完了まで編集・保存は安全のためロックされています</div>
+            </div>
             <textarea id="editor-textarea" placeholder="ここから執筆・メモを始められます..." oninput="handleEditorInput()"></textarea>
           </div>
 
@@ -1150,18 +1325,18 @@
           </div>
         </div>
 
-        <!-- 上段：タップ操作する入力補助ツールバー（重複する保存ボタンは除外・押しやすい高さ40px） -->
+        <!-- 上段：タップ操作する入力補助ツールバー -->
         <div class="quick-toolbar" role="toolbar" aria-label="入力補助ツールバー">
           <button class="qt-btn" onclick="insertSnippet('「','」')">「」</button>
           <button class="qt-btn" onclick="insertSnippet('『','』')">『』</button>
           <button class="qt-btn" onclick="insertSnippet('……','')">……</button>
-          <button class="qt-btn" onclick="insertSnippet('——','')">——</button>
+          <button class="qt-btn" onclick="insertSnippet('──','')">──</button>
           <button class="qt-btn" onclick="insertRuby()">ルビ</button>
           <button class="qt-btn" onclick="insertSnippet('《《','》》','強調')">傍点</button>
           <button class="qt-btn" onclick="toggleVerticalQuick()">縦書き</button>
         </div>
 
-        <!-- 最下段：見るだけのステータスバー（画面の角丸・ホームバーを避けるクッション） -->
+        <!-- 最下段：見るだけのステータスバー -->
         <div class="stats-bar">
           <div>
             文字数: <strong id="stat-chars">0</strong>
@@ -1181,6 +1356,7 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input id="archive-search" type="text" placeholder="タイトル・URL・タグ・メモを検索..." oninput="renderArchive()" />
             </div>
+            <span id="bookmarks-badge" class="status-badge hidden"></span>
             <button class="btn-primary" onclick="openBookmarkModal()">＋ 記事を追加</button>
           </div>
           <div id="archive-tags" class="tag-bar"></div>
@@ -1199,7 +1375,7 @@
        モーダル群
        ===================================================================== -->
 
-  <!-- 設定 ＆ 外観モーダル -->
+  <!-- 設定・外観・GitHub同期モーダル -->
   <div id="modal-settings" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-settings')">
     <div class="modal-box">
       <div class="modal-head">
@@ -1233,12 +1409,14 @@
             <button class="btn-outline" style="justify-content:center;" data-spacer-opt="24" onclick="setTopSpacer(24)">広め (24px)</button>
             <button class="btn-outline" style="justify-content:center;" data-spacer-opt="44" onclick="setTopSpacer(44)">最大 (44px)</button>
           </div>
-          <div class="help-text">※スマホ画面上部のボタンがiOSのぼかし領域に掛かる場合は「広め」または「最大」を選ぶとクッキリ表示されます。</div>
         </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
 
-        <div style="font-weight:700;font-size:13px;">GitHub Privateリポジトリ同期</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;font-size:13px;">GitHub Privateリポジトリ同期</span>
+          <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="closeModal('modal-settings');openBackupModal();">📦 バックアップ</button>
+        </div>
         <div class="field">
           <label>GitHub ユーザー名</label>
           <input id="cfg-owner" type="text" placeholder="例: your-github-id" />
@@ -1249,8 +1427,8 @@
             <input id="cfg-repo" type="text" placeholder="例: my-workspace-data" />
           </div>
           <div class="field">
-            <label>ブランチ</label>
-            <input id="cfg-branch" type="text" value="main" />
+            <label>ブランチ（空欄で自動検出）</label>
+            <input id="cfg-branch" type="text" placeholder="main" />
           </div>
         </div>
         <div class="field">
@@ -1263,8 +1441,118 @@
         <button class="btn-outline" onclick="clearGitHubConfig()">設定をクリア</button>
         <div style="display:flex;gap:8px;">
           <button class="btn-outline" onclick="closeModal('modal-settings')">閉じる</button>
-          <button class="btn-primary" onclick="saveSettingsAndConnect()">接続テスト＆同期</button>
+          <button class="btn-primary" onclick="saveSettingsAndConnect()">接続テスト＆安全同期</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 競合解決モーダル（Conflict Resolution） -->
+  <div id="modal-conflict" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-head" style="color:var(--warn);">
+        <span>⚠ 同期競合の解決</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-conflict')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="conflict-path" style="font-weight:700;word-break:break-all;"></div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+          このファイルは別端末（またはGitHub上）で更新されており、端末内の未送信編集と内容が競合しています。どちらを残すか選んでください。
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div style="font-weight:700;">📱 この端末（ローカル版）</div>
+            <div id="conflict-local-meta" style="font-size:11px;color:var(--text-muted);margin-top:2px;"></div>
+            <div id="conflict-local-preview" class="compare-preview"></div>
+          </div>
+          <div class="compare-card">
+            <div style="font-weight:700;">☁️ GitHub（最新版）</div>
+            <div id="conflict-remote-meta" style="font-size:11px;color:var(--text-muted);margin-top:2px;"></div>
+            <div id="conflict-remote-preview" class="compare-preview"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <button class="btn-primary" style="justify-content:center;padding:9px;" onclick="resolveConflict('backup-local')">
+            1. ローカル版を別名で退避してGitHub版を読み込む（最も安全）
+          </button>
+          <button class="btn-outline" style="justify-content:center;padding:8px;" onclick="resolveConflict('force-local')">
+            2. ローカル版でGitHubを上書きする
+          </button>
+          <button class="btn-outline" style="justify-content:center;padding:8px;color:var(--danger);" onclick="resolveConflict('use-remote')">
+            3. GitHubの最新版でローカルを上書きする（ローカル変更を破棄）
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 未送信ファイル一覧モーダル -->
+  <div id="modal-unsynced" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-unsynced')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>未送信・エラーのファイル一覧</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-unsynced')">✕</button>
+      </div>
+      <div id="unsynced-list-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-unsynced')">閉じる</button>
+        <button class="btn-primary" onclick="closeModal('modal-unsynced');pushAllUnsynced();">まとめて送信</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- バックアップ・復元モーダル -->
+  <div id="modal-backup" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-backup')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>📦 一括バックアップ ＆ 復元</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-backup')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+          同期済みファイル・未送信ファイル・記事アーカイブ・並び順をすべてまとめて手元に保存できます。
+        </div>
+
+        <div id="backup-progress-wrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
+          <div id="backup-progress-text" style="font-size:12px;font-weight:600;">未読込ファイルを取得中...</div>
+          <div class="progress-bar-wrap"><div id="backup-progress-fill" class="progress-bar-fill"></div></div>
+        </div>
+
+        <button class="btn-primary" style="justify-content:center;padding:10px;" onclick="exportFullBackupJson(false)">
+          ⬇ 全データ一括バックアップ (JSONダウンロード)
+        </button>
+        <button class="btn-outline" style="justify-content:center;padding:9px;" onclick="exportFullBackupJson(true)">
+          📋 全データJSONをクリップボードにコピー（iPhone向け）
+        </button>
+        <button class="btn-outline" style="justify-content:center;padding:9px;" onclick="exportAllMarkdown()">
+          📝 全ノート一括書き出し (1つのMarkdownファイル)
+        </button>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+        <div class="field">
+          <label>バックアップから復元 (JSON読込)</label>
+          <input id="backup-import-file" type="file" accept=".json,application/json" onchange="handleBackupFileSelected(event)" />
+          <div class="help-text">※読み込んだファイルは安全のため「未送信」として端末内に取り込まれます。既存の新しい未送信編集は自動上書きされません。</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-backup')">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通信ログモーダル -->
+  <div id="modal-logs" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-logs')">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <span>📋 通信・操作ログ（最新40件）</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-logs')">✕</button>
+      </div>
+      <div id="logs-body" class="modal-body" style="gap:8px;"></div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn-outline" onclick="clearLogs()">ログを消去</button>
+        <button class="btn-outline" onclick="closeModal('modal-logs')">閉じる</button>
       </div>
     </div>
   </div>
@@ -1297,7 +1585,7 @@
   <div id="modal-rename" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-rename')">
     <div class="modal-box" style="max-width:360px;">
       <div class="modal-head">
-        <span>名前を変更</span>
+        <span>名前を変更（安全2段階処理）</span>
         <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-rename')">✕</button>
       </div>
       <div class="modal-body">
@@ -1317,11 +1605,11 @@
   <div id="modal-move" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-move')">
     <div class="modal-box" style="max-width:380px;">
       <div class="modal-head">
-        <span>別フォルダへ移動</span>
+        <span>別フォルダへ安全移動</span>
         <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-move')">✕</button>
       </div>
       <div class="modal-body">
-        <div id="move-target-label" style="font-size:12px;color:var(--text-muted);"></div>
+        <div id="move-target-label" style="font-size:12px;color:var(--text-muted);word-break:break-all;"></div>
         <div id="move-folder-list" style="display:flex;flex-direction:column;gap:2px;max-height:52dvh;overflow-y:auto;"></div>
       </div>
       <div class="modal-foot">
@@ -1373,19 +1661,19 @@
     </div>
   </div>
 
-  <!-- 汎用確認モーダル -->
+  <!-- 汎用確認モーダル（Shrink Guard・削除・復元確認など） -->
   <div id="modal-confirm" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-confirm')">
-    <div class="modal-box" style="max-width:340px;">
+    <div class="modal-box" style="max-width:380px;">
       <div class="modal-head">
         <span id="confirm-title">確認</span>
         <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-confirm')">✕</button>
       </div>
       <div class="modal-body">
-        <p id="confirm-msg" style="margin:0;line-height:1.6;color:var(--text-muted);"></p>
+        <p id="confirm-msg" style="margin:0;line-height:1.6;white-space:pre-wrap;color:var(--text-main);"></p>
       </div>
       <div class="modal-foot">
         <button class="btn-outline" onclick="closeModal('modal-confirm')">キャンセル</button>
-        <button id="confirm-ok" class="btn-primary" style="background-color:var(--danger);">実行する</button>
+        <button id="confirm-ok" class="btn-danger">実行する</button>
       </div>
     </div>
   </div>
@@ -1397,7 +1685,7 @@
        1. PWA Manifest 動的生成
        ========================================================================= */
     (function setupManifest() {
-      const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23b45309'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+      const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%2315803d'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
       const manifest = {
         name: "My Workspace",
         short_name: "My Workspace",
@@ -1420,9 +1708,11 @@
       CONFIG: "mw_github_config",
       FILES: "mw_local_files",
       BOOKMARKS: "mw_local_bookmarks",
+      BOOKMARKS_META: "mw_bookmarks_meta",
       ORDER: "mw_workspace_order",
       PREFS: "mw_appearance_prefs",
-      FOLDERS: "mw_open_folders"
+      FOLDERS: "mw_open_folders",
+      LOGS: "mw_op_logs"
     };
 
     const ORDER_FILE_PATH = ".workspace-order.json";
@@ -1430,7 +1720,6 @@
 
     const DEFAULT_FILES = {
       "数学/線形代数/演習/問題1.md": "# 線形代数 演習問題1\n\n$V$ を有限次元ベクトル空間、$f: V \\to V$ を線形写像とする。\n次の条件が同値であることを示せ。\n\n- $\\operatorname{Im} f \\cap \\operatorname{Ker} f = \\{0\\}$\n- $V = \\operatorname{Im} f \\oplus \\operatorname{Ker} f$",
-      "数学/線形代数/講義ノート/第1回.md": "# 第1回 講義ノート\n\n> 基底の取り方によらず、空間の次元は一意に定まる。",
       "素数大富豪/記事/合成数記事/探索メモ.md": "# 最大素数大富豪合成数 探索メモ\n\n- 剰余類による枝刈り（mod 3, mod 11）\n- 絵札（J, Q, K）の配置最適化",
       "小説/短編/プロローグ.md": "# プロローグ\n\n窓の外では、｜銀杏《いちょう》の葉が音もなく舞い落ちていた。\n「本当に、これでよかったのかな……」\n彼女は《《決して》》振り返らないと決めていた。"
     };
@@ -1443,7 +1732,7 @@
         category: "他人の記事",
         tags: ["素数大富豪", "合成数", "戦術"],
         memo: "序盤で手札を一気に減らすための3枚・4枚合成数出しのまとめ。",
-        date: "2026-12-20"
+        date: "2026-12-26"
       }
     ];
 
@@ -1451,15 +1740,27 @@
       mode: "editor",
       config: { owner: "", repo: "", branch: "main", token: "" },
       connected: false,
-      files: {}, // { path: { content, sha, loaded } }
+      /**
+       * files[path] = {
+       *   content: string,
+       *   sha: string | null,
+       *   syncStatus: 'synced' | 'unsynced' | 'local-only' | 'error',
+       *   localUpdatedAt: string | null,
+       *   lastError: string | null,
+       *   loaded: boolean,
+       *   lastSyncedLength: number
+       * }
+       */
+      files: {},
       orderMap: {},
       orderSha: null,
       bookmarks: [],
       bookmarksPath: DEFAULT_BM_PATH,
       bookmarksSha: null,
+      bookmarksStatus: "synced", // 'synced' | 'unsynced' | 'error'
       openFolders: new Set(["数学", "数学/線形代数", "素数大富豪", "素数大富豪/記事", "小説"]),
       currentFile: null,
-      unsaved: false,
+      isLoadingFile: false,
       reorderMode: false,
       previewVisible: window.innerWidth >= 768,
       writingMode: "horizontal",
@@ -1467,11 +1768,83 @@
       dragInfo: null,
       createType: "file",
       renameTarget: null,
-      moveTargetPath: null
+      moveTargetPath: null,
+      logs: [],
+      lastFailedAction: null,
+      conflictCtx: null
     };
 
     /* =========================================================================
-       3. UTF-8 安全な Base64 ＆ パスエンコード ＆ GitHub REST API
+       3. ログ記録 ＆ エラー診断
+       ========================================================================= */
+    function addLog(action, path, ok, message) {
+      const entry = {
+        time: new Date().toLocaleTimeString("ja-JP", { hour12: false }),
+        action,
+        path: path || "-",
+        ok: !!ok,
+        message: String(message || "")
+      };
+      state.logs.unshift(entry);
+      if (state.logs.length > 40) state.logs.length = 40;
+      try { localStorage.setItem(KEYS.LOGS, JSON.stringify(state.logs)); } catch (e) {}
+    }
+
+    function formatGitHubError(err) {
+      if (!navigator.onLine || err.name === "TypeError") {
+        return {
+          status: "OFFLINE",
+          text: "オフラインまたはネットワーク通信エラーです。データは端末内に安全に保持されています。"
+        };
+      }
+      const st = err.status || "ERR";
+      if (st === 401) {
+        return { status: 401, text: "認証エラー(401): トークンが無効または期限切れです。設定画面で新しいトークンを入力してください。" };
+      }
+      if (st === 403) {
+        return { status: 403, text: "権限不足(403): トークンの Repository permissions で「Contents: Read and write」が許可されているか確認してください。" };
+      }
+      if (st === 404) {
+        return { status: 404, text: "対象が見つかりません(404): ユーザー名・リポジトリ名・ブランチ名、またはファイルパスを確認してください。" };
+      }
+      if (st === 409 || st === 422) {
+        return { status: st, text: `競合エラー(${st}): 別端末またはGitHub上で更新されています。競合解決または同期を行ってください。` };
+      }
+      return { status: st, text: `通信エラー(${st}): ${err.message || "不明なエラー"}` };
+    }
+
+    function showErrorBanner(path, err, retryFn = null) {
+      const info = typeof err === "string" ? { status: "ERR", text: err } : formatGitHubError(err);
+      const label = path ? `[${path}] ${info.text}` : info.text;
+      document.getElementById("error-banner-text").textContent = label;
+      document.getElementById("error-banner").classList.remove("hidden");
+      state.lastFailedAction = retryFn;
+      document.getElementById("error-retry-btn").classList.toggle("hidden", !retryFn);
+    }
+
+    function hideErrorBanner() {
+      document.getElementById("error-banner").classList.add("hidden");
+      state.lastFailedAction = null;
+    }
+
+    function retryLastFailedAction() {
+      if (typeof state.lastFailedAction === "function") {
+        const fn = state.lastFailedAction;
+        hideErrorBanner();
+        fn();
+      }
+    }
+
+    function showProgressBanner(text) {
+      document.getElementById("progress-banner-text").textContent = text;
+      document.getElementById("progress-banner").classList.remove("hidden");
+    }
+    function hideProgressBanner() {
+      document.getElementById("progress-banner").classList.add("hidden");
+    }
+
+    /* =========================================================================
+       4. UTF-8 安全 Base64 ＆ パスエンコード ＆ GitHub REST API
        ========================================================================= */
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
@@ -1487,18 +1860,14 @@
       if (!cleaned) return "";
       const bin = atob(cleaned);
       const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) {
-        bytes[i] = bin.charCodeAt(i);
-      }
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder("utf-8").decode(bytes);
     }
 
-    /** 日本語フォルダ名や半角スペースを含むパスを安全にエンコード */
     function encPath(path) {
       return String(path).split("/").map(encodeURIComponent).join("/");
     }
 
-    /** GitHub API 共通呼び出し（GET時は必ず cache: 'no-store'・カスタムCache-Controlヘッダ不使用） */
     async function ghApi(endpoint, options = {}) {
       const { owner, repo, token } = state.config;
       const method = (options.method || "GET").toUpperCase();
@@ -1512,25 +1881,20 @@
           ...(options.headers || {})
         }
       };
-      if (method === "GET") {
-        fetchOpts.cache = "no-store";
-      }
-      if (options.body) {
-        fetchOpts.body = options.body;
-      }
+      if (method === "GET") fetchOpts.cache = "no-store";
+      if (options.body) fetchOpts.body = options.body;
 
       const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${endpoint}`;
       const res = await fetch(url, fetchOpts);
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        const err = new Error(data.message || `GitHub API Error (${res.status})`);
+        const err = new Error(data.message || `HTTP ${res.status}`);
         err.status = res.status;
         throw err;
       }
       return res.status === 204 ? null : res.json();
     }
 
-    /** 最新本文取得：blob sha 経由（スペース入りパスやキャッシュに強い）→ 失敗時 /contents フォールバック */
     async function fetchRemoteFileContent(path, knownSha = null) {
       const { branch } = state.config;
       if (knownSha) {
@@ -1542,9 +1906,7 @@
               sha: blob.sha || knownSha
             };
           }
-        } catch (e) {
-          console.warn("Blob fetch failed, falling back to /contents:", e);
-        }
+        } catch (e) {}
       }
       const res = await ghApi(`/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`);
       return {
@@ -1553,186 +1915,13 @@
       };
     }
 
-    function isSystemFile(path) {
-      const base = path.split("/").pop();
-      return (
-        base.startsWith(".") ||
-        path === "bookmarks.json" ||
-        path === "_data/bookmarks.json" ||
-        path.startsWith("_data/") ||
-        path === ORDER_FILE_PATH
-      );
-    }
-
-    /* =========================================================================
-       4. 初期化・ローカルキャッシュ
-       ========================================================================= */
-    function initApp() {
-      const prefs = JSON.parse(localStorage.getItem(KEYS.PREFS) || "{}");
-      setTheme(prefs.theme || "paper", false);
-      setFont(prefs.font || "mincho", false);
-      setFontSize(prefs.fontSize || 16, false);
-      setWritingMode(prefs.writingMode || "horizontal", false);
-      // iPhone上部ぼやけ回避のデフォルトはモバイルで適度な余白（24px）
-      const defaultSpacer = prefs.topSpacer !== undefined ? prefs.topSpacer : 24;
-      setTopSpacer(defaultSpacer, false);
-
-      const savedFolders = JSON.parse(localStorage.getItem(KEYS.FOLDERS) || "null");
-      if (Array.isArray(savedFolders)) state.openFolders = new Set(savedFolders);
-      state.orderMap = JSON.parse(localStorage.getItem(KEYS.ORDER) || "{}");
-
-      const cfg = JSON.parse(localStorage.getItem(KEYS.CONFIG) || "null");
-      if (cfg && cfg.owner && cfg.repo && cfg.token) {
-        state.config = { branch: "main", ...cfg };
-        state.connected = true;
-        document.getElementById("btn-pull-sync").classList.remove("hidden");
-        loadLocalData(false);
-        syncFromGitHub(true);
-      } else {
-        loadLocalData(true);
-        setSyncStatus("local");
-      }
-
-      updatePreviewUI();
-
-      window.addEventListener("keydown", (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
-          e.preventDefault();
-          if (state.mode === "editor") saveCurrentFile();
-        }
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!e.target.closest("#context-menu") && !e.target.closest(".row-menu-trigger")) {
-          hideContextMenu();
-        }
-      });
-    }
-
-    function loadLocalData(openFirst = true) {
-      const rawFiles = JSON.parse(localStorage.getItem(KEYS.FILES) || "null");
-      const src = rawFiles && Object.keys(rawFiles).length ? rawFiles : DEFAULT_FILES;
-      state.files = {};
-      for (const [p, v] of Object.entries(src)) {
-        state.files[p] = typeof v === "string"
-          ? { content: v, sha: null, loaded: true }
-          : { content: v.content || "", sha: v.sha || null, loaded: true };
-      }
-
-      const rawBm = JSON.parse(localStorage.getItem(KEYS.BOOKMARKS) || "null");
-      state.bookmarks = Array.isArray(rawBm) ? rawBm : [...DEFAULT_BOOKMARKS];
-
-      renderTree();
-      renderArchive();
-      if (openFirst) {
-        const first = Object.keys(state.files).find(p => !isSystemFile(p));
-        if (first) openFile(first);
-      }
-    }
-
-    function persistLocal() {
-      const out = {};
-      for (const [p, f] of Object.entries(state.files)) {
-        if (f.loaded) out[p] = { content: f.content, sha: f.sha };
-      }
-      localStorage.setItem(KEYS.FILES, JSON.stringify(out));
-      localStorage.setItem(KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
-      localStorage.setItem(KEYS.ORDER, JSON.stringify(state.orderMap));
-    }
-
-    /* =========================================================================
-       5. GitHub 同期（最新ref -> commit -> tree sha 取得 & 強制最新本文取得）
-       ========================================================================= */
-    function handleManualSyncClick() {
-      if (!state.connected) {
-        openSettingsModal();
-        return;
-      }
-      if (state.unsaved) {
-        openConfirmModal(
-          "未保存の変更があります",
-          "現在編集中の未保存データを破棄して、GitHubから最新の内容を再取得しますか？",
-          () => syncFromGitHub(true)
-        );
-      } else {
-        syncFromGitHub(true);
-      }
-    }
-
-    async function syncFromGitHub(forceReloadCurrent = true) {
-      if (!state.connected) return;
-      setSyncStatus("syncing");
-      hideErrorBanner();
+    async function checkRemoteExists(path) {
       try {
-        const { branch } = state.config;
-        // 1. ブランチの最新refを取得（iOSキャッシュ回避のため no-store）
-        const refRes = await ghApi(`/git/ref/heads/${encodeURIComponent(branch)}`);
-        const commitSha = refRes.object && refRes.object.sha;
-        if (!commitSha) throw new Error("ブランチの最新コミットSHAを取得できませんでした");
-
-        // 2. 最新コミットから tree sha を取得
-        const commitRes = await ghApi(`/git/commits/${encodeURIComponent(commitSha)}`);
-        const treeSha = commitRes.tree && commitRes.tree.sha;
-        if (!treeSha) throw new Error("最新のツリーSHAを取得できませんでした");
-
-        // 3. 全階層ツリーを取得
-        const treeRes = await ghApi(`/git/trees/${encodeURIComponent(treeSha)}?recursive=1`);
-        const nextFiles = {};
-        for (const item of (treeRes.tree || [])) {
-          if (item.type === "blob") {
-            const prev = state.files[item.path];
-            const sameSha = !!(prev && prev.sha === item.sha && prev.loaded);
-            nextFiles[item.path] = {
-              content: sameSha ? prev.content : "",
-              sha: item.sha,
-              loaded: sameSha
-            };
-          }
-        }
-        state.files = nextFiles;
-
-        // .workspace-order.json 取得
-        if (state.files[ORDER_FILE_PATH]) {
-          try {
-            const ord = await fetchRemoteFileContent(ORDER_FILE_PATH, state.files[ORDER_FILE_PATH].sha);
-            state.orderSha = ord.sha;
-            state.orderMap = JSON.parse(ord.content) || {};
-          } catch (e) {}
-        }
-
-        // bookmarks.json 取得
-        const bmPath = state.files[DEFAULT_BM_PATH]
-          ? DEFAULT_BM_PATH
-          : (state.files["_data/bookmarks.json"] ? "_data/bookmarks.json" : DEFAULT_BM_PATH);
-        state.bookmarksPath = bmPath;
-        if (state.files[bmPath]) {
-          try {
-            const bm = await fetchRemoteFileContent(bmPath, state.files[bmPath].sha);
-            state.bookmarksSha = bm.sha;
-            const parsed = JSON.parse(bm.content);
-            state.bookmarks = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
-          } catch (e) {}
-        }
-
-        persistLocal();
-        renderTree();
-        renderArchive();
-
-        // 現在開いているファイル（または最初のファイル）をGitHubから強制再取得して反映
-        if (state.currentFile && state.files[state.currentFile]) {
-          await openFile(state.currentFile, { forceRemote: forceReloadCurrent });
-        } else {
-          const first = Object.keys(state.files).find(p => !isSystemFile(p));
-          if (first) await openFile(first, { forceRemote: true });
-          else clearEditor();
-        }
-
-        setSyncStatus("synced");
-        showToast("GitHubと最新同期しました", "success");
+        const res = await ghApi(`/contents/${encPath(path)}?ref=${encodeURIComponent(state.config.branch)}`);
+        return res && res.sha ? res : null;
       } catch (err) {
-        setSyncStatus("error");
-        showErrorBanner(`同期エラー: ${err.message}`);
-        showToast(`同期エラー: ${err.message}`, "error");
+        if (err.status === 404) return null;
+        throw err;
       }
     }
 
@@ -1757,62 +1946,903 @@
       });
     }
 
-    async function saveOrderToGitHub() {
-      persistLocal();
-      if (!state.connected) return;
-      try {
-        state.orderSha = await ghPutFile(
-          ORDER_FILE_PATH,
-          JSON.stringify(state.orderMap, null, 2),
-          "Update folder/file order",
-          state.orderSha
-        );
-      } catch (err) {
-        console.warn("Order sync failed:", err);
-      }
+    function isSystemFile(path) {
+      const base = path.split("/").pop();
+      return (
+        base.startsWith(".") ||
+        path === "bookmarks.json" ||
+        path === "_data/bookmarks.json" ||
+        path.startsWith("_data/") ||
+        path === ORDER_FILE_PATH
+      );
     }
 
-    async function saveBookmarksToGitHub() {
-      persistLocal();
-      if (!state.connected) return;
-      setSyncStatus("syncing");
-      try {
-        state.bookmarksSha = await ghPutFile(
-          state.bookmarksPath,
-          JSON.stringify(state.bookmarks, null, 2),
-          "Update bookmarks archive",
-          state.bookmarksSha
-        );
-        setSyncStatus("synced");
-      } catch (err) {
-        setSyncStatus("error");
-        handleApiError("記事の保存", err);
-      }
-    }
-
-    function handleApiError(actionLabel, err) {
-      let msg = `${actionLabel}エラー: ${err.message}`;
-      if (err.status === 409 || err.status === 422) {
-        msg = `${actionLabel}失敗（競合・SHA不一致）: 別端末で更新されています。右上の同期ボタン（↻）で最新を取得してから保存してください。`;
-      } else if (err.status === 401 || err.status === 403) {
-        msg = `${actionLabel}失敗（認証エラー）: トークンの有効期限や Contents (Read and write) 権限を設定画面で確認してください。`;
-      } else if (err.status === 404) {
-        msg = `${actionLabel}失敗（404）: リポジトリ名・ブランチ名・ファイルパスを確認してください。`;
-      }
-      showErrorBanner(msg);
-      showToast(msg, "error");
-    }
-
-    function showErrorBanner(text) {
-      document.getElementById("error-banner-text").textContent = text;
-      document.getElementById("error-banner").classList.remove("hidden");
-    }
-    function hideErrorBanner() {
-      document.getElementById("error-banner").classList.add("hidden");
+    function isLocalProtected(f) {
+      return f && (f.syncStatus === "unsynced" || f.syncStatus === "local-only" || f.syncStatus === "error");
     }
 
     /* =========================================================================
-       6. ツリー構築・並び替え・レンダリング
+       5. 初期化・ローカル永続化・未送信バナー更新
+       ========================================================================= */
+    function initApp() {
+      const prefs = JSON.parse(localStorage.getItem(KEYS.PREFS) || "{}");
+      setTheme(prefs.theme || "paper", false);
+      setFont(prefs.font || "mincho", false);
+      setFontSize(prefs.fontSize || 16, false);
+      setWritingMode(prefs.writingMode || "horizontal", false);
+      const defaultSpacer = prefs.topSpacer !== undefined ? prefs.topSpacer : (window.innerWidth < 768 ? 24 : 0);
+      setTopSpacer(defaultSpacer, false);
+
+      const savedFolders = JSON.parse(localStorage.getItem(KEYS.FOLDERS) || "null");
+      if (Array.isArray(savedFolders)) state.openFolders = new Set(savedFolders);
+      state.orderMap = JSON.parse(localStorage.getItem(KEYS.ORDER) || "{}");
+      state.logs = JSON.parse(localStorage.getItem(KEYS.LOGS) || "[]");
+
+      const bmMeta = JSON.parse(localStorage.getItem(KEYS.BOOKMARKS_META) || "{}");
+      state.bookmarksStatus = bmMeta.status || "synced";
+      state.bookmarksSha = bmMeta.sha || null;
+
+      const cfg = JSON.parse(localStorage.getItem(KEYS.CONFIG) || "null");
+      if (cfg && cfg.owner && cfg.repo && cfg.token) {
+        state.config = { branch: "main", ...cfg };
+        state.connected = true;
+        document.getElementById("btn-pull-sync").classList.remove("hidden");
+        loadLocalData(false);
+        syncFromGitHub();
+      } else {
+        loadLocalData(true);
+        setGlobalSyncStatus("local");
+      }
+
+      updatePreviewUI();
+      updateUnsyncedBanner();
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          if (state.mode === "editor") saveCurrentFile();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#context-menu") && !e.target.closest(".row-menu-trigger")) {
+          hideContextMenu();
+        }
+      });
+    }
+
+    function loadLocalData(openFirst = true) {
+      const rawFiles = JSON.parse(localStorage.getItem(KEYS.FILES) || "null");
+      const src = rawFiles && Object.keys(rawFiles).length ? rawFiles : DEFAULT_FILES;
+      state.files = {};
+      for (const [p, v] of Object.entries(src)) {
+        if (typeof v === "string") {
+          state.files[p] = {
+            content: v,
+            sha: null,
+            syncStatus: state.connected ? "local-only" : "synced",
+            localUpdatedAt: null,
+            lastError: null,
+            loaded: true,
+            lastSyncedLength: v.length
+          };
+        } else {
+          state.files[p] = {
+            content: v.content || "",
+            sha: v.sha || null,
+            syncStatus: v.syncStatus || (v.sha ? "synced" : "local-only"),
+            localUpdatedAt: v.localUpdatedAt || null,
+            lastError: v.lastError || null,
+            loaded: v.loaded !== undefined ? !!v.loaded : true,
+            lastSyncedLength: v.lastSyncedLength !== undefined ? v.lastSyncedLength : (v.content || "").length
+          };
+        }
+      }
+
+      const rawBm = JSON.parse(localStorage.getItem(KEYS.BOOKMARKS) || "null");
+      state.bookmarks = Array.isArray(rawBm) ? rawBm : [...DEFAULT_BOOKMARKS];
+
+      renderTree();
+      renderArchive();
+      updateUnsyncedBanner();
+
+      if (openFirst) {
+        const first = Object.keys(state.files).find(p => !isSystemFile(p));
+        if (first) openFile(first);
+      }
+    }
+
+    function persistLocal() {
+      const out = {};
+      for (const [p, f] of Object.entries(state.files)) {
+        out[p] = {
+          content: f.loaded ? f.content : "",
+          sha: f.sha,
+          syncStatus: f.syncStatus,
+          localUpdatedAt: f.localUpdatedAt,
+          lastError: f.lastError,
+          loaded: !!f.loaded,
+          lastSyncedLength: f.lastSyncedLength
+        };
+      }
+      localStorage.setItem(KEYS.FILES, JSON.stringify(out));
+      localStorage.setItem(KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+      localStorage.setItem(KEYS.BOOKMARKS_META, JSON.stringify({
+        status: state.bookmarksStatus,
+        sha: state.bookmarksSha
+      }));
+      localStorage.setItem(KEYS.ORDER, JSON.stringify(state.orderMap));
+    }
+
+    function getUnsyncedPaths() {
+      return Object.keys(state.files).filter(p => !isSystemFile(p) && isLocalProtected(state.files[p]));
+    }
+
+    function updateUnsyncedBanner() {
+      const paths = getUnsyncedPaths();
+      const bmDirty = state.connected && state.bookmarksStatus !== "synced";
+      const total = paths.length + (bmDirty ? 1 : 0);
+      const banner = document.getElementById("unsynced-banner");
+
+      if (!state.connected || total === 0) {
+        banner.classList.add("hidden");
+      } else {
+        document.getElementById("unsynced-banner-text").textContent =
+          `⚠ 未送信・保存失敗のデータが ${total} 件あります（端末内に安全に保護されています）`;
+        banner.classList.remove("hidden");
+      }
+
+      // 記事アーカイブバッジ更新
+      const bmBadge = document.getElementById("bookmarks-badge");
+      if (state.connected && state.bookmarksStatus !== "synced") {
+        bmBadge.className = `status-badge ${state.bookmarksStatus}`;
+        bmBadge.textContent = state.bookmarksStatus === "error" ? "記事: 保存失敗" : "記事: 未送信";
+        bmBadge.classList.remove("hidden");
+      } else {
+        bmBadge.classList.add("hidden");
+      }
+
+      updateCurrentFileBadge();
+    }
+
+    function updateCurrentFileBadge() {
+      const badge = document.getElementById("current-file-badge");
+      const saveBtn = document.getElementById("btn-header-save");
+      if (!state.currentFile || !state.files[state.currentFile]) {
+        badge.classList.add("hidden");
+        saveBtn.disabled = true;
+        return;
+      }
+      if (state.isLoadingFile) {
+        badge.className = "status-badge loading";
+        badge.textContent = "読込中...";
+        badge.classList.remove("hidden");
+        saveBtn.disabled = true;
+        return;
+      }
+      const f = state.files[state.currentFile];
+      if (!state.connected) {
+        badge.className = "status-badge synced";
+        badge.textContent = "ローカル";
+        badge.classList.remove("hidden");
+        saveBtn.disabled = false;
+        return;
+      }
+      const map = {
+        synced: { cls: "synced", text: "同期済" },
+        unsynced: { cls: "unsynced", text: "未送信" },
+        "local-only": { cls: "local-only", text: "端末のみ" },
+        error: { cls: "error", text: "保存失敗" }
+      };
+      const m = map[f.syncStatus] || map.synced;
+      badge.className = `status-badge ${m.cls}`;
+      badge.textContent = m.text;
+      badge.classList.remove("hidden");
+      // Dirty Check: 未送信・端末のみ・エラー時のみGitHub送信を有効化
+      saveBtn.disabled = (f.syncStatus === "synced");
+    }
+
+    /* =========================================================================
+       6. 安全同期（未送信・端末のみ・エラーファイルを絶対に消さない・上書きしない）
+       ========================================================================= */
+    async function syncFromGitHub() {
+      if (!state.connected) return;
+      setGlobalSyncStatus("syncing");
+      hideErrorBanner();
+      try {
+        // ブランチ未設定時はリポジトリ情報からデフォルトブランチ自動検出
+        if (!state.config.branch) {
+          const repoInfo = await ghApi("");
+          state.config.branch = (repoInfo && repoInfo.default_branch) || "main";
+          localStorage.setItem(KEYS.CONFIG, JSON.stringify(state.config));
+        }
+
+        const { branch } = state.config;
+        const refRes = await ghApi(`/git/ref/heads/${encodeURIComponent(branch)}`);
+        const commitSha = refRes.object && refRes.object.sha;
+        const commitRes = await ghApi(`/git/commits/${encodeURIComponent(commitSha)}`);
+        const treeSha = commitRes.tree && commitRes.tree.sha;
+        const treeRes = await ghApi(`/git/trees/${encodeURIComponent(treeSha)}?recursive=1`);
+
+        const remoteMap = {};
+        for (const item of (treeRes.tree || [])) {
+          if (item.type === "blob") remoteMap[item.path] = item.sha;
+        }
+
+        const nextFiles = {};
+        let conflictFoundPath = null;
+
+        // 1. リモートに存在するファイルをマージ（ローカル未送信は絶対に上書きしない）
+        for (const [path, remoteSha] of Object.entries(remoteMap)) {
+          const prev = state.files[path];
+          if (prev && isLocalProtected(prev)) {
+            // 未送信のローカル編集をそのまま保護！
+            nextFiles[path] = { ...prev };
+            if (prev.sha && prev.sha !== remoteSha && !conflictFoundPath && !isSystemFile(path)) {
+              conflictFoundPath = path;
+            }
+          } else {
+            const sameSha = !!(prev && prev.sha === remoteSha && prev.loaded);
+            nextFiles[path] = {
+              content: sameSha ? prev.content : "",
+              sha: remoteSha,
+              syncStatus: "synced",
+              localUpdatedAt: sameSha ? prev.localUpdatedAt : null,
+              lastError: null,
+              loaded: sameSha,
+              lastSyncedLength: sameSha ? prev.lastSyncedLength : 0
+            };
+          }
+        }
+
+        // 2. リモートに存在しないが、ローカルで未送信・端末のみ・エラーのファイルは必ず残す！
+        for (const [path, prev] of Object.entries(state.files)) {
+          if (!remoteMap[path] && isLocalProtected(prev)) {
+            nextFiles[path] = {
+              ...prev,
+              syncStatus: prev.syncStatus === "error" ? "error" : "local-only"
+            };
+          }
+        }
+
+        state.files = nextFiles;
+
+        // .workspace-order.json 取得
+        if (remoteMap[ORDER_FILE_PATH]) {
+          try {
+            const ord = await fetchRemoteFileContent(ORDER_FILE_PATH, remoteMap[ORDER_FILE_PATH]);
+            state.orderSha = ord.sha;
+            state.orderMap = JSON.parse(ord.content) || {};
+          } catch (e) {}
+        }
+
+        // bookmarks.json 取得（未送信でなければ更新）
+        const bmPath = remoteMap[DEFAULT_BM_PATH]
+          ? DEFAULT_BM_PATH
+          : (remoteMap["_data/bookmarks.json"] ? "_data/bookmarks.json" : DEFAULT_BM_PATH);
+        state.bookmarksPath = bmPath;
+        if (remoteMap[bmPath] && state.bookmarksStatus === "synced") {
+          try {
+            const bm = await fetchRemoteFileContent(bmPath, remoteMap[bmPath]);
+            state.bookmarksSha = bm.sha;
+            const parsed = JSON.parse(bm.content);
+            state.bookmarks = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+          } catch (e) {}
+        }
+
+        persistLocal();
+        renderTree();
+        renderArchive();
+        updateUnsyncedBanner();
+
+        // 現在開いているファイルを更新（未送信なら上書きせず維持）
+        if (state.currentFile && state.files[state.currentFile]) {
+          if (!isLocalProtected(state.files[state.currentFile])) {
+            await openFile(state.currentFile, { forceRemote: true });
+          } else {
+            updateCurrentFileBadge();
+          }
+        } else {
+          const first = Object.keys(state.files).find(p => !isSystemFile(p));
+          if (first) await openFile(first, { forceRemote: !isLocalProtected(state.files[first]) });
+          else clearEditor();
+        }
+
+        addLog("同期", "-", true, `ツリー取得完了（保護中: ${getUnsyncedPaths().length}件）`);
+        setGlobalSyncStatus(getUnsyncedPaths().length ? "unsaved" : "synced");
+        showToast("GitHubと安全同期しました", "success");
+
+        if (conflictFoundPath) {
+          await openConflictModal(conflictFoundPath);
+        }
+      } catch (err) {
+        setGlobalSyncStatus("error");
+        addLog("同期", "-", false, formatGitHubError(err).text);
+        showErrorBanner("", err, () => syncFromGitHub());
+      }
+    }
+
+    /* =========================================================================
+       7. ファイル読込（Load Guard）・編集（Dirty Check）・保存（Shrink Guard & 競合解決）
+       ========================================================================= */
+    function handleSelectFile(path) {
+      if (state.currentFile === path) {
+        toggleMobileDrawer(false);
+        return;
+      }
+      openFile(path, { forceRemote: !isLocalProtected(state.files[path]) });
+    }
+
+    async function openFile(path, options = {}) {
+      const f = state.files[path];
+      if (!f) return;
+      const forceRemote = options.forceRemote !== undefined ? options.forceRemote : false;
+
+      state.currentFile = path;
+      document.getElementById("current-file-path").textContent = path;
+      renderTree();
+      toggleMobileDrawer(false);
+
+      const needFetch = state.connected && f.sha && !isLocalProtected(f) && (!f.loaded || forceRemote);
+      if (needFetch) {
+        // Load Guard: 読込完了までエディタと保存ボタンを完全ロック
+        state.isLoadingFile = true;
+        document.getElementById("editor-loading").classList.remove("hidden");
+        document.getElementById("editor-textarea").disabled = true;
+        updateCurrentFileBadge();
+
+        try {
+          const remote = await fetchRemoteFileContent(path, f.sha);
+          f.content = remote.content;
+          f.sha = remote.sha;
+          f.loaded = true;
+          f.syncStatus = "synced";
+          f.lastError = null;
+          f.lastSyncedLength = remote.content.length;
+          persistLocal();
+          addLog("読込", path, true, `取得成功 (${remote.content.length}文字)`);
+        } catch (err) {
+          const info = formatGitHubError(err);
+          addLog("読込", path, false, info.text);
+          showErrorBanner(path, err, () => openFile(path, { forceRemote: true }));
+          state.isLoadingFile = false;
+          document.getElementById("editor-loading").classList.add("hidden");
+          document.getElementById("editor-textarea").disabled = true;
+          updateCurrentFileBadge();
+          return;
+        } finally {
+          state.isLoadingFile = false;
+          document.getElementById("editor-loading").classList.add("hidden");
+          document.getElementById("editor-textarea").disabled = false;
+        }
+      } else {
+        state.isLoadingFile = false;
+        document.getElementById("editor-loading").classList.add("hidden");
+        document.getElementById("editor-textarea").disabled = false;
+      }
+
+      document.getElementById("editor-textarea").value = f.content || "";
+      updateStatsAndPreview();
+      updateCurrentFileBadge();
+    }
+
+    function clearEditor() {
+      state.currentFile = null;
+      document.getElementById("current-file-path").textContent = "ファイル未選択";
+      document.getElementById("editor-textarea").value = "";
+      updateStatsAndPreview();
+      updateCurrentFileBadge();
+    }
+
+    let draftTimer = null;
+    function handleEditorInput() {
+      updateStatsAndPreview();
+      if (!state.currentFile || state.isLoadingFile) return;
+      const f = state.files[state.currentFile];
+      if (!f) return;
+
+      const text = document.getElementById("editor-textarea").value;
+      f.content = text;
+      f.loaded = true;
+      f.localUpdatedAt = new Date().toISOString();
+      if (state.connected) {
+        f.syncStatus = f.sha ? "unsynced" : "local-only";
+        setGlobalSyncStatus("unsaved");
+      }
+
+      updateUnsyncedBanner();
+      renderTree();
+
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => persistLocal(), 300);
+    }
+
+    async function saveCurrentFile() {
+      if (!state.currentFile || state.isLoadingFile) return;
+      await pushFileToGitHub(state.currentFile, { checkShrink: true });
+    }
+
+    async function pushFileToGitHub(path, options = {}) {
+      const f = state.files[path];
+      if (!f || !f.loaded) {
+        showToast("未読込のファイルは安全のため送信できません", "error");
+        return false;
+      }
+
+      if (state.currentFile === path) {
+        f.content = document.getElementById("editor-textarea").value;
+      }
+      persistLocal();
+
+      if (!state.connected) {
+        f.syncStatus = "synced";
+        persistLocal();
+        updateUnsyncedBanner();
+        showToast("ローカルに保存しました", "success");
+        return true;
+      }
+
+      // Shrink Guard: 元の文字数が40文字以上かつ50%以上減少、または空白になった場合は確認
+      if (options.checkShrink && !options.skipShrink) {
+        const prevLen = f.lastSyncedLength || 0;
+        const currLen = f.content.length;
+        const droppedHalf = prevLen >= 40 && currLen <= prevLen * 0.5;
+        const becameBlank = prevLen > 0 && currLen === 0;
+        if (droppedHalf || becameBlank) {
+          openConfirmModal(
+            "本文の大幅な減少を確認",
+            `「${path}」の文字数が大きく減っています。\n\n元の文字数: ${prevLen} 文字 → 保存する文字数: ${currLen} 文字\n\n本当にこの内容でGitHubへ上書き保存しますか？`,
+            () => pushFileToGitHub(path, { ...options, skipShrink: true }),
+            "上書き保存する"
+          );
+          return false;
+        }
+      }
+
+      setGlobalSyncStatus("syncing");
+      hideErrorBanner();
+      try {
+        const newSha = await ghPutFile(path, f.content, `Update ${path}`, f.sha || null);
+        f.sha = newSha;
+        f.syncStatus = "synced";
+        f.lastError = null;
+        f.lastSyncedLength = f.content.length;
+        persistLocal();
+        renderTree();
+        updateUnsyncedBanner();
+        setGlobalSyncStatus(getUnsyncedPaths().length ? "unsaved" : "synced");
+        addLog("保存", path, true, `GitHubへ保存完了 (${f.content.length}文字)`);
+        showToast(`「${path.split("/").pop()}」をGitHubへ保存しました`, "success");
+        return true;
+      } catch (err) {
+        const info = formatGitHubError(err);
+        f.syncStatus = "error";
+        f.lastError = info.text;
+        persistLocal();
+        renderTree();
+        updateUnsyncedBanner();
+        setGlobalSyncStatus("error");
+        addLog("保存", path, false, info.text);
+
+        if (err.status === 409 || err.status === 422) {
+          await openConflictModal(path);
+        } else {
+          showErrorBanner(path, err, () => pushFileToGitHub(path, { skipShrink: true }));
+        }
+        return false;
+      }
+    }
+
+    async function pushAllUnsynced() {
+      if (!state.connected) return;
+      const paths = getUnsyncedPaths();
+      let okCount = 0;
+      for (const p of paths) {
+        const ok = await pushFileToGitHub(p, { checkShrink: false });
+        if (ok) okCount++;
+      }
+      if (state.bookmarksStatus !== "synced") {
+        await saveBookmarksToGitHub();
+      }
+      if (okCount > 0) showToast(`${okCount}件のファイルを送信しました`, "success");
+    }
+
+    /* =========================================================================
+       8. 競合解決モーダル（3択）
+       ========================================================================= */
+    async function openConflictModal(path) {
+      const f = state.files[path];
+      if (!f) return;
+      try {
+        const remote = await fetchRemoteFileContent(path, null);
+        state.conflictCtx = { path, remoteContent: remote.content, remoteSha: remote.sha };
+
+        document.getElementById("conflict-path").textContent = `対象: ${path}`;
+        document.getElementById("conflict-local-meta").textContent = `${f.content.length} 文字`;
+        document.getElementById("conflict-local-preview").textContent = f.content.slice(0, 400) || "(空)";
+        document.getElementById("conflict-remote-meta").textContent = `${remote.content.length} 文字`;
+        document.getElementById("conflict-remote-preview").textContent = remote.content.slice(0, 400) || "(空)";
+
+        openModal("modal-conflict");
+      } catch (err) {
+        showErrorBanner(path, err, () => openConflictModal(path));
+      }
+    }
+
+    async function resolveConflict(choice) {
+      const ctx = state.conflictCtx;
+      if (!ctx) return;
+      const { path, remoteContent, remoteSha } = ctx;
+      const f = state.files[path];
+      closeModal("modal-conflict");
+
+      if (choice === "backup-local") {
+        // 1. ローカル版を別名で退避してGitHub版を読み込む
+        const ts = formatTimestamp(new Date(), true);
+        const dot = path.lastIndexOf(".");
+        const backupPath = dot > path.lastIndexOf("/")
+          ? `${path.slice(0, dot)}_退避_${ts}${path.slice(dot)}`
+          : `${path}_退避_${ts}.md`;
+
+        state.files[backupPath] = {
+          content: f.content,
+          sha: null,
+          syncStatus: "local-only",
+          localUpdatedAt: new Date().toISOString(),
+          lastError: null,
+          loaded: true,
+          lastSyncedLength: 0
+        };
+
+        f.content = remoteContent;
+        f.sha = remoteSha;
+        f.syncStatus = "synced";
+        f.lastError = null;
+        f.loaded = true;
+        f.lastSyncedLength = remoteContent.length;
+
+        persistLocal();
+        renderTree();
+        if (state.currentFile === path) {
+          document.getElementById("editor-textarea").value = remoteContent;
+          updateStatsAndPreview();
+        }
+        updateUnsyncedBanner();
+        addLog("競合解決", path, true, `ローカル版を ${backupPath} に退避しGitHub版を取得`);
+        showToast(`退避ファイル「${backupPath.split("/").pop()}」を作成しました`, "success");
+      } else if (choice === "force-local") {
+        // 2. ローカル版でGitHubを上書き
+        f.sha = remoteSha;
+        await pushFileToGitHub(path, { skipShrink: true });
+      } else if (choice === "use-remote") {
+        // 3. GitHub最新版でローカルを上書き
+        f.content = remoteContent;
+        f.sha = remoteSha;
+        f.syncStatus = "synced";
+        f.lastError = null;
+        f.loaded = true;
+        f.lastSyncedLength = remoteContent.length;
+        persistLocal();
+        renderTree();
+        if (state.currentFile === path) {
+          document.getElementById("editor-textarea").value = remoteContent;
+          updateStatsAndPreview();
+        }
+        updateUnsyncedBanner();
+        addLog("競合解決", path, true, "GitHub最新版を採用");
+        showToast("GitHubの最新版を読み込みました", "success");
+      }
+      state.conflictCtx = null;
+    }
+
+    /* =========================================================================
+       9. 安全2段階移動 ＆ 名前変更（作成→GET確認→元ファイル削除）
+       ========================================================================= */
+    async function safeMoveOrRenameFile(oldPath, newPath) {
+      if (oldPath === newPath) return;
+      const f = state.files[oldPath];
+      if (!f) return;
+
+      // Step 1: 移動先の重複チェック（ローカル ＆ GitHub）
+      if (state.files[newPath]) {
+        showToast("移動先に同じ名前のファイルが既に存在するため中止しました", "error");
+        return;
+      }
+
+      showProgressBanner("1/3 移動元データと移動先を確認中...");
+      try {
+        // 未読込ファイルは必ず先に本文を取得（空移動を絶対に防ぐ）
+        if (!f.loaded && state.connected && f.sha) {
+          const remote = await fetchRemoteFileContent(oldPath, f.sha);
+          f.content = remote.content;
+          f.sha = remote.sha;
+          f.loaded = true;
+        }
+        if (state.currentFile === oldPath) {
+          f.content = document.getElementById("editor-textarea").value;
+        }
+
+        if (state.connected) {
+          const exists = await checkRemoteExists(newPath);
+          if (exists) {
+            hideProgressBanner();
+            showErrorBanner(newPath, "移動先に既にファイルが存在するため、安全のため移動を中止しました（元ファイルは安全に保持されています）。");
+            addLog("移動中止", `${oldPath} -> ${newPath}`, false, "移動先に同名ファイルが存在");
+            return;
+          }
+
+          // Step 2: 移動先へPUT作成
+          showProgressBanner("1/3 移動先へファイルを作成中...");
+          let newSha;
+          try {
+            newSha = await ghPutFile(newPath, f.content, `Safe move: create ${newPath}`);
+          } catch (err) {
+            hideProgressBanner();
+            const info = formatGitHubError(err);
+            addLog("移動失敗", `${oldPath} -> ${newPath}`, false, `作成失敗: ${info.text}`);
+            showErrorBanner(newPath, `${info.text}（※元ファイル「${oldPath}」は削除されず安全に保持されています）`, () => safeMoveOrRenameFile(oldPath, newPath));
+            return;
+          }
+
+          // Step 3: 作成できたことをGET (no-store) で明示的に検証
+          showProgressBanner("2/3 移動先の作成をGitHub上で確認中...");
+          try {
+            const verified = await checkRemoteExists(newPath);
+            if (!verified || !verified.sha) {
+              throw new Error("作成確認GETで移動先ファイルが見つかりませんでした");
+            }
+            newSha = verified.sha;
+          } catch (err) {
+            hideProgressBanner();
+            const info = formatGitHubError(err);
+            addLog("移動検証失敗", `${oldPath} -> ${newPath}`, false, info.text);
+            showErrorBanner(newPath, `作成確認に失敗したため元ファイルの削除を中止しました。元ファイルは削除されず安全に保持されています。（${info.text}）`);
+            return;
+          }
+
+          // Step 4: Step 2 & 3 の両方が成功した場合のみ元ファイルを削除
+          if (f.sha) {
+            showProgressBanner("3/3 元ファイルを削除中...");
+            try {
+              await ghDeleteFile(oldPath, f.sha, `Safe move: remove old ${oldPath}`);
+            } catch (err) {
+              // 作成は成功しているのでデータ消失なし！
+              hideProgressBanner();
+              const info = formatGitHubError(err);
+              state.files[newPath] = {
+                content: f.content,
+                sha: newSha,
+                syncStatus: "synced",
+                localUpdatedAt: new Date().toISOString(),
+                lastError: null,
+                loaded: true,
+                lastSyncedLength: f.content.length
+              };
+              persistLocal();
+              renderTree();
+              addLog("移動(一部残存)", `${oldPath} -> ${newPath}`, false, `コピー完了・元削除失敗: ${info.text}`);
+              showErrorBanner(oldPath, `移動先へのコピーは安全に完了しましたが、元ファイルの削除のみ失敗しました（データ消失はありません）。不要であれば元ファイルを手動削除してください。`);
+              return;
+            }
+          }
+
+          delete state.files[oldPath];
+          state.files[newPath] = {
+            content: f.content,
+            sha: newSha,
+            syncStatus: "synced",
+            localUpdatedAt: new Date().toISOString(),
+            lastError: null,
+            loaded: true,
+            lastSyncedLength: f.content.length
+          };
+          addLog("安全移動", `${oldPath} -> ${newPath}`, true, "作成・確認・元削除すべて完了");
+        } else {
+          // ローカルモード
+          delete state.files[oldPath];
+          state.files[newPath] = { ...f, loaded: true };
+        }
+
+        const targetFolder = newPath.includes("/") ? newPath.slice(0, newPath.lastIndexOf("/")) : "";
+        if (targetFolder) {
+          const segs = targetFolder.split("/");
+          for (let i = 1; i <= segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
+        }
+        if (state.currentFile === oldPath) {
+          state.currentFile = newPath;
+          document.getElementById("current-file-path").textContent = newPath;
+        }
+
+        persistLocal();
+        renderTree();
+        updateUnsyncedBanner();
+        await saveOrderToGitHub();
+        showToast(`「${newPath.split("/").pop()}」を安全に移動しました`, "success");
+      } finally {
+        hideProgressBanner();
+      }
+    }
+
+    /* =========================================================================
+       10. 全ファイル一括バックアップ（JSON / Markdown / クリップボード）＆ 復元
+       ========================================================================= */
+    function openBackupModal() {
+      document.getElementById("backup-progress-wrap").classList.add("hidden");
+      document.getElementById("backup-import-file").value = "";
+      openModal("modal-backup");
+    }
+
+    async function ensureAllFilesLoadedForBackup() {
+      const unloaded = Object.keys(state.files).filter(p => !isSystemFile(p) && !state.files[p].loaded && state.files[p].sha);
+      if (!state.connected || unloaded.length === 0) return;
+
+      const wrap = document.getElementById("backup-progress-wrap");
+      const txt = document.getElementById("backup-progress-text");
+      const fill = document.getElementById("backup-progress-fill");
+      wrap.classList.remove("hidden");
+
+      for (let i = 0; i < unloaded.length; i++) {
+        const p = unloaded[i];
+        txt.textContent = `未読込ファイルを取得中... (${i + 1} / ${unloaded.length})`;
+        fill.style.width = `${Math.round(((i + 1) / unloaded.length) * 100)}%`;
+        try {
+          const remote = await fetchRemoteFileContent(p, state.files[p].sha);
+          state.files[p].content = remote.content;
+          state.files[p].sha = remote.sha;
+          state.files[p].loaded = true;
+          state.files[p].lastSyncedLength = remote.content.length;
+        } catch (e) {
+          addLog("バックアップ取得", p, false, formatGitHubError(e).text);
+        }
+      }
+      persistLocal();
+    }
+
+    async function exportFullBackupJson(copyToClipboard = false) {
+      await ensureAllFilesLoadedForBackup();
+
+      const filesOut = {};
+      for (const [p, f] of Object.entries(state.files)) {
+        if (!isSystemFile(p)) {
+          filesOut[p] = {
+            content: f.content || "",
+            syncStatus: f.syncStatus,
+            localUpdatedAt: f.localUpdatedAt
+          };
+        }
+      }
+
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        folders: getAllFolderPaths(),
+        orderMap: state.orderMap,
+        bookmarks: state.bookmarks,
+        files: filesOut
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+
+      if (copyToClipboard) {
+        copyTextFallback(jsonStr);
+        showToast("全バックアップJSONをクリップボードにコピーしました", "success");
+        addLog("バックアップ", "clipboard", true, `${Object.keys(filesOut).length}ファイルをコピー`);
+        return;
+      }
+
+      const fname = `workspace-backup-${formatTimestamp(new Date(), false)}.json`;
+      downloadTextFile(fname, jsonStr, "application/json");
+      addLog("バックアップ", fname, true, `${Object.keys(filesOut).length}ファイルを書き出し`);
+      showToast(`バックアップ「${fname}」を保存しました`, "success");
+    }
+
+    async function exportAllMarkdown() {
+      await ensureAllFilesLoadedForBackup();
+      const paths = Object.keys(state.files).filter(p => !isSystemFile(p)).sort((a, b) => a.localeCompare(b, "ja"));
+      const md = paths.map(p => `<!-- FILE: ${p} -->\n# ${p}\n\n${state.files[p].content || ""}\n\n---\n`).join("\n");
+      const fname = `workspace-notes-${formatTimestamp(new Date(), false)}.md`;
+      downloadTextFile(fname, md, "text/markdown");
+      addLog("MD書き出し", fname, true, `${paths.length}ノートを書き出し`);
+      showToast(`Markdown「${fname}」を書き出しました`, "success");
+    }
+
+    function handleBackupFileSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || ""));
+          if (!data || typeof data.files !== "object") throw new Error("有効なバックアップJSONではありません");
+          const fileCount = Object.keys(data.files).length;
+          const bmCount = Array.isArray(data.bookmarks) ? data.bookmarks.length : 0;
+
+          openConfirmModal(
+            "バックアップから復元",
+            `ノート: ${fileCount} 件\n記事アーカイブ: ${bmCount} 件\n\nこれらを端末内へ復元しますか？\n（※既存の未送信編集は上書きせず、復元データは「未送信」として安全に取り込まれます）`,
+            () => executeRestoreBackup(data),
+            "復元を実行"
+          );
+        } catch (err) {
+          showToast(`JSON読込エラー: ${err.message}`, "error");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function executeRestoreBackup(data) {
+      let imported = 0;
+      let skipped = 0;
+      for (const [path, item] of Object.entries(data.files || {})) {
+        const content = typeof item === "string" ? item : (item.content || "");
+        const existing = state.files[path];
+        if (existing && isLocalProtected(existing)) {
+          skipped++;
+          continue;
+        }
+        if (existing && existing.syncStatus === "synced" && existing.loaded && existing.content === content) {
+          skipped++;
+          continue;
+        }
+        state.files[path] = {
+          content,
+          sha: existing ? existing.sha : null,
+          syncStatus: existing && existing.sha ? "unsynced" : "local-only",
+          localUpdatedAt: new Date().toISOString(),
+          lastError: null,
+          loaded: true,
+          lastSyncedLength: existing ? existing.lastSyncedLength : 0
+        };
+        imported++;
+      }
+
+      if (Array.isArray(data.bookmarks) && data.bookmarks.length && state.bookmarksStatus === "synced") {
+        const ids = new Set(state.bookmarks.map(b => b.id));
+        for (const b of data.bookmarks) {
+          if (!ids.has(b.id)) {
+            state.bookmarks.push(b);
+            state.bookmarksStatus = "unsynced";
+          }
+        }
+      }
+
+      if (data.orderMap && typeof data.orderMap === "object") {
+        state.orderMap = { ...data.orderMap, ...state.orderMap };
+      }
+
+      persistLocal();
+      renderTree();
+      renderArchive();
+      updateUnsyncedBanner();
+      closeModal("modal-backup");
+      addLog("復元", "-", true, `復元: ${imported}件 / スキップ: ${skipped}件`);
+      showToast(`${imported}件を復元しました（スキップ ${skipped}件）`, "success");
+    }
+
+    function downloadTextFile(filename, text, mime) {
+      const blob = new Blob([text], { type: `${mime};charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+    }
+
+    /* =========================================================================
+       11. ツリー構築・並び替え・D&D・メニュー
        ========================================================================= */
     function buildTree(paths) {
       const root = { folders: {}, files: [], fullPath: "" };
@@ -1828,9 +2858,7 @@
           cur = cur.folders[fname];
         }
         const fileName = parts[parts.length - 1];
-        if (!fileName.startsWith(".")) {
-          cur.files.push({ name: fileName, path });
-        }
+        if (!fileName.startsWith(".")) cur.files.push({ name: fileName, path });
       }
       return root;
     }
@@ -1878,9 +2906,9 @@
           row.ondrop = (e) => onItemDrop(e, row, item, node.fullPath);
 
           const isOpen = q ? true : state.openFolders.has(item.path);
-
           const label = document.createElement("div");
           label.className = "tree-label";
+
           if (item.type === "folder") {
             label.onclick = () => toggleFolder(item.path);
             label.innerHTML = `
@@ -1889,9 +2917,11 @@
               <span class="tree-name">${escHtml(item.name)}</span>
             `;
           } else {
+            const f = state.files[item.path];
+            const st = state.connected ? (f ? f.syncStatus : "synced") : "synced";
             label.onclick = () => handleSelectFile(item.path);
             label.innerHTML = `
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;color:var(--text-muted);margin-left:14px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <span class="status-dot ${st}" style="margin-left:14px;" title="${st}"></span>
               <span class="tree-name">${escHtml(item.name)}</span>
             `;
           }
@@ -1905,14 +2935,12 @@
             up.className = "reorder-btn";
             up.textContent = "▲";
             up.disabled = idx === 0;
-            up.style.opacity = idx === 0 ? "0.35" : "1";
             up.onclick = (e) => { e.stopPropagation(); shiftItemOrder(node.fullPath, item.name, -1); };
 
             const dn = document.createElement("button");
             dn.className = "reorder-btn";
             dn.textContent = "▼";
             dn.disabled = idx === children.length - 1;
-            dn.style.opacity = idx === children.length - 1 ? "0.35" : "1";
             dn.onclick = (e) => { e.stopPropagation(); shiftItemOrder(node.fullPath, item.name, 1); };
 
             btns.appendChild(up);
@@ -1932,7 +2960,6 @@
 
             const more = document.createElement("button");
             more.className = "row-icon-btn row-menu-trigger";
-            more.title = "フォルダメニュー";
             more.textContent = "⋯";
             more.onclick = (e) => { e.stopPropagation(); openItemContextMenu(e, item, node.fullPath); };
 
@@ -1942,13 +2969,12 @@
           } else {
             const mv = document.createElement("button");
             mv.className = "row-icon-btn";
-            mv.title = "別フォルダへ移動";
+            mv.title = "別フォルダへ安全移動";
             mv.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
             mv.onclick = (e) => { e.stopPropagation(); openMoveModal(item.path); };
 
             const more = document.createElement("button");
             more.className = "row-icon-btn row-menu-trigger";
-            more.title = "ファイルメニュー";
             more.textContent = "⋯";
             more.onclick = (e) => { e.stopPropagation(); openItemContextMenu(e, item, node.fullPath); };
 
@@ -1958,10 +2984,7 @@
 
           row.appendChild(btns);
           frag.appendChild(row);
-
-          if (item.type === "folder" && isOpen) {
-            frag.appendChild(renderNode(item.node, depth + 1));
-          }
+          if (item.type === "folder" && isOpen) frag.appendChild(renderNode(item.node, depth + 1));
         });
         return frag;
       }
@@ -2008,57 +3031,48 @@
       await saveOrderToGitHub();
     }
 
-    /* =========================================================================
-       7. PC Drag & Drop（並び替え ＆ フォルダ移動）
-       ========================================================================= */
-    function clearDragClasses(el) {
-      el.classList.remove("drag-before", "drag-after", "drag-into");
+    async function saveOrderToGitHub() {
+      persistLocal();
+      if (!state.connected) return;
+      try {
+        state.orderSha = await ghPutFile(ORDER_FILE_PATH, JSON.stringify(state.orderMap, null, 2), "Update order", state.orderSha);
+      } catch (e) {}
     }
 
+    /* PC Drag & Drop */
+    function clearDragClasses(el) { el.classList.remove("drag-before", "drag-after", "drag-into"); }
     function onItemDragStart(e, item, parentPath) {
       state.dragInfo = { type: item.type, path: item.path, parent: parentPath, name: item.name };
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", item.path);
-      if (item.type === "file") {
-        document.getElementById("root-drop-zone").classList.remove("hidden");
-      }
+      if (item.type === "file") document.getElementById("root-drop-zone").classList.remove("hidden");
     }
-
     function onItemDragEnd() {
       state.dragInfo = null;
       document.getElementById("root-drop-zone").classList.add("hidden");
       document.querySelectorAll(".tree-row").forEach(clearDragClasses);
     }
-
     function onItemDragOver(e, row, targetItem) {
       if (!state.dragInfo || state.dragInfo.path === targetItem.path) return;
       e.preventDefault();
       clearDragClasses(row);
       const rect = row.getBoundingClientRect();
       const ratio = (e.clientY - rect.top) / rect.height;
-
-      if (targetItem.type === "folder" && state.dragInfo.type === "file" && ratio > 0.25 && ratio < 0.75) {
-        row.classList.add("drag-into");
-      } else if (ratio < 0.5) {
-        row.classList.add("drag-before");
-      } else {
-        row.classList.add("drag-after");
-      }
+      if (targetItem.type === "folder" && state.dragInfo.type === "file" && ratio > 0.25 && ratio < 0.75) row.classList.add("drag-into");
+      else if (ratio < 0.5) row.classList.add("drag-before");
+      else row.classList.add("drag-after");
     }
-
     async function onItemDrop(e, row, targetItem, targetParent) {
       e.preventDefault();
       const drag = state.dragInfo;
-      const mode = row.classList.contains("drag-into") ? "into"
-        : (row.classList.contains("drag-before") ? "before" : "after");
+      const mode = row.classList.contains("drag-into") ? "into" : (row.classList.contains("drag-before") ? "before" : "after");
       clearDragClasses(row);
       if (!drag || drag.path === targetItem.path) return;
-
       if (mode === "into" && targetItem.type === "folder" && drag.type === "file") {
-        await moveFileToFolder(drag.path, targetItem.path);
+        const newPath = `${targetItem.path}/${drag.name}`;
+        await safeMoveOrRenameFile(drag.path, newPath);
         return;
       }
-
       if (drag.parent === targetParent) {
         const names = getSiblingNames(targetParent).filter(n => n !== drag.name);
         let insertIdx = names.indexOf(targetItem.name);
@@ -2069,29 +3083,24 @@
         renderTree();
         await saveOrderToGitHub();
       } else if (drag.type === "file") {
-        await moveFileToFolder(drag.path, targetParent);
+        const newPath = targetParent ? `${targetParent}/${drag.name}` : drag.name;
+        await safeMoveOrRenameFile(drag.path, newPath);
       }
     }
-
     function onRootDragOver(e) {
       if (!state.dragInfo || state.dragInfo.type !== "file") return;
       e.preventDefault();
       document.getElementById("root-drop-zone").classList.add("drag-over");
     }
-    function onRootDragLeave() {
-      document.getElementById("root-drop-zone").classList.remove("drag-over");
-    }
+    function onRootDragLeave() { document.getElementById("root-drop-zone").classList.remove("drag-over"); }
     async function onRootDrop(e) {
       e.preventDefault();
       document.getElementById("root-drop-zone").classList.remove("drag-over");
       if (state.dragInfo && state.dragInfo.type === "file") {
-        await moveFileToFolder(state.dragInfo.path, "");
+        await safeMoveOrRenameFile(state.dragInfo.path, state.dragInfo.name);
       }
     }
 
-    /* =========================================================================
-       8. コンテキストメニュー・移動・作成・名前変更・削除
-       ========================================================================= */
     function openItemContextMenu(e, item, parentPath) {
       const menu = document.getElementById("context-menu");
       menu.innerHTML = "";
@@ -2102,121 +3111,51 @@
         btn.onclick = () => { hideContextMenu(); onClick(); };
         menu.appendChild(btn);
       };
-
-      if (item.type === "file") {
-        addItem("別フォルダへ移動", () => openMoveModal(item.path));
-      }
+      if (item.type === "file") addItem("別フォルダへ安全移動", () => openMoveModal(item.path));
       addItem("名前を変更", () => openRenameModal(item.type, item.path));
       addItem("上へ移動", () => shiftItemOrder(parentPath, item.name, -1));
       addItem("下へ移動", () => shiftItemOrder(parentPath, item.name, 1));
       addItem(item.type === "folder" ? "フォルダを削除" : "ファイルを削除", () => confirmDeleteItem(item.type, item.path), true);
 
       menu.classList.remove("hidden");
-      const x = Math.min(e.clientX, window.innerWidth - 190);
-      const y = Math.min(e.clientY, window.innerHeight - 220);
-      menu.style.left = `${Math.max(8, x)}px`;
-      menu.style.top = `${Math.max(8, y)}px`;
+      menu.style.left = `${Math.max(8, Math.min(e.clientX, window.innerWidth - 195))}px`;
+      menu.style.top = `${Math.max(8, Math.min(e.clientY, window.innerHeight - 220))}px`;
     }
-
-    function hideContextMenu() {
-      document.getElementById("context-menu").classList.add("hidden");
-    }
+    function hideContextMenu() { document.getElementById("context-menu").classList.add("hidden"); }
 
     function getAllFolderPaths() {
       const set = new Set();
       for (const path of Object.keys(state.files)) {
         if (path === ORDER_FILE_PATH || path.startsWith("_data/")) continue;
         const parts = path.split("/");
-        for (let i = 1; i < parts.length; i++) {
-          set.add(parts.slice(0, i).join("/"));
-        }
+        for (let i = 1; i < parts.length; i++) set.add(parts.slice(0, i).join("/"));
       }
       return [...set].sort((a, b) => a.localeCompare(b, "ja"));
     }
 
     function openMoveModal(filePath) {
-      if (!filePath || !state.files[filePath]) {
-        showToast("移動するファイルを選択してください", "error");
-        return;
-      }
-      state.moveTargetPath = filePath;
+      if (!filePath || !state.files[filePath]) { showToast("移動するファイルを選択してください", "error"); return; }
       const currentParent = filePath.includes("/") ? filePath.slice(0, filePath.lastIndexOf("/")) : "";
+      const fileName = filePath.split("/").pop();
       document.getElementById("move-target-label").textContent = `移動対象: ${filePath}`;
-
       const list = document.getElementById("move-folder-list");
       list.innerHTML = "";
-
-      const folders = ["", ...getAllFolderPaths()];
-      folders.forEach(folderPath => {
+      ["", ...getAllFolderPaths()].forEach(folderPath => {
         const depth = folderPath ? folderPath.split("/").length : 0;
         const btn = document.createElement("button");
         btn.className = `move-folder-item${folderPath === currentParent ? " current" : ""}`;
         btn.style.paddingLeft = `${depth * 14 + 10}px`;
-        btn.innerHTML = `<span>${folderPath === "" ? "📁 / （ルート最上位）" : "📁 " + escHtml(folderPath)}</span>`;
+        btn.textContent = folderPath === "" ? "📁 / （ルート最上位）" : `📁 ${folderPath}`;
         btn.onclick = () => {
           closeModal("modal-move");
-          if (folderPath !== currentParent) moveFileToFolder(filePath, folderPath);
+          if (folderPath !== currentParent) {
+            const dest = folderPath ? `${folderPath}/${fileName}` : fileName;
+            safeMoveOrRenameFile(filePath, dest);
+          }
         };
         list.appendChild(btn);
       });
-
       openModal("modal-move");
-    }
-
-    async function moveFileToFolder(oldPath, targetFolder) {
-      const fileName = oldPath.split("/").pop();
-      const newPath = targetFolder ? `${targetFolder}/${fileName}` : fileName;
-      if (oldPath === newPath) return;
-      if (state.files[newPath]) {
-        showToast("移動先に同じ名前のファイルが存在します", "error");
-        return;
-      }
-
-      let content = state.currentFile === oldPath
-        ? document.getElementById("editor-textarea").value
-        : (state.files[oldPath].content || "");
-      let oldSha = state.files[oldPath].sha;
-
-      if (state.connected && (!state.files[oldPath].loaded || state.currentFile !== oldPath)) {
-        try {
-          const remote = await fetchRemoteFileContent(oldPath, oldSha);
-          content = remote.content;
-          oldSha = remote.sha;
-        } catch (err) {
-          handleApiError("移動元ファイルの取得", err);
-          return;
-        }
-      }
-
-      let newSha = null;
-      if (state.connected) {
-        setSyncStatus("syncing");
-        try {
-          newSha = await ghPutFile(newPath, content, `Move ${oldPath} -> ${newPath}`);
-          if (oldSha) await ghDeleteFile(oldPath, oldSha, `Remove old path ${oldPath}`);
-          setSyncStatus("synced");
-        } catch (err) {
-          setSyncStatus("error");
-          handleApiError("ファイル移動", err);
-          return;
-        }
-      }
-
-      delete state.files[oldPath];
-      state.files[newPath] = { content, sha: newSha, loaded: true };
-      if (targetFolder) {
-        const segs = targetFolder.split("/");
-        for (let i = 1; i <= segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
-      }
-      if (state.currentFile === oldPath) {
-        state.currentFile = newPath;
-        document.getElementById("current-file-path").textContent = newPath;
-      }
-
-      persistLocal();
-      renderTree();
-      await saveOrderToGitHub();
-      showToast(`「${fileName}」を移動しました`, "success");
     }
 
     function openCreateModal(type, parentPath) {
@@ -2225,7 +3164,6 @@
       document.getElementById("create-name-label").textContent = type === "folder" ? "フォルダ名" : "ファイル名（.md 省略可）";
       document.getElementById("create-parent").value = parentPath || "";
       document.getElementById("create-name").value = "";
-      document.getElementById("create-name").placeholder = type === "folder" ? "例: 演習ノート" : "例: 問題2.md";
       openModal("modal-create");
       setTimeout(() => document.getElementById("create-name").focus(), 40);
     }
@@ -2234,24 +3172,16 @@
       const parent = document.getElementById("create-parent").value.trim().replace(/^\/+|\/+$/g, "");
       let name = document.getElementById("create-name").value.trim().replace(/^\/+|\/+$/g, "");
       if (!name) { showToast("名前を入力してください", "error"); return; }
-
       let fullPath = parent ? `${parent}/${name}` : name;
 
       if (state.createType === "folder") {
         const keepPath = `${fullPath}/.gitkeep`;
         let sha = null;
         if (state.connected) {
-          setSyncStatus("syncing");
-          try {
-            sha = await ghPutFile(keepPath, "", `Create folder ${fullPath}`);
-            setSyncStatus("synced");
-          } catch (err) {
-            setSyncStatus("error");
-            handleApiError("フォルダ作成", err);
-            return;
-          }
+          try { sha = await ghPutFile(keepPath, "", `Create folder ${fullPath}`); }
+          catch (err) { showErrorBanner(keepPath, err); return; }
         }
-        state.files[keepPath] = { content: "", sha, loaded: true };
+        state.files[keepPath] = { content: "", sha, syncStatus: "synced", localUpdatedAt: null, lastError: null, loaded: true, lastSyncedLength: 0 };
         const segs = fullPath.split("/");
         for (let i = 1; i <= segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
         closeModal("modal-create");
@@ -2262,12 +3192,20 @@
         if (!name.includes(".")) fullPath += ".md";
         if (state.files[fullPath]) { showToast("同名のファイルが既にあります", "error"); return; }
         const initText = `# ${name.replace(/\.(md|txt)$/i, "")}\n\n`;
-        state.files[fullPath] = { content: initText, sha: null, loaded: true };
+        state.files[fullPath] = {
+          content: initText,
+          sha: null,
+          syncStatus: state.connected ? "local-only" : "synced",
+          localUpdatedAt: new Date().toISOString(),
+          lastError: null,
+          loaded: true,
+          lastSyncedLength: 0
+        };
         const segs = fullPath.split("/");
         for (let i = 1; i < segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
         closeModal("modal-create");
         await openFile(fullPath, { forceRemote: false });
-        await saveCurrentFile();
+        await pushFileToGitHub(fullPath, { skipShrink: true });
       }
     }
 
@@ -2282,83 +3220,24 @@
       const target = state.renameTarget;
       const newName = document.getElementById("rename-input").value.trim().replace(/[\/]/g, "");
       if (!target || !newName) return;
-
       const parent = target.path.includes("/") ? target.path.slice(0, target.path.lastIndexOf("/")) : "";
       const newPath = parent ? `${parent}/${newName}` : newName;
-      if (newPath === target.path) { closeModal("modal-rename"); return; }
-
       closeModal("modal-rename");
+      if (newPath === target.path) return;
 
       if (target.type === "file") {
-        if (state.files[newPath]) { showToast("同名のファイルが既にあります", "error"); return; }
-        let content = state.currentFile === target.path
-          ? document.getElementById("editor-textarea").value
-          : state.files[target.path].content;
-        let oldSha = state.files[target.path].sha;
-        if (state.connected && (!state.files[target.path].loaded || state.currentFile !== target.path)) {
-          const remote = await fetchRemoteFileContent(target.path, oldSha);
-          content = remote.content;
-          oldSha = remote.sha;
-        }
-        let newSha = null;
-        if (state.connected) {
-          setSyncStatus("syncing");
-          try {
-            newSha = await ghPutFile(newPath, content, `Rename ${target.path} -> ${newPath}`);
-            if (oldSha) await ghDeleteFile(target.path, oldSha, `Delete old ${target.path}`);
-            setSyncStatus("synced");
-          } catch (err) {
-            setSyncStatus("error");
-            handleApiError("名前変更", err);
-            return;
-          }
-        }
-        delete state.files[target.path];
-        state.files[newPath] = { content, sha: newSha, loaded: true };
-        if (state.currentFile === target.path) {
-          state.currentFile = newPath;
-          document.getElementById("current-file-path").textContent = newPath;
-        }
+        await safeMoveOrRenameFile(target.path, newPath);
       } else {
         const prefix = target.path + "/";
         const targets = Object.keys(state.files).filter(p => p.startsWith(prefix));
-        try {
-          if (state.connected) setSyncStatus("syncing");
-          for (const oldP of targets) {
-            const destP = newPath + "/" + oldP.slice(prefix.length);
-            const f = state.files[oldP];
-            let content = f.content;
-            let oldSha = f.sha;
-            if (state.connected && !f.loaded) {
-              const remote = await fetchRemoteFileContent(oldP, oldSha);
-              content = remote.content;
-              oldSha = remote.sha;
-            }
-            let newSha = null;
-            if (state.connected) {
-              newSha = await ghPutFile(destP, content, `Rename folder ${target.path} -> ${newPath}`);
-              if (oldSha) await ghDeleteFile(oldP, oldSha, `Delete old ${oldP}`);
-            }
-            delete state.files[oldP];
-            state.files[destP] = { content, sha: newSha, loaded: true };
-            if (state.currentFile === oldP) {
-              state.currentFile = destP;
-              document.getElementById("current-file-path").textContent = destP;
-            }
-          }
-          if (state.connected) setSyncStatus("synced");
-        } catch (err) {
-          setSyncStatus("error");
-          handleApiError("フォルダ名変更", err);
-          return;
+        for (const oldP of targets) {
+          const destP = newPath + "/" + oldP.slice(prefix.length);
+          await safeMoveOrRenameFile(oldP, destP);
         }
         state.openFolders.delete(target.path);
         state.openFolders.add(newPath);
+        renderTree();
       }
-
-      persistLocal();
-      renderTree();
-      showToast("名前を変更しました", "success");
     }
 
     function confirmDeleteItem(type, path) {
@@ -2369,8 +3248,6 @@
         const targets = type === "folder"
           ? Object.keys(state.files).filter(p => p.startsWith(path + "/"))
           : [path];
-
-        if (state.connected) setSyncStatus("syncing");
         try {
           for (const p of targets) {
             if (state.connected && state.files[p].sha) {
@@ -2378,13 +3255,12 @@
             }
             delete state.files[p];
           }
-          if (state.connected) setSyncStatus("synced");
+          addLog("削除", path, true, `${targets.length}件削除`);
         } catch (err) {
-          setSyncStatus("error");
-          handleApiError("削除", err);
+          addLog("削除", path, false, formatGitHubError(err).text);
+          showErrorBanner(path, err);
           return;
         }
-
         if (state.currentFile && !state.files[state.currentFile]) {
           const next = Object.keys(state.files).find(p => !isSystemFile(p));
           if (next) openFile(next);
@@ -2392,122 +3268,17 @@
         }
         persistLocal();
         renderTree();
+        updateUnsyncedBanner();
         showToast("削除しました", "success");
       });
     }
 
     /* =========================================================================
-       9. エディタ・プレビュー・ルビ＆縦書き
+       12. プレビュー・執筆補助・記事アーカイブ・モーダル類
        ========================================================================= */
-    function handleSelectFile(path) {
-      if (state.currentFile === path) {
-        toggleMobileDrawer(false);
-        return;
-      }
-      if (state.unsaved) {
-        openConfirmModal(
-          "未保存の変更があります",
-          `「${state.currentFile}」の未保存の変更を破棄して、別のファイルを開きますか？`,
-          () => openFile(path, { forceRemote: true })
-        );
-      } else {
-        openFile(path, { forceRemote: true });
-      }
-    }
-
-    /**
-     * ファイルを開く
-     * GitHub接続済みで未保存変更がない場合は、古いlocalStorageキャッシュを優先せず
-     * 必ずGitHubから最新本文（blob sha経由 / 失敗時 contents）を取得する。
-     */
-    async function openFile(path, options = {}) {
-      if (!state.files[path]) return;
-      const forceRemote = options.forceRemote !== undefined ? options.forceRemote : true;
-
-      state.currentFile = path;
-      state.unsaved = false;
-      document.getElementById("unsaved-dot").classList.add("hidden");
-      document.getElementById("current-file-path").textContent = path;
-      renderTree();
-      toggleMobileDrawer(false);
-
-      const f = state.files[path];
-      if (state.connected && forceRemote && f.sha) {
-        setSyncStatus("syncing");
-        try {
-          const remote = await fetchRemoteFileContent(path, f.sha);
-          f.content = remote.content;
-          f.sha = remote.sha;
-          f.loaded = true;
-          persistLocal();
-          setSyncStatus("synced");
-        } catch (err) {
-          setSyncStatus("error");
-          handleApiError("ファイル読み込み", err);
-          return;
-        }
-      }
-
-      document.getElementById("editor-textarea").value = f.content || "";
-      updateStatsAndPreview();
-    }
-
-    function clearEditor() {
-      state.currentFile = null;
-      state.unsaved = false;
-      document.getElementById("current-file-path").textContent = "ファイル未選択";
-      document.getElementById("editor-textarea").value = "";
-      updateStatsAndPreview();
-    }
-
-    let draftTimer = null;
-    function handleEditorInput() {
-      updateStatsAndPreview();
-      if (!state.currentFile) return;
-      state.unsaved = true;
-      document.getElementById("unsaved-dot").classList.remove("hidden");
-      if (state.connected) setSyncStatus("unsaved");
-      clearTimeout(draftTimer);
-      draftTimer = setTimeout(() => {
-        if (state.currentFile && state.files[state.currentFile]) {
-          state.files[state.currentFile].content = document.getElementById("editor-textarea").value;
-          persistLocal();
-        }
-      }, 500);
-    }
-
-    async function saveCurrentFile() {
-      if (!state.currentFile) { showToast("保存するファイルがありません", "error"); return; }
-      const path = state.currentFile;
-      const content = document.getElementById("editor-textarea").value;
-      state.files[path].content = content;
-      state.files[path].loaded = true;
-      persistLocal();
-
-      if (!state.connected) {
-        state.unsaved = false;
-        document.getElementById("unsaved-dot").classList.add("hidden");
-        showToast("ローカルに保存しました", "success");
-        return;
-      }
-
-      setSyncStatus("syncing");
-      hideErrorBanner();
-      try {
-        state.files[path].sha = await ghPutFile(path, content, `Update ${path}`, state.files[path].sha);
-        state.unsaved = false;
-        document.getElementById("unsaved-dot").classList.add("hidden");
-        setSyncStatus("synced");
-        persistLocal();
-        showToast("GitHubへ保存しました", "success");
-      } catch (err) {
-        setSyncStatus("error");
-        handleApiError("保存", err);
-      }
-    }
-
     function insertSnippet(before, after, placeholder = "") {
       const ta = document.getElementById("editor-textarea");
+      if (ta.disabled) return;
       const s = ta.selectionStart, e = ta.selectionEnd;
       const sel = ta.value.slice(s, e) || placeholder;
       ta.setRangeText(before + sel + after, s, e, "end");
@@ -2518,6 +3289,7 @@
 
     function insertRuby() {
       const ta = document.getElementById("editor-textarea");
+      if (ta.disabled) return;
       const s = ta.selectionStart, e = ta.selectionEnd;
       const sel = ta.value.slice(s, e) || "漢字";
       ta.setRangeText(`｜${sel}《かんじ》`, s, e, "end");
@@ -2540,7 +3312,6 @@
       html = html.replace(/([一-龥々ヶ]+)《([^《》\n]+)》/g, '<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>');
       html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
       html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
-
       return html.split("\n").map(line => {
         if (line.startsWith("### ")) return `<h3>${line.slice(4)}</h3>`;
         if (line.startsWith("## ")) return `<h2>${line.slice(3)}</h2>`;
@@ -2564,12 +3335,10 @@
       state.previewVisible = force !== undefined ? force : !state.previewVisible;
       updatePreviewUI();
     }
-
     function updatePreviewUI() {
       document.getElementById("preview-pane").classList.toggle("hidden", !state.previewVisible);
       document.getElementById("btn-toggle-preview").classList.toggle("active", state.previewVisible);
     }
-
     function setWritingMode(mode, save = true) {
       state.writingMode = mode;
       document.getElementById("preview-output").classList.toggle("vertical", mode === "vertical");
@@ -2578,9 +3347,7 @@
       if (save) savePrefs();
     }
 
-    /* =========================================================================
-       10. 記事アーカイブ（bookmarks.json）
-       ========================================================================= */
+    /* 記事アーカイブ */
     function renderArchive() {
       const q = (document.getElementById("archive-search").value || "").trim().toLowerCase();
       const tagMap = {};
@@ -2675,24 +3442,114 @@
       } else {
         state.bookmarks.unshift(entry);
       }
+      state.bookmarksStatus = state.connected ? "unsynced" : "synced";
       closeModal("modal-bookmark");
       renderArchive();
+      updateUnsyncedBanner();
       await saveBookmarksToGitHub();
-      showToast("記事を保存しました", "success");
     }
 
     function deleteBookmark(id) {
       openConfirmModal("記事の削除", "この記事をアーカイブから削除しますか？", async () => {
         state.bookmarks = state.bookmarks.filter(x => x.id !== id);
+        state.bookmarksStatus = state.connected ? "unsynced" : "synced";
         renderArchive();
+        updateUnsyncedBanner();
         await saveBookmarksToGitHub();
-        showToast("記事を削除しました", "success");
       });
     }
 
-    /* =========================================================================
-       11. モード・外観・設定・ユーティリティ
-       ========================================================================= */
+    async function saveBookmarksToGitHub() {
+      persistLocal();
+      if (!state.connected) { showToast("記事をローカルに保存しました", "success"); return; }
+      setGlobalSyncStatus("syncing");
+      try {
+        state.bookmarksSha = await ghPutFile(
+          state.bookmarksPath,
+          JSON.stringify(state.bookmarks, null, 2),
+          "Update bookmarks archive",
+          state.bookmarksSha
+        );
+        state.bookmarksStatus = "synced";
+        persistLocal();
+        updateUnsyncedBanner();
+        setGlobalSyncStatus(getUnsyncedPaths().length ? "unsaved" : "synced");
+        addLog("記事保存", state.bookmarksPath, true, `${state.bookmarks.length}件保存`);
+        showToast("記事をGitHubへ保存しました", "success");
+      } catch (err) {
+        state.bookmarksStatus = "error";
+        persistLocal();
+        updateUnsyncedBanner();
+        setGlobalSyncStatus("error");
+        addLog("記事保存", state.bookmarksPath, false, formatGitHubError(err).text);
+        showErrorBanner(state.bookmarksPath, err, () => saveBookmarksToGitHub());
+      }
+    }
+
+    /* 未送信一覧 & 通信ログモーダル */
+    function openUnsyncedListModal() {
+      const body = document.getElementById("unsynced-list-body");
+      body.innerHTML = "";
+      const paths = getUnsyncedPaths();
+      if (!paths.length && state.bookmarksStatus === "synced") {
+        body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:16px;">未送信のファイルはありません</div>`;
+      } else {
+        paths.forEach(p => {
+          const f = state.files[p];
+          const row = document.createElement("div");
+          row.className = "log-item";
+          row.style.display = "flex";
+          row.style.justifyContent = "space-between";
+          row.style.alignItems = "center";
+          row.style.gap = "8px";
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-weight:700;word-break:break-all;">${escHtml(p)}</div>
+              <div style="color:var(--text-muted);">${f.content.length}文字 / ${f.lastError ? escHtml(f.lastError) : "未送信"}</div>
+            </div>
+            <button class="btn-outline" style="padding:4px 8px;font-size:11px;flex-shrink:0;" onclick="closeModal('modal-unsynced');openFile('${escAttr(p)}',{forceRemote:false});">開く</button>
+          `;
+          body.appendChild(row);
+        });
+        if (state.bookmarksStatus !== "synced") {
+          const row = document.createElement("div");
+          row.className = "log-item";
+          row.innerHTML = `<strong>${escHtml(state.bookmarksPath)}</strong>（記事アーカイブ未送信）`;
+          body.appendChild(row);
+        }
+      }
+      openModal("modal-unsynced");
+    }
+
+    function openLogsModal() {
+      const body = document.getElementById("logs-body");
+      body.innerHTML = "";
+      if (!state.logs.length) {
+        body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:16px;">まだ通信ログはありません</div>`;
+      } else {
+        state.logs.forEach(l => {
+          const div = document.createElement("div");
+          div.className = `log-item ${l.ok ? "ok" : "error"}`;
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;font-weight:700;">
+              <span>[${escHtml(l.action)}] ${escHtml(l.path)}</span>
+              <span>${escHtml(l.time)}</span>
+            </div>
+            <div style="margin-top:2px;">${escHtml(l.message)}</div>
+          `;
+          body.appendChild(div);
+        });
+      }
+      openModal("modal-logs");
+    }
+
+    function clearLogs() {
+      state.logs = [];
+      localStorage.removeItem(KEYS.LOGS);
+      openLogsModal();
+    }
+
+    /* モード・外観・設定・ユーティリティ */
     function switchMode(mode) {
       state.mode = mode;
       document.getElementById("mode-editor").classList.toggle("hidden", mode !== "editor");
@@ -2710,22 +3567,18 @@
       bd.classList.toggle("hidden", !open);
     }
 
-    function togglePcSidebar() {
-      document.getElementById("sidebar").classList.toggle("collapsed");
-    }
+    function togglePcSidebar() { document.getElementById("sidebar").classList.toggle("collapsed"); }
 
-    function setSyncStatus(s) {
-      const dot = document.getElementById("sync-dot");
-      const txt = document.getElementById("sync-text");
-      dot.className = `sync-dot ${s}`;
-      const labels = { local: "ローカル", synced: "同期済み", unsaved: "未保存", syncing: "同期中", error: "エラー" };
-      txt.textContent = labels[s] || "ローカル";
+    function setGlobalSyncStatus(s) {
+      document.getElementById("sync-dot").className = `sync-dot ${s}`;
+      const labels = { local: "ローカル", synced: "同期済", unsaved: "未送信あり", syncing: "通信中", error: "エラー" };
+      document.getElementById("sync-text").textContent = labels[s] || "ローカル";
     }
 
     function openSettingsModal() {
       document.getElementById("cfg-owner").value = state.config.owner || "";
       document.getElementById("cfg-repo").value = state.config.repo || "";
-      document.getElementById("cfg-branch").value = state.config.branch || "main";
+      document.getElementById("cfg-branch").value = state.config.branch || "";
       document.getElementById("cfg-token").value = state.config.token || "";
       openModal("modal-settings");
     }
@@ -2733,15 +3586,15 @@
     async function saveSettingsAndConnect() {
       const owner = document.getElementById("cfg-owner").value.trim();
       const repo = document.getElementById("cfg-repo").value.trim();
-      const branch = document.getElementById("cfg-branch").value.trim() || "main";
+      const branch = document.getElementById("cfg-branch").value.trim();
       const token = document.getElementById("cfg-token").value.trim();
-      if (!owner || !repo || !token) { showToast("3項目すべて入力してください", "error"); return; }
+      if (!owner || !repo || !token) { showToast("ユーザー名・リポジトリ名・トークンを入力してください", "error"); return; }
       state.config = { owner, repo, branch, token };
       state.connected = true;
       localStorage.setItem(KEYS.CONFIG, JSON.stringify(state.config));
       document.getElementById("btn-pull-sync").classList.remove("hidden");
       closeModal("modal-settings");
-      await syncFromGitHub(true);
+      await syncFromGitHub();
     }
 
     function clearGitHubConfig() {
@@ -2751,8 +3604,8 @@
       document.getElementById("btn-pull-sync").classList.add("hidden");
       hideErrorBanner();
       closeModal("modal-settings");
-      loadLocalData(true);
-      setSyncStatus("local");
+      setGlobalSyncStatus("local");
+      updateUnsyncedBanner();
       showToast("GitHub設定をクリアしました");
     }
 
@@ -2798,10 +3651,12 @@
 
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-    function openConfirmModal(title, msg, onOk) {
+    function openConfirmModal(title, msg, onOk, okLabel = "実行する") {
       document.getElementById("confirm-title").textContent = title;
       document.getElementById("confirm-msg").textContent = msg;
-      document.getElementById("confirm-ok").onclick = async () => { closeModal("modal-confirm"); await onOk(); };
+      const btn = document.getElementById("confirm-ok");
+      btn.textContent = okLabel;
+      btn.onclick = async () => { closeModal("modal-confirm"); await onOk(); };
       openModal("modal-confirm");
     }
 
@@ -2811,7 +3666,13 @@
       el.className = `toast ${type}`;
       el.textContent = msg;
       c.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function formatTimestamp(d, short = false) {
+      const p = n => String(n).padStart(2, "0");
+      const base = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+      return short ? base : `${base}${p(d.getSeconds())}`;
     }
 
     function escHtml(s) {
