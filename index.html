@@ -1,145 +1,644 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="paper" data-font="mincho" data-size="md">
+<html lang="ja" data-theme="paper" data-font="mincho">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="My Workspace" />
-  <meta name="theme-color" content="#f8f4ec" id="meta-theme-color" />
+  <meta name="theme-color" id="theme-color-meta" content="#f5f1e6" />
   <title>My Workspace — 統合執筆・学習ワークスペース</title>
 
-  <!-- データURL形式のSVGアイコン（iPhone/Android ホーム画面用） -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f8f4ec'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23c05621'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f8f4ec'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23c05621'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- ホーム画面・タブ用 SVG アイコン -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23b45309'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23b45309'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="manifest" id="pwa-manifest" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- 日本語エディトリアル向けフォント（Noto Sans JP / Noto Serif JP） -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
-    /* =========================================
-       テーマ定義（ライト / 生成り紙風 / ダーク）
-       ========================================= */
+    /* =====================================================================
+       1. テーマ変数（100%不透明・曇りゼロ設計）
+       ===================================================================== */
     :root,
+    html[data-theme="paper"] {
+      --bg-header: #f5f1e6;
+      --bg-app: #f5f1e6;
+      --bg-surface: #faf7f0;
+      --bg-sidebar: #f2ece0;
+      --bg-input: #eee7d7;
+      --bg-hover: #e7decb;
+      --bg-active: #dfd3bc;
+      --border: #d8ccb4;
+      --text-main: #2b2623;
+      --text-muted: #70665c;
+      --accent: #a84a20;
+      --accent-soft: #f2e0d4;
+      --accent-text: #8c3b17;
+      --danger: #c53030;
+      --ok: #15803d;
+      --warn: #b45309;
+      --shadow: 0 10px 28px rgba(43, 38, 35, 0.14);
+    }
+
     html[data-theme="light"] {
-      --bg-app: #f6f7f9;
+      --bg-header: #ffffff;
+      --bg-app: #ffffff;
       --bg-surface: #ffffff;
-      --bg-sidebar: #fbfcfd;
-      --bg-hover: #eef1f5;
-      --bg-active: #e3eaf4;
-      --bg-input: #f8fafc;
-      --border-color: #e2e8f0;
+      --bg-sidebar: #f7f8fa;
+      --bg-input: #f1f4f8;
+      --bg-hover: #e9eef5;
+      --bg-active: #dce7f7;
+      --border: #dfe5ee;
       --text-main: #1e293b;
       --text-muted: #64748b;
       --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --accent-soft: #e8f0fe;
       --accent-text: #1d4ed8;
       --danger: #dc2626;
-      --paper-texture: none;
-    }
-
-    html[data-theme="paper"] {
-      --bg-app: #efeae0;
-      --bg-surface: #faf7f0;
-      --bg-sidebar: #f4efe4;
-      --bg-hover: #eae3d2;
-      --bg-active: #e2d8c3;
-      --bg-input: #f5f1e6;
-      --border-color: #dfd6c3;
-      --text-main: #2d2926;
-      --text-muted: #766d62;
-      --accent: #a84a20;
-      --accent-soft: #f5e6dd;
-      --accent-text: #8c3b17;
-      --danger: #c53030;
-      --paper-texture: radial-gradient(rgba(120, 100, 70, 0.04) 1px, transparent 0);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
     }
 
     html[data-theme="dark"] {
-      --bg-app: #111317;
-      --bg-surface: #181b21;
-      --bg-sidebar: #14171c;
-      --bg-hover: #222730;
-      --bg-active: #273244;
-      --bg-input: #1e222a;
-      --border-color: #2a303c;
+      --bg-header: #18191c;
+      --bg-app: #18191c;
+      --bg-surface: #1e2024;
+      --bg-sidebar: #151619;
+      --bg-input: #26292f;
+      --bg-hover: #2d3138;
+      --bg-active: #273447;
+      --border: #2f333b;
       --text-main: #e6e9ef;
-      --text-muted: #8b95a5;
+      --text-muted: #939ca8;
       --accent: #60a5fa;
-      --accent-soft: #1e293b;
+      --accent-soft: #223047;
       --accent-text: #93c5fd;
       --danger: #f87171;
-      --paper-texture: none;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* フォント・サイズ設定 */
     html[data-font="mincho"] {
-      --editor-font: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+      --editor-font: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
     }
     html[data-font="gothic"] {
-      --editor-font: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      --editor-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
     }
 
-    html[data-size="sm"] { --editor-size: 14px; --editor-lh: 1.85; }
-    html[data-size="md"] { --editor-size: 16px; --editor-lh: 1.95; }
-    html[data-size="lg"] { --editor-size: 18px; --editor-lh: 2.05; }
+    :root {
+      --editor-size: 16px;
+      --editor-lh: 1.95;
+      --ui-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+      --mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-    * {
+    /* =====================================================================
+       2. ベースレイアウト（iOSステータスバー背後にスクロールさせない）
+       ===================================================================== */
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-app);
-      background-image: var(--paper-texture);
-      background-size: 20px 20px;
-      color: var(--text-main);
-      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 100%;
       height: 100dvh;
       overflow: hidden;
-      padding-top: env(safe-area-inset-top);
+      background-color: var(--bg-header);
+      color: var(--text-main);
+      font-family: var(--ui-font);
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* カスタムスクロールバー */
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
 
-    /* テーマ連動ユーティリティ */
-    .surface { background-color: var(--bg-surface); }
-    .sidebar-bg { background-color: var(--bg-sidebar); }
-    .input-bg { background-color: var(--bg-input); }
-    .border-theme { border-color: var(--border-color); }
-    .text-main { color: var(--text-main); }
-    .text-muted { color: var(--text-muted); }
-    .hover-bg:hover { background-color: var(--bg-hover); }
-    .active-bg { background-color: var(--bg-active); color: var(--accent-text); font-weight: 600; }
-    .accent-btn { background-color: var(--accent); color: #ffffff; }
-    .accent-btn:hover { filter: brightness(1.08); }
-    .accent-soft { background-color: var(--accent-soft); color: var(--accent-text); }
+    .hidden { display: none !important; }
 
-    /* エディタ本体 */
+    /* =====================================================================
+       3. ヘッダー（完全不透明・safe-area-inset-top対応）
+       ===================================================================== */
+    .app-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      height: 48px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-name { display: none; }
+    @media (min-width: 640px) { .brand-name { display: inline; } }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .mode-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--accent-text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background-color: var(--bg-hover); }
+    .icon-btn.active { background-color: var(--bg-active); color: var(--accent-text); }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { background-color: var(--bg-hover); }
+    .btn-outline.active { background-color: var(--bg-active); color: var(--accent-text); border-color: var(--accent); }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .sync-pill:hover { background-color: var(--bg-hover); }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .sync-dot.synced { background-color: var(--ok); }
+    .sync-dot.unsaved { background-color: var(--warn); }
+    .sync-dot.syncing { background-color: var(--accent); animation: pulse 1s infinite; }
+    .sync-dot.error { background-color: var(--danger); }
+    .sync-text { display: none; }
+    @media (min-width: 768px) { .sync-text { display: inline; } }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* =====================================================================
+       4. メイン領域・サイドバー・ドロワー
+       ===================================================================== */
+    .app-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .mode-section {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.42);
+      z-index: 39;
+    }
+
+    .sidebar {
+      width: 296px;
+      max-width: 86vw;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    /* モバイルではドロワー表示 */
+    @media (max-width: 767px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        transform: translateX(-100%);
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .pc-only { display: none !important; }
+    }
+    @media (min-width: 768px) {
+      .mobile-only { display: none !important; }
+      .sidebar.collapsed { display: none; }
+    }
+
+    .sidebar-header {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .sidebar-actions .btn-outline {
+      padding: 5px 8px;
+      font-size: 11px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+    .search-box input {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px 6px 30px;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box svg {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* ルート移動用ドロップゾーン（ドラッグ時表示） */
+    .root-drop-zone {
+      margin: 6px 8px 0;
+      padding: 7px 10px;
+      border: 1.5px dashed var(--accent);
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .root-drop-zone.drag-over {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tree-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 6px 24px;
+    }
+
+    /* ツリー行 */
+    .tree-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      user-select: none;
+      border-top: 2px solid transparent;
+      border-bottom: 2px solid transparent;
+      transition: background-color 0.12s ease;
+    }
+    .tree-row:hover { background-color: var(--bg-hover); }
+    .tree-row.active {
+      background-color: var(--bg-active);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .tree-row.drag-before { border-top-color: var(--accent); }
+    .tree-row.drag-after { border-bottom-color: var(--accent); }
+    .tree-row.drag-into {
+      background-color: var(--accent-soft);
+      outline: 1.5px solid var(--accent);
+    }
+
+    .tree-label {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 3px 0;
+    }
+    .tree-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tree-row-btns {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 常に表示されるコンパクトなタッチ対応ボタン */
+    .row-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .row-icon-btn:hover, .row-icon-btn:active {
+      background-color: var(--bg-active);
+      color: var(--text-main);
+    }
+
+    .reorder-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reorder-btn:active { background-color: var(--accent); color: #ffffff; }
+
+    /* =====================================================================
+       5. エディタ ＆ ライブプレビュー
+       ===================================================================== */
+    .workspace-body {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .file-bar {
+      height: 38px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .file-path-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .file-path-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .unsaved-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--warn);
+      flex-shrink: 0;
+    }
+
+    .editor-split {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .editor-pane {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+    }
+
     #editor-textarea {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--text-main);
       font-family: var(--editor-font);
       font-size: var(--editor-size);
       line-height: var(--editor-lh);
-      color: var(--text-main);
-      background: transparent;
-      resize: none;
-      outline: none;
+      padding: 18px 16px 28px;
+      overflow-y: auto;
       tab-size: 2;
     }
+    @media (min-width: 768px) {
+      #editor-textarea { padding: 26px 36px 40px; }
+    }
 
-    /* ライブプレビュー（横書き・縦書き対応） */
+    .stats-bar {
+      height: 30px;
+      padding: 0 12px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .stats-bar strong { color: var(--text-main); }
+
+    /* 右プレビューペイン */
+    .preview-pane {
+      width: 45%;
+      min-width: 300px;
+      border-left: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    @media (max-width: 767px) {
+      .preview-pane {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-width: 0;
+        border-left: none;
+        z-index: 20;
+      }
+    }
+
+    .preview-header {
+      height: 36px;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-sidebar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .preview-scroll {
+      flex: 1;
+      overflow: auto;
+      padding: 20px;
+    }
+
     .preview-content {
       font-family: var(--editor-font);
       font-size: var(--editor-size);
@@ -147,67 +646,26 @@
       color: var(--text-main);
       word-break: break-word;
     }
-    .preview-content.vertical-mode {
+    .preview-content.vertical {
       writing-mode: vertical-rl;
       -webkit-writing-mode: vertical-rl;
       text-orientation: mixed;
       height: 100%;
       width: max-content;
       min-width: 100%;
-      padding: 1.5rem 2rem;
+      padding: 8px 16px;
     }
-    .preview-content h1 {
-      font-size: 1.45em;
-      font-weight: 700;
-      margin: 0.9em 0 0.5em;
-      padding-bottom: 0.25em;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .preview-content.vertical-mode h1 {
-      border-bottom: none;
-      border-left: 1px solid var(--border-color);
-      padding-bottom: 0;
-      padding-left: 0.35em;
-      margin: 0 0.6em 0 1em;
-    }
-    .preview-content h2 { font-size: 1.25em; font-weight: 700; margin: 0.8em 0 0.4em; }
-    .preview-content h3 { font-size: 1.1em; font-weight: 600; margin: 0.7em 0 0.3em; }
-    .preview-content p { margin: 0 0 0.75em; text-indent: 0; }
-    .preview-content.vertical-mode p { margin: 0 0 0 0.75em; }
-    .preview-content blockquote {
-      border-left: 3px solid var(--accent);
-      padding-left: 0.9em;
-      margin: 0.7em 0;
-      color: var(--text-muted);
-    }
-    .preview-content.vertical-mode blockquote {
-      border-left: none;
-      border-top: 3px solid var(--accent);
-      padding-left: 0;
-      padding-top: 0.9em;
-      margin: 0 0.7em;
-    }
-    .preview-content ul { list-style: disc; padding-left: 1.4em; margin: 0.5em 0; }
-    .preview-content.vertical-mode ul { padding-left: 0; padding-top: 1.4em; }
-    .preview-content code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
-      background-color: var(--bg-hover);
-      padding: 0.1em 0.35em;
-      border-radius: 4px;
-    }
-    .preview-content pre {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 0.85em 1em;
-      overflow-x: auto;
-      margin: 0.7em 0;
-    }
-    .preview-content pre code { background: transparent; padding: 0; }
+    .preview-content h1 { font-size: 1.4em; margin: 0.7em 0 0.4em; border-bottom: 1px solid var(--border); padding-bottom: 0.2em; }
+    .preview-content.vertical h1 { border-bottom: none; border-left: 1px solid var(--border); padding: 0 0 0 0.3em; margin: 0 0.5em 0 0.9em; }
+    .preview-content h2 { font-size: 1.2em; margin: 0.6em 0 0.35em; }
+    .preview-content h3 { font-size: 1.08em; margin: 0.5em 0 0.3em; }
+    .preview-content p { margin: 0 0 0.7em; }
+    .preview-content.vertical p { margin: 0 0 0 0.7em; }
+    .preview-content blockquote { border-left: 3px solid var(--accent); padding-left: 0.8em; margin: 0.6em 0; color: var(--text-muted); }
+    .preview-content.vertical blockquote { border-left: none; border-top: 3px solid var(--accent); padding: 0.8em 0 0; margin: 0 0.6em; }
+    .preview-content code { font-family: var(--mono-font); font-size: 0.88em; background-color: var(--bg-input); padding: 0.1em 0.35em; border-radius: 4px; }
+    .preview-content pre { background-color: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
     .preview-content ruby rt { font-size: 0.55em; color: var(--text-muted); }
-
-    /* 傍点（圏点） */
     .bouten {
       text-emphasis: filled sesame;
       -webkit-text-emphasis: filled sesame;
@@ -215,543 +673,721 @@
       -webkit-text-emphasis-position: over right;
     }
 
-    /* スマホ下部ナビ用セーフエリア */
-    .pb-safe {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    /* スマホ下部クイック入力ツールバー（safe-area-inset-bottom対応） */
+    .quick-toolbar {
+      background-color: var(--bg-header);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .quick-toolbar::-webkit-scrollbar { display: none; }
+
+    .qt-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .qt-btn:active { background-color: var(--bg-active); }
+    .qt-btn.accent { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* =====================================================================
+       6. 記事アーカイブ（bookmarks.json）
+       ===================================================================== */
+    .archive-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+    }
+    .archive-top {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .archive-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .archive-controls .search-box { flex: 1; min-width: 190px; }
+
+    .tag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .tag-pill.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    /* 横スクロールバー非表示（ツールバー用） */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* トーストアニメーション */
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .archive-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
     }
-    .toast-anim { animation: toastIn 0.2s ease-out forwards; }
+    .archive-grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .bm-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bm-cat {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .bm-title { font-size: 14px; font-weight: 700; margin: 4px 0; line-height: 1.4; }
+    .bm-memo { font-size: 12px; color: var(--text-muted); white-space: pre-wrap; line-height: 1.6; max-height: 96px; overflow: hidden; }
+    .bm-footer {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .bm-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .bm-link:hover { text-decoration: underline; }
+
+    /* =====================================================================
+       7. ポップオーバー・モーダル・コンテキストメニュー・トースト
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.48);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+
+    .move-folder-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+    .move-folder-item:hover { background-color: var(--bg-hover); }
+    .move-folder-item.current { background-color: var(--bg-active); color: var(--accent-text); font-weight: 700; }
+
+    /* コンテキストメニュー（⋯） */
+    .context-menu {
+      position: fixed;
+      z-index: 70;
+      min-width: 176px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ctx-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+    .ctx-item:hover { background-color: var(--bg-hover); }
+    .ctx-item.danger { color: var(--danger); }
+
+    /* トースト */
+    #toast-container {
+      position: fixed;
+      right: 14px;
+      bottom: calc(62px + env(safe-area-inset-bottom));
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      #toast-container { bottom: 20px; }
+    }
+    .toast {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #27272a;
+      box-shadow: var(--shadow);
+    }
+    .toast.success { background-color: #15803d; }
+    .toast.error { background-color: #b91c1c; }
   </style>
 </head>
-<body class="flex flex-col select-none sm:select-auto">
+<body>
 
-  <!-- =========================================
-       トップヘッダー
-       ========================================= -->
-  <header class="surface border-b border-theme h-12 px-3 flex items-center justify-between shrink-0 z-30">
-    <div class="flex items-center gap-2 min-w-0">
-      <!-- スマホ用サイドバートグル（モードAのみ表示） -->
-      <button id="btn-mobile-drawer" onclick="toggleMobileDrawer()" class="md:hidden p-2 -ml-1 rounded-lg hover-bg text-main" title="フォルダ一覧">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-
-      <!-- PC用サイドバートグル -->
-      <button id="btn-pc-sidebar" onclick="togglePcSidebar()" class="hidden md:flex p-1.5 rounded-lg hover-bg text-muted hover:text-main" title="サイドバー開閉">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
-      </button>
-
-      <!-- アプリタイトル -->
-      <div class="flex items-center gap-2 font-semibold text-sm tracking-tight truncate">
-        <span class="w-6 h-6 rounded-md accent-btn flex items-center justify-center text-xs font-bold shrink-0">W</span>
-        <span class="hidden sm:inline">My Workspace</span>
-      </div>
-
-      <!-- PC用モード切替タブ -->
-      <nav class="hidden md:flex items-center ml-4 p-0.5 rounded-lg input-bg border border-theme">
-        <button onclick="switchMode('editor')" id="nav-pc-editor" class="px-3 py-1 rounded-md text-xs font-medium transition-colors">
-          執筆・階層ノート
+  <!-- =====================================================================
+       トップヘッダー（完全不透明・iOSステータスバー対応）
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <!-- モバイル用ドロワーボタン -->
+        <button id="btn-mobile-menu" class="icon-btn mobile-only" onclick="toggleMobileDrawer()" title="フォルダ一覧">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-        <button onclick="switchMode('archive')" id="nav-pc-archive" class="px-3 py-1 rounded-md text-xs font-medium transition-colors">
-          記事アーカイブ
+        <!-- PC用サイドバー開閉 -->
+        <button id="btn-pc-sidebar" class="icon-btn pc-only" onclick="togglePcSidebar()" title="サイドバー開閉">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
         </button>
-      </nav>
-    </div>
 
-    <!-- 右側コントロール：同期状態・保存・外観・GitHub設定 -->
-    <div class="flex items-center gap-1.5 sm:gap-2">
-      <!-- 同期ステータスバッジ -->
-      <button onclick="openSettingsModal()" id="sync-status-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-theme hover-bg transition-colors" title="同期設定を開く">
-        <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-        <span id="sync-label" class="hidden sm:inline">ローカルモード</span>
-      </button>
-
-      <!-- 手動同期ボタン（GitHub接続時） -->
-      <button id="btn-sync-refresh" onclick="syncFromGitHub()" class="hidden p-1.5 rounded-lg hover-bg text-muted hover:text-main" title="GitHubから最新を再読み込み">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-      </button>
-
-      <!-- 保存ボタン（モードA） -->
-      <button id="btn-save-file" onclick="saveCurrentFile()" class="px-2.5 py-1.5 rounded-lg accent-btn text-xs font-medium flex items-center gap-1 shadow-sm" title="保存 (Cmd+S / Ctrl+S)">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        <span>保存</span>
-      </button>
-
-      <!-- 外観メニューボタン -->
-      <div class="relative">
-        <button onclick="toggleAppearancePopover()" class="p-1.5 rounded-lg hover-bg text-muted hover:text-main" title="外観・フォント設定">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-        </button>
-        <!-- 外観ポップオーバー -->
-        <div id="appearance-popover" class="hidden absolute right-0 mt-2 w-64 surface border border-theme rounded-xl shadow-xl p-3.5 z-50 text-xs">
-          <div class="font-semibold text-main mb-2">テーマ</div>
-          <div class="grid grid-cols-3 gap-1.5 mb-3">
-            <button onclick="setTheme('light')" data-theme-btn="light" class="py-1.5 rounded-lg border border-theme hover-bg text-center">ライト</button>
-            <button onclick="setTheme('paper')" data-theme-btn="paper" class="py-1.5 rounded-lg border border-theme hover-bg text-center">生成り紙</button>
-            <button onclick="setTheme('dark')" data-theme-btn="dark" class="py-1.5 rounded-lg border border-theme hover-bg text-center">ダーク</button>
-          </div>
-          <div class="font-semibold text-main mb-2">フォント</div>
-          <div class="grid grid-cols-2 gap-1.5 mb-3">
-            <button onclick="setFont('mincho')" data-font-btn="mincho" class="py-1.5 rounded-lg border border-theme hover-bg">明朝体（小説）</button>
-            <button onclick="setFont('gothic')" data-font-btn="gothic" class="py-1.5 rounded-lg border border-theme hover-bg">ゴシック体</button>
-          </div>
-          <div class="font-semibold text-main mb-2">文字サイズ</div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="setFontSize('sm')" data-size-btn="sm" class="py-1.5 rounded-lg border border-theme hover-bg">小</button>
-            <button onclick="setFontSize('md')" data-size-btn="md" class="py-1.5 rounded-lg border border-theme hover-bg">中</button>
-            <button onclick="setFontSize('lg')" data-size-btn="lg" class="py-1.5 rounded-lg border border-theme hover-bg">大</button>
-          </div>
+        <div class="brand">
+          <span class="brand-badge">W</span>
+          <span class="brand-name">My Workspace</span>
         </div>
+
+        <nav class="mode-switch" aria-label="モード切替">
+          <button id="tab-editor" class="mode-btn active" onclick="switchMode('editor')">執筆</button>
+          <button id="tab-archive" class="mode-btn" onclick="switchMode('archive')">記事</button>
+        </nav>
       </div>
 
-      <!-- 設定ボタン -->
-      <button onclick="openSettingsModal()" class="p-1.5 rounded-lg hover-bg text-muted hover:text-main" title="GitHub同期設定">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
+      <div class="header-right">
+        <button class="sync-pill" onclick="openSettingsModal()" title="GitHub同期設定">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span id="sync-text" class="sync-text">ローカル</span>
+        </button>
+
+        <button id="btn-pull-sync" class="icon-btn hidden" onclick="syncFromGitHub()" title="GitHubから最新を取得">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+
+        <button id="btn-header-save" class="btn-primary" onclick="saveCurrentFile()" title="保存 (Cmd+S / Ctrl+S)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>保存</span>
+        </button>
+
+        <button class="icon-btn" onclick="openSettingsModal()" title="設定・外観">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- =========================================
-       メインコンテンツ領域
-       ========================================= -->
-  <main class="flex-1 flex min-h-0 relative overflow-hidden">
+  <!-- =====================================================================
+       メインコンテンツ
+       ===================================================================== -->
+  <main class="app-main">
 
-    <!-- =======================================
-         モードA：執筆・階層ノート
-         ======================================= -->
-    <section id="mode-editor" class="flex-1 flex min-h-0 w-full relative">
+    <!-- モード1：執筆・階層ノート -->
+    <section id="mode-editor" class="mode-section">
+      <div id="drawer-backdrop" class="drawer-backdrop hidden mobile-only" onclick="toggleMobileDrawer(false)"></div>
 
-      <!-- スマホ用ドロワー背景オーバーレイ -->
-      <div id="drawer-backdrop" onclick="toggleMobileDrawer(false)" class="hidden fixed inset-0 bg-black/40 z-30 md:hidden"></div>
-
-      <!-- 左ペイン：階層フォルダツリー -->
-      <aside id="sidebar-tree" class="sidebar-bg border-r border-theme w-72 md:w-64 lg:w-72 flex flex-col shrink-0 z-40 fixed md:static inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
-        <!-- ツリー上部操作 -->
-        <div class="p-2.5 border-b border-theme space-y-2">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-semibold text-muted uppercase tracking-wider pl-1">ノート階層</span>
-            <div class="flex items-center gap-1">
-              <button onclick="openNewFileModal()" class="p-1.5 rounded-md hover-bg text-main" title="新規ファイル作成">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              </button>
-              <button onclick="openNewFolderModal()" class="p-1.5 rounded-md hover-bg text-main" title="新規フォルダ作成">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
-              </button>
-              <button onclick="toggleMobileDrawer(false)" class="md:hidden p-1.5 rounded-md hover-bg text-muted">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>
-            </div>
+      <!-- 左サイドバー：階層ツリー -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-actions">
+            <button class="btn-outline" onclick="openCreateModal('file', '')" title="最上位にファイル作成">＋ファイル</button>
+            <button class="btn-outline" onclick="openCreateModal('folder', '')" title="最上位にフォルダ作成">＋フォルダ</button>
+            <button id="btn-reorder-mode" class="btn-outline" onclick="toggleReorderMode()" title="並び替えモード切替">⇅ 並び替え</button>
           </div>
-          <!-- ファイル検索フィルタ -->
-          <div class="relative">
-            <input id="tree-search" type="text" oninput="renderTree()" placeholder="ファイル名で絞り込み..." class="w-full input-bg border border-theme rounded-lg pl-7 pr-2.5 py-1.5 text-xs text-main focus:outline-none focus:ring-1 focus:ring-blue-400" />
-            <svg class="w-3.5 h-3.5 text-muted absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="tree-search" type="text" placeholder="ファイル名で絞り込み..." oninput="renderTree()" />
           </div>
         </div>
 
-        <!-- ツリー本体 -->
-        <div id="tree-container" class="flex-1 overflow-y-auto p-2 text-sm space-y-0.5"></div>
+        <!-- ドラッグ中のみ表示するルート移動ゾーン -->
+        <div id="root-drop-zone" class="root-drop-zone hidden"
+             ondragover="onRootDragOver(event)"
+             ondragleave="onRootDragLeave(event)"
+             ondrop="onRootDrop(event)">
+          ここにドロップしてルート（最上位）へ移動
+        </div>
+
+        <div id="tree-container" class="tree-scroll"></div>
       </aside>
 
-      <!-- 中央＋右ペイン：エディタ ＆ プレビュー -->
-      <div class="flex-1 flex flex-col min-w-0 min-h-0">
-        <!-- ファイルパスバー＆プレビュー切替 -->
-        <div class="surface border-b border-theme px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span id="current-file-path" class="text-xs font-medium text-muted truncate">ファイル未選択</span>
-            <span id="unsaved-dot" class="hidden w-2 h-2 rounded-full bg-amber-500 shrink-0" title="未保存の変更があります"></span>
+      <!-- 中央・右：エディタ ＆ ライブプレビュー -->
+      <div class="workspace-body">
+        <div class="file-bar">
+          <div class="file-path-wrap">
+            <span id="current-file-path" class="file-path-text">ファイル未選択</span>
+            <span id="unsaved-dot" class="unsaved-dot hidden" title="未保存の変更があります"></span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <!-- プレビュー表示切替ボタン -->
-            <button onclick="togglePreviewPane()" id="btn-toggle-preview" class="px-2.5 py-1 rounded-md text-xs font-medium border border-theme hover-bg flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-              <span>プレビュー</span>
-            </button>
-            <!-- ファイル削除ボタン -->
-            <button onclick="confirmDeleteCurrentFile()" class="p-1 rounded-md hover-bg text-muted hover:text-red-500" title="このファイルを削除">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            </button>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <button id="btn-move-current" class="btn-outline" onclick="openMoveModal(state.currentFile)" title="別フォルダへ移動">移動</button>
+            <button id="btn-toggle-preview" class="btn-outline" onclick="togglePreview()">プレビュー</button>
           </div>
         </div>
 
-        <!-- 執筆支援ツールバー（ワンタップ記号挿入バー） -->
-        <div class="surface border-b border-theme px-2 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0">
-          <button onclick="insertSnippet('「', '」')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0">「」</button>
-          <button onclick="insertSnippet('『', '』')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0">『』</button>
-          <button onclick="insertSnippet('……', '')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0">……</button>
-          <button onclick="insertSnippet('——', '')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0">——</button>
-          <span class="w-px h-4 bg-slate-300/60 mx-0.5 shrink-0"></span>
-          <button onclick="insertRuby()" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0" title="ルビ挿入">ルビ</button>
-          <button onclick="insertSnippet('《《', '》》', '強調')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0" title="傍点挿入">傍点</button>
-          <button onclick="insertSnippet('# ', '')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-medium shrink-0" title="見出し"># 見出し</button>
-          <span class="w-px h-4 bg-slate-300/60 mx-0.5 shrink-0"></span>
-          <button onclick="insertSnippet('$', '$')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-mono shrink-0" title="数式">$ $</button>
-          <button onclick="insertSnippet('\\', '')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-mono shrink-0">\</button>
-          <button onclick="insertSnippet('{', '}')" class="px-2.5 py-1 rounded-md input-bg border border-theme hover-bg text-xs font-mono shrink-0">{}</button>
-        </div>
-
-        <!-- エディタ ＆ プレビュー 分割エリア -->
-        <div class="flex-1 flex min-h-0 relative overflow-hidden">
-          <!-- エディタペイン -->
-          <div id="editor-pane" class="flex-1 flex flex-col min-w-0 min-h-0 surface">
-            <textarea id="editor-textarea" oninput="handleEditorInput()" placeholder="ここから執筆・メモを始められます..." class="flex-1 w-full p-4 sm:p-6 md:px-10 md:py-8 overflow-y-auto"></textarea>
-            <!-- 下部リアルタイム統計バー -->
-            <div class="border-t border-theme px-3 py-1.5 text-[11px] text-muted flex flex-wrap items-center justify-between gap-2 shrink-0 sidebar-bg">
-              <div class="flex items-center gap-3">
-                <span>総文字数: <strong id="stat-total" class="text-main">0</strong></span>
-                <span>空白除: <strong id="stat-nospace" class="text-main">0</strong></span>
-                <span class="hidden sm:inline">行数: <strong id="stat-lines" class="text-main">1</strong></span>
-              </div>
+        <div class="editor-split">
+          <!-- エディタ本体 -->
+          <div class="editor-pane">
+            <textarea id="editor-textarea" placeholder="ここから執筆・メモを始められます..." oninput="handleEditorInput()"></textarea>
+            <div class="stats-bar">
               <div>
-                <span>400字原稿用紙: <strong id="stat-sheets" class="text-main">0.0枚</strong></span>
+                文字数: <strong id="stat-chars">0</strong>
+                <span style="margin-left:10px;">行数: <strong id="stat-lines">0</strong></span>
               </div>
+              <div>400字原稿用紙: <strong id="stat-sheets">0.0枚</strong></div>
             </div>
           </div>
 
-          <!-- 右ペイン：ライブプレビュー -->
-          <div id="preview-pane" class="hidden md:flex md:w-[44%] lg:w-[46%] flex-col border-l border-theme surface min-h-0 absolute md:static inset-0 z-20">
-            <div class="px-3 py-1.5 border-b border-theme flex items-center justify-between sidebar-bg shrink-0">
-              <span class="text-xs font-semibold text-muted">ライブプレビュー</span>
-              <div class="flex items-center gap-1.5">
-                <!-- 横書き / 縦書き切替 -->
-                <div class="flex items-center p-0.5 rounded-md input-bg border border-theme text-[11px]">
-                  <button onclick="setWritingMode('horizontal')" id="btn-wm-h" class="px-2 py-0.5 rounded font-medium">横書き</button>
-                  <button onclick="setWritingMode('vertical')" id="btn-wm-v" class="px-2 py-0.5 rounded font-medium">縦書き</button>
+          <!-- 右プレビューペイン -->
+          <div id="preview-pane" class="preview-pane hidden">
+            <div class="preview-header">
+              <span>ライブプレビュー</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="mode-switch">
+                  <button id="btn-wm-h" class="mode-btn active" onclick="setWritingMode('horizontal')">横書き</button>
+                  <button id="btn-wm-v" class="mode-btn" onclick="setWritingMode('vertical')">縦書き</button>
                 </div>
-                <button onclick="togglePreviewPane(false)" class="md:hidden p-1 rounded hover-bg text-muted" title="プレビューを閉じる">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <button class="icon-btn mobile-only" style="width:28px;height:28px;" onclick="togglePreview(false)">✕</button>
               </div>
             </div>
-            <div id="preview-scroll" class="flex-1 overflow-auto p-5 sm:p-7">
+            <div class="preview-scroll">
               <div id="preview-output" class="preview-content"></div>
             </div>
           </div>
         </div>
+
+        <!-- 下部クイック入力ツールバー（スマホで特に快適・PCでも利用可） -->
+        <div class="quick-toolbar">
+          <button class="qt-btn" onclick="insertSnippet('「','」')">「」</button>
+          <button class="qt-btn" onclick="insertSnippet('『','』')">『』</button>
+          <button class="qt-btn" onclick="insertSnippet('……','')">……</button>
+          <button class="qt-btn" onclick="insertSnippet('——','')">——</button>
+          <button class="qt-btn" onclick="insertRuby()">ルビ</button>
+          <button class="qt-btn" onclick="insertSnippet('《《','》》','強調')">傍点</button>
+          <button class="qt-btn" onclick="toggleVerticalQuick()">縦書き</button>
+          <button class="qt-btn accent" onclick="saveCurrentFile()">保存</button>
+        </div>
       </div>
     </section>
 
-    <!-- =======================================
-         モードB：記事アーカイブ・タグ付きURL管理
-         ======================================= -->
-    <section id="mode-archive" class="hidden flex-1 flex flex-col min-h-0 w-full overflow-hidden">
-      <!-- 上部検索＆アクションバー -->
-      <div class="surface border-b border-theme p-3 sm:px-6 space-y-2.5 shrink-0">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex-1 min-w-[200px] relative">
-            <input id="archive-search" type="text" oninput="renderArchive()" placeholder="タイトル・メモ・タグ・URLを検索..." class="w-full input-bg border border-theme rounded-lg pl-8 pr-3 py-2 text-sm text-main focus:outline-none focus:ring-1 focus:ring-blue-400" />
-            <svg class="w-4 h-4 text-muted absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <!-- モード2：記事アーカイブ -->
+    <section id="mode-archive" class="mode-section hidden">
+      <div class="archive-wrap">
+        <div class="archive-top">
+          <div class="archive-controls">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="archive-search" type="text" placeholder="タイトル・URL・タグ・メモを検索..." oninput="renderArchive()" />
+            </div>
+            <button class="btn-primary" onclick="openBookmarkModal()">＋ 記事を追加</button>
           </div>
-
-          <div class="flex items-center gap-1.5">
-            <select id="archive-category-filter" onchange="renderArchive()" class="input-bg border border-theme rounded-lg px-2.5 py-2 text-xs text-main focus:outline-none">
-              <option value="all">すべての区分</option>
-              <option value="他人の記事">他人の記事</option>
-              <option value="はてなブログ控え">はてなブログ控え</option>
-              <option value="参考文献">参考文献</option>
-            </select>
-
-            <button onclick="openBookmarkModal()" class="px-3 py-2 rounded-lg accent-btn text-xs font-medium flex items-center gap-1 shrink-0 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              <span>記事を追加</span>
-            </button>
-
-            <button onclick="exportBookmarksJson()" class="p-2 rounded-lg border border-theme hover-bg text-muted hover:text-main" title="JSONで書き出し">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            </button>
-            <label class="p-2 rounded-lg border border-theme hover-bg text-muted hover:text-main cursor-pointer" title="JSONを読み込み">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-              <input type="file" accept=".json" onchange="importBookmarksJson(event)" class="hidden" />
-            </label>
-          </div>
+          <div id="archive-tags" class="tag-bar"></div>
         </div>
-
-        <!-- タグチップ一覧（AND絞り込み） -->
-        <div class="flex items-center gap-1.5 flex-wrap" id="archive-tag-chips"></div>
-      </div>
-
-      <!-- 記事カード一覧 -->
-      <div id="archive-list" class="flex-1 overflow-y-auto p-3 sm:p-6">
-        <div id="archive-grid" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <div class="archive-scroll">
+          <div id="archive-grid" class="archive-grid"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- =========================================
-       スマホ用下部タブバー
-       ========================================= -->
-  <nav class="md:hidden surface border-t border-theme flex items-center justify-around pt-1.5 pb-safe shrink-0 z-30">
-    <button onclick="switchMode('editor')" id="nav-sp-editor" class="flex flex-col items-center gap-0.5 px-6 py-1 rounded-lg text-xs font-medium">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-      <span>執筆ノート</span>
-    </button>
-    <button onclick="switchMode('archive')" id="nav-sp-archive" class="flex flex-col items-center gap-0.5 px-6 py-1 rounded-lg text-xs font-medium">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
-      <span>記事アーカイブ</span>
-    </button>
-  </nav>
+  <!-- コンテキストメニュー（⋯） -->
+  <div id="context-menu" class="context-menu hidden"></div>
 
-  <!-- =========================================
-       モーダル群（設定 / 新規作成 / 記事登録 / 確認）
-       ========================================= -->
+  <!-- =====================================================================
+       モーダル群
+       ===================================================================== -->
 
-  <!-- GitHub同期設定モーダル -->
-  <div id="modal-settings" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="surface border border-theme rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between">
-        <h2 class="font-semibold text-sm">GitHub Privateリポジトリ同期設定</h2>
-        <button onclick="closeModal('modal-settings')" class="p-1 rounded-lg hover-bg text-muted">✕</button>
+  <!-- 設定 ＆ 外観モーダル -->
+  <div id="modal-settings" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-settings')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>設定・外観・GitHub同期</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-settings')">✕</button>
       </div>
-      <div class="p-5 space-y-3.5 text-xs">
-        <p class="text-muted leading-relaxed">
-          入力した情報は<strong>この端末のブラウザ（localStorage）のみ</strong>に保存され、HTMLソースや外部サーバーには送信されません。
-        </p>
-        <div>
-          <label class="block font-medium mb-1">GitHub ユーザー名（owner）</label>
-          <input id="cfg-owner" type="text" placeholder="例: your-github-id" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div class="col-span-2">
-            <label class="block font-medium mb-1">データ用リポジトリ名</label>
-            <input id="cfg-repo" type="text" placeholder="例: my-workspace-data" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
-          </div>
-          <div>
-            <label class="block font-medium mb-1">ブランチ</label>
-            <input id="cfg-branch" type="text" value="main" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
+      <div class="modal-body">
+        <!-- 外観設定 -->
+        <div class="field">
+          <label>テーマ</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <button class="btn-outline" style="justify-content:center;" data-theme-opt="paper" onclick="setTheme('paper')">生成り紙風</button>
+            <button class="btn-outline" style="justify-content:center;" data-theme-opt="light" onclick="setTheme('light')">ライト</button>
+            <button class="btn-outline" style="justify-content:center;" data-theme-opt="dark" onclick="setTheme('dark')">ダーク</button>
           </div>
         </div>
-        <div>
-          <label class="block font-medium mb-1">Fine-grained Personal Access Token</label>
-          <div class="relative">
-            <input id="cfg-token" type="password" placeholder="github_pat_..." class="w-full input-bg border border-theme rounded-lg pl-3 pr-14 py-2 text-sm text-main font-mono" />
-            <button type="button" onclick="toggleTokenVisibility()" id="btn-toggle-token" class="absolute right-2 top-1.5 px-2 py-1 rounded text-[11px] hover-bg text-muted">表示</button>
+        <div class="field">
+          <label>フォント</label>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
+            <button class="btn-outline" style="justify-content:center;" data-font-opt="mincho" onclick="setFont('mincho')">明朝体（小説）</button>
+            <button class="btn-outline" style="justify-content:center;" data-font-opt="gothic" onclick="setFont('gothic')">ゴシック体</button>
           </div>
         </div>
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
-          <button onclick="disconnectGitHub()" class="px-3 py-2 rounded-lg border border-theme hover-bg text-muted">ローカルに戻す</button>
-          <div class="flex items-center gap-2">
-            <button onclick="closeModal('modal-settings')" class="px-3 py-2 rounded-lg border border-theme hover-bg">閉じる</button>
-            <button onclick="saveSettingsAndConnect()" class="px-4 py-2 rounded-lg accent-btn font-medium">接続テスト＆同期</button>
+        <div class="field">
+          <label>文字サイズ: <span id="font-size-val">16px</span></label>
+          <input id="font-size-slider" type="range" min="13" max="22" step="1" value="16" oninput="setFontSize(this.value)" />
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+        <!-- GitHub同期設定 -->
+        <div style="font-weight:700;font-size:13px;">GitHub Privateリポジトリ同期</div>
+        <div class="field">
+          <label>GitHub ユーザー名</label>
+          <input id="cfg-owner" type="text" placeholder="例: your-github-id" />
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+          <div class="field">
+            <label>リポジトリ名</label>
+            <input id="cfg-repo" type="text" placeholder="例: my-workspace-data" />
           </div>
+          <div class="field">
+            <label>ブランチ</label>
+            <input id="cfg-branch" type="text" value="main" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Personal Access Token (github_pat_...)</label>
+          <input id="cfg-token" type="password" placeholder="github_pat_..." style="font-family:var(--mono-font);" />
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn-outline" onclick="clearGitHubConfig()">設定をクリア</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="closeModal('modal-settings')">閉じる</button>
+          <button class="btn-primary" onclick="saveSettingsAndConnect()">接続テスト＆同期</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 新規ファイル / フォルダ作成モーダル -->
-  <div id="modal-create" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="surface border border-theme rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between">
-        <h2 id="modal-create-title" class="font-semibold text-sm">新規作成</h2>
-        <button onclick="closeModal('modal-create')" class="p-1 rounded-lg hover-bg text-muted">✕</button>
+  <!-- 新規作成モーダル -->
+  <div id="modal-create" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-create')">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-head">
+        <span id="create-modal-title">新規作成</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-create')">✕</button>
       </div>
-      <div class="p-5 space-y-3 text-xs">
-        <div>
-          <label class="block font-medium mb-1">親フォルダパス（空欄でルート直下）</label>
-          <input id="create-parent" type="text" placeholder="例: 数学/線形代数/演習" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
+      <div class="modal-body">
+        <div class="field">
+          <label>作成先フォルダ（空欄でルート直下）</label>
+          <input id="create-parent" type="text" placeholder="例: 数学/線形代数" />
         </div>
-        <div>
-          <label id="create-name-label" class="block font-medium mb-1">名前</label>
-          <input id="create-name" type="text" placeholder="例: 問題2.md" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
+        <div class="field">
+          <label id="create-name-label">名前</label>
+          <input id="create-name" type="text" placeholder="例: 問題2.md" onkeydown="if(event.key==='Enter')executeCreate()" />
         </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button onclick="closeModal('modal-create')" class="px-3 py-2 rounded-lg border border-theme hover-bg">キャンセル</button>
-          <button onclick="executeCreate()" class="px-4 py-2 rounded-lg accent-btn font-medium">作成する</button>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-create')">キャンセル</button>
+        <button class="btn-primary" onclick="executeCreate()">作成する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 名前変更モーダル -->
+  <div id="modal-rename" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-rename')">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-head">
+        <span>名前を変更</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-rename')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>新しい名前</label>
+          <input id="rename-input" type="text" onkeydown="if(event.key==='Enter')executeRename()" />
         </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-rename')">キャンセル</button>
+        <button class="btn-primary" onclick="executeRename()">変更する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 別フォルダへ移動モーダル -->
+  <div id="modal-move" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-move')">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head">
+        <span>別フォルダへ移動</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-move')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="move-target-label" style="font-size:12px;color:var(--text-muted);"></div>
+        <div id="move-folder-list" style="display:flex;flex-direction:column;gap:2px;max-height:52dvh;overflow-y:auto;"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-move')">キャンセル</button>
       </div>
     </div>
   </div>
 
   <!-- 記事追加・編集モーダル -->
-  <div id="modal-bookmark" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="surface border border-theme rounded-2xl shadow-2xl w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between shrink-0">
-        <h2 id="modal-bookmark-title" class="font-semibold text-sm">記事を登録</h2>
-        <button onclick="closeModal('modal-bookmark')" class="p-1 rounded-lg hover-bg text-muted">✕</button>
+  <div id="modal-bookmark" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-bookmark')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="bm-modal-title">記事を登録</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-bookmark')">✕</button>
       </div>
-      <div class="p-5 space-y-3 text-xs overflow-y-auto">
+      <div class="modal-body">
         <input type="hidden" id="bm-id" />
-        <div>
-          <label class="block font-medium mb-1">タイトル <span class="text-red-500">*</span></label>
-          <input id="bm-title" type="text" placeholder="記事タイトル" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
+        <div class="field">
+          <label>タイトル *</label>
+          <input id="bm-title" type="text" placeholder="記事タイトル" />
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div class="sm:col-span-2">
-            <label class="block font-medium mb-1">URL</label>
-            <input id="bm-url" type="url" placeholder="https://..." class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+          <div class="field">
+            <label>URL</label>
+            <input id="bm-url" type="url" placeholder="https://..." />
           </div>
-          <div>
-            <label class="block font-medium mb-1">区分</label>
-            <select id="bm-category" class="w-full input-bg border border-theme rounded-lg px-2.5 py-2 text-sm text-main">
+          <div class="field">
+            <label>区分</label>
+            <select id="bm-category">
               <option value="他人の記事">他人の記事</option>
               <option value="はてなブログ控え">はてなブログ控え</option>
               <option value="参考文献">参考文献</option>
             </select>
           </div>
         </div>
-        <div>
-          <label class="block font-medium mb-1">タグ（スペースまたはカンマ区切り）</label>
-          <input id="bm-tags" type="text" placeholder="例: 素数大富豪 合成数 戦術" class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main" />
+        <div class="field">
+          <label>タグ（スペースまたはカンマ区切り）</label>
+          <input id="bm-tags" type="text" placeholder="例: 素数大富豪 合成数 戦術" />
         </div>
-        <div>
-          <label class="block font-medium mb-1">メモ・記事本文バックアップ</label>
-          <textarea id="bm-memo" rows="6" placeholder="要点メモや、はてなブログ記事の本文バックアップを貼り付け..." class="w-full input-bg border border-theme rounded-lg px-3 py-2 text-sm text-main"></textarea>
+        <div class="field">
+          <label>メモ・要約・本文バックアップ</label>
+          <textarea id="bm-memo" rows="5" placeholder="要点メモや記事本文..."></textarea>
         </div>
       </div>
-      <div class="px-5 py-3 border-t border-theme flex justify-end gap-2 shrink-0">
-        <button onclick="closeModal('modal-bookmark')" class="px-3 py-2 rounded-lg border border-theme hover-bg text-xs">キャンセル</button>
-        <button onclick="saveBookmark()" class="px-4 py-2 rounded-lg accent-btn text-xs font-medium">保存する</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 汎用確認モーダル（confirm()の代替） -->
-  <div id="modal-confirm" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="surface border border-theme rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden">
-      <div class="p-5 space-y-3">
-        <h3 id="confirm-title" class="font-semibold text-sm">確認</h3>
-        <p id="confirm-message" class="text-xs text-muted leading-relaxed"></p>
-        <div class="pt-2 flex justify-end gap-2 text-xs">
-          <button onclick="closeModal('modal-confirm')" class="px-3 py-1.5 rounded-lg border border-theme hover-bg">キャンセル</button>
-          <button id="confirm-ok-btn" class="px-3.5 py-1.5 rounded-lg bg-red-600 text-white font-medium hover:bg-red-700">削除する</button>
-        </div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-bookmark')">キャンセル</button>
+        <button class="btn-primary" onclick="saveBookmark()">保存する</button>
       </div>
     </div>
   </div>
 
-  <!-- トースト通知コンテナ -->
-  <div id="toast-container" class="fixed bottom-16 md:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- 汎用確認モーダル -->
+  <div id="modal-confirm" class="modal-overlay hidden" onclick="if(event.target===this)closeModal('modal-confirm')">
+    <div class="modal-box" style="max-width:340px;">
+      <div class="modal-head">
+        <span id="confirm-title">確認</span>
+        <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-confirm')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-msg" style="margin:0;line-height:1.6;color:var(--text-muted);"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-outline" onclick="closeModal('modal-confirm')">キャンセル</button>
+        <button id="confirm-ok" class="btn-primary" style="background-color:var(--danger);">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
 
   <script>
     /* =========================================================================
-       1. PWA 動的Manifest生成
+       1. PWA Manifest 動的生成
        ========================================================================= */
-    (function initPWAManifest() {
-      const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f8f4ec'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23c05621'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+    (function setupManifest() {
+      const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%232c3e50'/%3E%3Cpath d='M148 124h164c38 0 68 30 68 68v196c0 12-10 22-22 22H148c-12 0-22-10-22-22V146c0-12 10-22 22-22z' fill='%23f5f1e6'/%3E%3Cpath d='M180 192h148M180 248h148M180 304h96' stroke='%232c3e50' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='356' cy='356' r='64' fill='%23b45309'/%3E%3Cpath d='M332 356l16 16 32-36' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
       const manifest = {
         name: "My Workspace",
         short_name: "My Workspace",
         start_url: ".",
         display: "standalone",
-        background_color: "#f8f4ec",
-        theme_color: "#f8f4ec",
-        icons: [{ src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+        background_color: "#f5f1e6",
+        theme_color: "#f5f1e6",
+        icons: [{ src: icon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
       };
       try {
         const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(blob));
-      } catch (e) {
-        console.warn("Manifest setup skipped:", e);
-      }
+        document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+      } catch (e) {}
     })();
 
     /* =========================================================================
-       2. 定数・初期サンプルデータ・アプリケーション状態
+       2. 定数・初期データ・状態管理
        ========================================================================= */
-    const STORAGE_KEYS = {
+    const KEYS = {
       CONFIG: "mw_github_config",
       FILES: "mw_local_files",
       BOOKMARKS: "mw_local_bookmarks",
+      ORDER: "mw_workspace_order",
       PREFS: "mw_appearance_prefs",
       FOLDERS: "mw_open_folders"
     };
-    const BOOKMARKS_REPO_PATH = "_data/bookmarks.json";
+
+    const ORDER_FILE_PATH = ".workspace-order.json";
+    const DEFAULT_BM_PATH = "bookmarks.json";
 
     const DEFAULT_FILES = {
-      "数学/線形代数/演習/問題1.md": `# 線形代数 演習問題1\n\n## 問題\n$V$ を有限次元ベクトル空間、$f: V \\to V$ を線形写像とする。\n次の条件が同値であることを示せ。\n\n- $\\operatorname{Im} f \\cap \\operatorname{Ker} f = \\{0\\}$\n- $V = \\operatorname{Im} f \\oplus \\operatorname{Ker} f$\n\n## 解答方針\n次元定理 $\\dim V = \\dim(\\operatorname{Im} f) + \\dim(\\operatorname{Ker} f)$ を用いる。`,
-      "数学/線形代数/講義ノート/第1回.md": `# 第1回 講義ノート：ベクトル空間と基底\n\n> 基底の取り方によらず、空間の次元は一意に定まる。\n\n### 復習ポイント\n- 一次独立性の定義\n- 生成系から基底を抜き出すアルゴリズム\n- 表現行列の変換公式 $P^{-1}AP$`,
-      "素数大富豪/記事/合成数記事/探索メモ.md": `# 最大素数大富豪合成数 探索メモ\n\n## 目的\n限られた手札枚数から構成できる**最大クラスの合成数**と、その素因数分解の効率的な探索手順をまとめる。\n\n- 剰余類による枝刈り（特に mod 3, mod 11）\n- 絵札（J, Q, K）の配置と桁数の最適化\n- Python / Numba での検証スクリプト案`,
-      "素数大富豪/記事/体験記/対戦レポ.md": `# 対戦レポート：週末の素数大富豪\n\n今日は久しぶりに5枚出しの連戦になった。\n終盤で「57（グロタンディーク素数）」を出しそうになって危うくペナルティを食らうところだった……！\n\n### 今日の学び\n- 2枚出しの強い素数を手元に残す意識\n- 相手の残り枚数が3枚以下のときの合成数出し`,
-      "小説/短編/プロローグ.md": `# プロローグ\n\n窓の外では、｜銀杏《いちょう》の葉が音もなく舞い落ちていた。\n「本当に、これでよかったのかな……」\n机の上のノートを閉じると、微かに紙の匂いがした。\n\n彼女は《《決して》》振り返らないと決めていた。\n『また明日、図書館で』——そう書かれた付箋だけが、ページの隅に残っている。`
+      "数学/線形代数/演習/問題1.md": "# 線形代数 演習問題1\n\n$V$ を有限次元ベクトル空間、$f: V \\to V$ を線形写像とする。\n次の条件が同値であることを示せ。\n\n- $\\operatorname{Im} f \\cap \\operatorname{Ker} f = \\{0\\}$\n- $V = \\operatorname{Im} f \\oplus \\operatorname{Ker} f$",
+      "数学/線形代数/講義ノート/第1回.md": "# 第1回 講義ノート\n\n> 基底の取り方によらず、空間の次元は一意に定まる。",
+      "素数大富豪/記事/合成数記事/探索メモ.md": "# 最大素数大富豪合成数 探索メモ\n\n- 剰余類による枝刈り（mod 3, mod 11）\n- 絵札（J, Q, K）の配置最適化",
+      "小説/短編/プロローグ.md": "# プロローグ\n\n窓の外では、｜銀杏《いちょう》の葉が音もなく舞い落ちていた。\n「本当に、これでよかったのかな……」\n彼女は《《決して》》振り返らないと決めていた。"
     };
 
     const DEFAULT_BOOKMARKS = [
       {
         id: "bm-1",
         title: "素数大富豪 合成数出しの基本とおすすめ暗記リスト",
-        url: "https://example.com/prime-daifugo-composite",
+        url: "https://example.com/prime-daifugo",
         category: "他人の記事",
         tags: ["素数大富豪", "合成数", "戦術"],
-        memo: "序盤で手札を一気に減らすための3枚・4枚合成数出しのまとめ。特に 2×3×... の分解が実戦的。",
+        memo: "序盤で手札を一気に減らすための3枚・4枚合成数出しのまとめ。",
         date: "2026-12-20"
-      },
-      {
-        id: "bm-2",
-        title: "【はてなブログ控え】線形代数のジョルダン標準形を直感的に理解する",
-        url: "https://example.hatenablog.com/entry/jordan-normal-form",
-        category: "はてなブログ控え",
-        tags: ["数学", "線形代数", "はてなブログ"],
-        memo: "広義固有空間の分解からべき零行列のブロック構造までを具体例付きで解説した自記事のバックアップ。",
-        date: "2026-12-18"
-      },
-      {
-        id: "bm-3",
-        title: "arXiv: Analytic Number Theory Survey",
-        url: "https://arxiv.org/",
-        category: "参考文献",
-        tags: ["数学", "整数論", "論文"],
-        memo: "素数分布に関するサーベイ論文。フェーズ3でarXiv検索連携を作る際のテスト対象にも使う。",
-        date: "2026-12-15"
       }
     ];
 
     const state = {
-      mode: "editor", // 'editor' | 'archive'
+      mode: "editor",
       config: { owner: "", repo: "", branch: "main", token: "" },
-      isGitHubConnected: false,
-      syncStatus: "local", // 'local' | 'synced' | 'unsaved' | 'syncing' | 'error'
+      connected: false,
       files: {}, // { path: { content, sha, loaded } }
+      orderMap: {}, // { parentPath: ["name1", "name2", ...] }
+      orderSha: null,
+      bookmarks: [],
+      bookmarksPath: DEFAULT_BM_PATH,
+      bookmarksSha: null,
       openFolders: new Set(["数学", "数学/線形代数", "素数大富豪", "素数大富豪/記事", "小説"]),
       currentFile: null,
       unsaved: false,
-      bookmarks: [],
-      bookmarksSha: null,
-      selectedTags: new Set(),
-      writingMode: "horizontal", // 'horizontal' | 'vertical'
+      reorderMode: false,
       previewVisible: window.innerWidth >= 768,
-      createModalType: "file", // 'file' | 'folder'
-      confirmCallback: null
+      writingMode: "horizontal",
+      selectedTags: new Set(),
+      dragInfo: null, // { type: 'file'|'folder', path, parent, name }
+      createType: "file",
+      renameTarget: null, // { type, path }
+      moveTargetPath: null
     };
 
     /* =========================================================================
-       3. UTF-8 安全な Base64 エンコード・デコード ＆ GitHub API ヘルパー
+       3. UTF-8 安全な Base64 ＆ GitHub REST API
        ========================================================================= */
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
-      let binary = "";
-      const chunkSize = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
       }
-      return btoa(binary);
+      return btoa(bin);
     }
 
-    function base64ToUtf8(base64) {
-      const clean = base64.replace(/\s/g, "");
-      const binary = atob(clean);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return new TextDecoder("utf-8").decode(bytes);
     }
 
-    function encodeGitHubPath(path) {
-      return path.split("/").map(seg => encodeURIComponent(seg)).join("/");
+    function encPath(p) {
+      return p.split("/").map(encodeURIComponent).join("/");
     }
 
-    async function githubRequest(endpoint, options = {}) {
+    async function ghApi(endpoint, options = {}) {
       const { owner, repo, token } = state.config;
-      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${endpoint}`;
-      const res = await fetch(url, {
+      const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${endpoint}`, {
         ...options,
         headers: {
           "Authorization": `Bearer ${token}`,
@@ -762,46 +1398,55 @@
         }
       });
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        const err = new Error(errData.message || `GitHub API Error (${res.status})`);
-        err.status = res.status;
-        throw err;
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || `GitHub API Error (${res.status})`);
       }
       return res.status === 204 ? null : res.json();
     }
 
+    function isSystemFile(path) {
+      const base = path.split("/").pop();
+      return (
+        base.startsWith(".") ||
+        path === "bookmarks.json" ||
+        path === "_data/bookmarks.json" ||
+        path.startsWith("_data/") ||
+        path === ORDER_FILE_PATH
+      );
+    }
+
     /* =========================================================================
-       4. 初期化・データ永続化
+       4. 初期化・ローカルキャッシュ
        ========================================================================= */
     function initApp() {
-      // 外観設定復元
-      const prefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PREFS) || "{}");
+      // 外観復元
+      const prefs = JSON.parse(localStorage.getItem(KEYS.PREFS) || "{}");
       setTheme(prefs.theme || "paper", false);
       setFont(prefs.font || "mincho", false);
-      setFontSize(prefs.size || "md", false);
+      setFontSize(prefs.fontSize || 16, false);
       setWritingMode(prefs.writingMode || "horizontal", false);
 
-      // フォルダ開閉状態復元
-      const savedFolders = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLDERS) || "null");
+      // フォルダ開閉状態・並び順復元
+      const savedFolders = JSON.parse(localStorage.getItem(KEYS.FOLDERS) || "null");
       if (Array.isArray(savedFolders)) state.openFolders = new Set(savedFolders);
+      state.orderMap = JSON.parse(localStorage.getItem(KEYS.ORDER) || "{}");
 
       // GitHub設定復元
-      const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG) || "null");
-      if (savedCfg && savedCfg.owner && savedCfg.repo && savedCfg.token) {
-        state.config = { branch: "main", ...savedCfg };
-        state.isGitHubConnected = true;
-        document.getElementById("btn-sync-refresh").classList.remove("hidden");
-        loadLocalFallback();
+      const cfg = JSON.parse(localStorage.getItem(KEYS.CONFIG) || "null");
+      if (cfg && cfg.owner && cfg.repo && cfg.token) {
+        state.config = { branch: "main", ...cfg };
+        state.connected = true;
+        document.getElementById("btn-pull-sync").classList.remove("hidden");
+        loadLocalData();
         syncFromGitHub();
       } else {
-        loadLocalFallback();
+        loadLocalData();
         setSyncStatus("local");
       }
 
-      switchMode("editor");
-      updatePreviewVisibilityUI();
+      updatePreviewUI();
 
-      // ショートカット保存 (Cmd+S / Ctrl+S)
+      // Cmd+S / Ctrl+S 保存
       window.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
           e.preventDefault();
@@ -809,88 +1454,96 @@
         }
       });
 
-      // 外観ポップオーバー外クリックで閉じる
+      // コンテキストメニュー外クリックで閉じる
       document.addEventListener("click", (e) => {
-        const pop = document.getElementById("appearance-popover");
-        if (!pop.classList.contains("hidden") && !e.target.closest("#appearance-popover") && !e.target.closest('[onclick="toggleAppearancePopover()"]')) {
-          pop.classList.add("hidden");
+        if (!e.target.closest("#context-menu") && !e.target.closest(".row-menu-trigger")) {
+          hideContextMenu();
         }
       });
     }
 
-    function loadLocalFallback() {
-      const savedFiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.FILES) || "null");
-      const rawFiles = savedFiles && Object.keys(savedFiles).length > 0 ? savedFiles : DEFAULT_FILES;
+    function loadLocalData() {
+      const rawFiles = JSON.parse(localStorage.getItem(KEYS.FILES) || "null");
+      const src = rawFiles && Object.keys(rawFiles).length ? rawFiles : DEFAULT_FILES;
       state.files = {};
-      for (const [path, val] of Object.entries(rawFiles)) {
-        state.files[path] = typeof val === "string"
-          ? { content: val, sha: null, loaded: true }
-          : { content: val.content || "", sha: val.sha || null, loaded: true };
+      for (const [p, v] of Object.entries(src)) {
+        state.files[p] = typeof v === "string"
+          ? { content: v, sha: null, loaded: true }
+          : { content: v.content || "", sha: v.sha || null, loaded: true };
       }
 
-      const savedBm = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || "null");
-      state.bookmarks = Array.isArray(savedBm) ? savedBm : [...DEFAULT_BOOKMARKS];
+      const rawBm = JSON.parse(localStorage.getItem(KEYS.BOOKMARKS) || "null");
+      state.bookmarks = Array.isArray(rawBm) ? rawBm : [...DEFAULT_BOOKMARKS];
 
       renderTree();
       renderArchive();
-
-      const firstPath = Object.keys(state.files).find(p => !isHiddenSystemPath(p));
-      if (firstPath) openFile(firstPath);
+      const first = Object.keys(state.files).find(p => !isSystemFile(p));
+      if (first) openFile(first);
     }
 
-    function saveLocalCache() {
-      const plain = {};
+    function persistLocal() {
+      const out = {};
       for (const [p, f] of Object.entries(state.files)) {
-        if (f.loaded) plain[p] = { content: f.content, sha: f.sha };
+        if (f.loaded) out[p] = { content: f.content, sha: f.sha };
       }
-      localStorage.setItem(STORAGE_KEYS.FILES, JSON.stringify(plain));
-      localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
-    }
-
-    function isHiddenSystemPath(path) {
-      return path === BOOKMARKS_REPO_PATH || path.endsWith("/.gitkeep") || path === ".gitkeep" || path.startsWith("_data/");
+      localStorage.setItem(KEYS.FILES, JSON.stringify(out));
+      localStorage.setItem(KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+      localStorage.setItem(KEYS.ORDER, JSON.stringify(state.orderMap));
     }
 
     /* =========================================================================
-       5. GitHub 同期処理（ツリー取得・ファイル読込・保存・削除・記事同期）
+       5. GitHub 同期（ツリー・並び順・記事アーカイブ）
        ========================================================================= */
     async function syncFromGitHub() {
-      if (!state.isGitHubConnected) return;
+      if (!state.connected) return;
       setSyncStatus("syncing");
       try {
         const { branch } = state.config;
-        const treeRes = await githubRequest(`/git/trees/${encodeURIComponent(branch)}?recursive=1&_t=${Date.now()}`);
-        const newFiles = {};
+        const treeRes = await ghApi(`/git/trees/${encodeURIComponent(branch)}?recursive=1&_t=${Date.now()}`);
+        const nextFiles = {};
         for (const item of (treeRes.tree || [])) {
           if (item.type === "blob") {
-            const existing = state.files[item.path];
-            newFiles[item.path] = {
-              content: existing && existing.sha === item.sha ? existing.content : "",
+            const prev = state.files[item.path];
+            nextFiles[item.path] = {
+              content: prev && prev.sha === item.sha ? prev.content : "",
               sha: item.sha,
-              loaded: !!(existing && existing.sha === item.sha && existing.loaded)
+              loaded: !!(prev && prev.sha === item.sha && prev.loaded)
             };
           }
         }
-        state.files = newFiles;
+        state.files = nextFiles;
 
-        // _data/bookmarks.json があれば取得
-        if (state.files[BOOKMARKS_REPO_PATH]) {
+        // .workspace-order.json 読み込み
+        if (state.files[ORDER_FILE_PATH]) {
           try {
-            const bmFile = await githubRequest(`/contents/${encodeGitHubPath(BOOKMARKS_REPO_PATH)}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`);
-            state.bookmarksSha = bmFile.sha;
-            state.bookmarks = JSON.parse(base64ToUtf8(bmFile.content));
-          } catch (e) {
-            console.warn("Bookmarks parse warning:", e);
-          }
+            const ord = await ghApi(`/contents/${encPath(ORDER_FILE_PATH)}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`);
+            state.orderSha = ord.sha;
+            state.orderMap = JSON.parse(base64ToUtf8(ord.content)) || {};
+          } catch (e) {}
         }
 
+        // bookmarks.json または _data/bookmarks.json 読み込み
+        const bmPath = state.files[DEFAULT_BM_PATH]
+          ? DEFAULT_BM_PATH
+          : (state.files["_data/bookmarks.json"] ? "_data/bookmarks.json" : DEFAULT_BM_PATH);
+        state.bookmarksPath = bmPath;
+        if (state.files[bmPath]) {
+          try {
+            const bmRes = await ghApi(`/contents/${encPath(bmPath)}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`);
+            state.bookmarksSha = bmRes.sha;
+            const parsed = JSON.parse(base64ToUtf8(bmRes.content));
+            state.bookmarks = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+          } catch (e) {}
+        }
+
+        persistLocal();
         renderTree();
         renderArchive();
 
         if (state.currentFile && state.files[state.currentFile]) {
           await openFile(state.currentFile);
         } else {
-          const first = Object.keys(state.files).find(p => !isHiddenSystemPath(p));
+          const first = Object.keys(state.files).find(p => !isSystemFile(p));
           if (first) await openFile(first);
           else clearEditor();
         }
@@ -898,12 +1551,644 @@
         setSyncStatus("synced");
         showToast("GitHubと同期しました", "success");
       } catch (err) {
-        console.error(err);
         setSyncStatus("error");
         showToast(`同期エラー: ${err.message}`, "error");
       }
     }
 
+    async function ghPutFile(path, content, message, sha = null) {
+      const body = {
+        message,
+        content: utf8ToBase64(content),
+        branch: state.config.branch
+      };
+      if (sha) body.sha = sha;
+      const res = await ghApi(`/contents/${encPath(path)}`, {
+        method: "PUT",
+        body: JSON.stringify(body)
+      });
+      return res.content.sha;
+    }
+
+    async function ghDeleteFile(path, sha, message) {
+      await ghApi(`/contents/${encPath(path)}`, {
+        method: "DELETE",
+        body: JSON.stringify({ message, sha, branch: state.config.branch })
+      });
+    }
+
+    async function saveOrderToGitHub() {
+      persistLocal();
+      if (!state.connected) return;
+      try {
+        state.orderSha = await ghPutFile(
+          ORDER_FILE_PATH,
+          JSON.stringify(state.orderMap, null, 2),
+          "Update folder/file order",
+          state.orderSha
+        );
+      } catch (err) {
+        console.warn("Order sync failed:", err);
+      }
+    }
+
+    async function saveBookmarksToGitHub() {
+      persistLocal();
+      if (!state.connected) return;
+      setSyncStatus("syncing");
+      try {
+        state.bookmarksSha = await ghPutFile(
+          state.bookmarksPath,
+          JSON.stringify(state.bookmarks, null, 2),
+          "Update bookmarks archive",
+          state.bookmarksSha
+        );
+        setSyncStatus("synced");
+      } catch (err) {
+        setSyncStatus("error");
+        showToast(`記事同期エラー: ${err.message}`, "error");
+      }
+    }
+
+    /* =========================================================================
+       6. ツリー構築・カスタム並び替え・レンダリング
+       ========================================================================= */
+    function buildTree(paths) {
+      const root = { folders: {}, files: [], fullPath: "" };
+      for (const path of paths) {
+        if (path === ORDER_FILE_PATH || path === "bookmarks.json" || path.startsWith("_data/")) continue;
+        const parts = path.split("/");
+        let cur = root;
+        for (let i = 0; i < parts.length - 1; i++) {
+          const fname = parts[i];
+          if (!cur.folders[fname]) {
+            cur.folders[fname] = { folders: {}, files: [], name: fname, fullPath: parts.slice(0, i + 1).join("/") };
+          }
+          cur = cur.folders[fname];
+        }
+        const fileName = parts[parts.length - 1];
+        if (!fileName.startsWith(".")) {
+          cur.files.push({ name: fileName, path });
+        }
+      }
+      return root;
+    }
+
+    function getSortedChildren(node) {
+      const items = [
+        ...Object.values(node.folders).map(f => ({ type: "folder", name: f.name, path: f.fullPath, node: f })),
+        ...node.files.map(f => ({ type: "file", name: f.name, path: f.path }))
+      ];
+      const order = state.orderMap[node.fullPath] || [];
+      items.sort((a, b) => {
+        const ia = order.indexOf(a.name);
+        const ib = order.indexOf(b.name);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+        return a.name.localeCompare(b.name, "ja");
+      });
+      return items;
+    }
+
+    function renderTree() {
+      const container = document.getElementById("tree-container");
+      const q = (document.getElementById("tree-search").value || "").trim().toLowerCase();
+      const allPaths = Object.keys(state.files);
+      const filtered = q ? allPaths.filter(p => !isSystemFile(p) && p.toLowerCase().includes(q)) : allPaths;
+      const tree = buildTree(filtered);
+      container.innerHTML = "";
+
+      function renderNode(node, depth) {
+        const frag = document.createDocumentFragment();
+        const children = getSortedChildren(node);
+
+        children.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = `tree-row${item.type === "file" && state.currentFile === item.path ? " active" : ""}`;
+          row.style.paddingLeft = `${depth * 14 + 6}px`;
+          row.draggable = true;
+
+          // PC Drag & Drop
+          row.ondragstart = (e) => onItemDragStart(e, item, node.fullPath);
+          row.ondragend = onItemDragEnd;
+          row.ondragover = (e) => onItemDragOver(e, row, item);
+          row.ondragleave = () => clearDragClasses(row);
+          row.ondrop = (e) => onItemDrop(e, row, item, node.fullPath);
+
+          const isOpen = q ? true : state.openFolders.has(item.path);
+
+          // ラベル部分
+          const label = document.createElement("div");
+          label.className = "tree-label";
+          if (item.type === "folder") {
+            label.onclick = () => toggleFolder(item.path);
+            label.innerHTML = `
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;color:var(--text-muted);transform:${isOpen ? 'rotate(90deg)' : 'none'};"><path d="m9 18 6-6-6-6"/></svg>
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" style="flex-shrink:0;color:#d97706;"><path d="M2 6a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/></svg>
+              <span class="tree-name">${escHtml(item.name)}</span>
+            `;
+          } else {
+            label.onclick = () => openFile(item.path);
+            label.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;color:var(--text-muted);margin-left:14px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <span class="tree-name">${escHtml(item.name)}</span>
+            `;
+          }
+          row.appendChild(label);
+
+          // 右側アクションボタン（常に表示・タッチしやすいサイズ）
+          const btns = document.createElement("div");
+          btns.className = "tree-row-btns";
+
+          if (state.reorderMode) {
+            // 並び替えモード時：▲ ▼ ボタンを強調表示
+            const up = document.createElement("button");
+            up.className = "reorder-btn";
+            up.textContent = "▲";
+            up.disabled = idx === 0;
+            up.style.opacity = idx === 0 ? "0.35" : "1";
+            up.onclick = (e) => { e.stopPropagation(); shiftItemOrder(node.fullPath, item.name, -1); };
+
+            const dn = document.createElement("button");
+            dn.className = "reorder-btn";
+            dn.textContent = "▼";
+            dn.disabled = idx === children.length - 1;
+            dn.style.opacity = idx === children.length - 1 ? "0.35" : "1";
+            dn.onclick = (e) => { e.stopPropagation(); shiftItemOrder(node.fullPath, item.name, 1); };
+
+            btns.appendChild(up);
+            btns.appendChild(dn);
+          } else if (item.type === "folder") {
+            // フォルダ行：+File / +Folder / ⋯
+            const addFile = document.createElement("button");
+            addFile.className = "row-icon-btn";
+            addFile.title = "このフォルダにファイルを作成";
+            addFile.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 11v6M9 14h6"/></svg>`;
+            addFile.onclick = (e) => { e.stopPropagation(); openCreateModal("file", item.path); };
+
+            const addDir = document.createElement("button");
+            addDir.className = "row-icon-btn";
+            addDir.title = "このフォルダにサブフォルダを作成";
+            addDir.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6M9 14h6"/></svg>`;
+            addDir.onclick = (e) => { e.stopPropagation(); openCreateModal("folder", item.path); };
+
+            const more = document.createElement("button");
+            more.className = "row-icon-btn row-menu-trigger";
+            more.title = "フォルダメニュー";
+            more.textContent = "⋯";
+            more.onclick = (e) => { e.stopPropagation(); openItemContextMenu(e, item, node.fullPath); };
+
+            btns.appendChild(addFile);
+            btns.appendChild(addDir);
+            btns.appendChild(more);
+          } else {
+            // ファイル行：移動 / ⋯
+            const mv = document.createElement("button");
+            mv.className = "row-icon-btn";
+            mv.title = "別フォルダへ移動";
+            mv.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`;
+            mv.onclick = (e) => { e.stopPropagation(); openMoveModal(item.path); };
+
+            const more = document.createElement("button");
+            more.className = "row-icon-btn row-menu-trigger";
+            more.title = "ファイルメニュー";
+            more.textContent = "⋯";
+            more.onclick = (e) => { e.stopPropagation(); openItemContextMenu(e, item, node.fullPath); };
+
+            btns.appendChild(mv);
+            btns.appendChild(more);
+          }
+
+          row.appendChild(btns);
+          frag.appendChild(row);
+
+          if (item.type === "folder" && isOpen) {
+            frag.appendChild(renderNode(item.node, depth + 1));
+          }
+        });
+        return frag;
+      }
+
+      container.appendChild(renderNode(tree, 0));
+      if (!container.hasChildNodes()) {
+        container.innerHTML = `<div style="padding:20px;text-align:center;font-size:12px;color:var(--text-muted);">該当するノートがありません</div>`;
+      }
+    }
+
+    function toggleFolder(path) {
+      if (state.openFolders.has(path)) state.openFolders.delete(path);
+      else state.openFolders.add(path);
+      localStorage.setItem(KEYS.FOLDERS, JSON.stringify([...state.openFolders]));
+      renderTree();
+    }
+
+    function toggleReorderMode() {
+      state.reorderMode = !state.reorderMode;
+      document.getElementById("btn-reorder-mode").classList.toggle("active", state.reorderMode);
+      renderTree();
+    }
+
+    /* 並び順の変更（▲ / ▼ / D&D） */
+    function getSiblingNames(parentPath) {
+      const tree = buildTree(Object.keys(state.files));
+      let node = tree;
+      if (parentPath) {
+        for (const seg of parentPath.split("/")) {
+          if (!node.folders[seg]) return [];
+          node = node.folders[seg];
+        }
+      }
+      return getSortedChildren(node).map(x => x.name);
+    }
+
+    async function shiftItemOrder(parentPath, itemName, delta) {
+      const names = getSiblingNames(parentPath);
+      const idx = names.indexOf(itemName);
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= names.length) return;
+      [names[idx], names[target]] = [names[target], names[idx]];
+      state.orderMap[parentPath] = names;
+      renderTree();
+      await saveOrderToGitHub();
+    }
+
+    /* =========================================================================
+       7. PC Drag & Drop（並び替え ＆ フォルダ移動）
+       ========================================================================= */
+    function clearDragClasses(el) {
+      el.classList.remove("drag-before", "drag-after", "drag-into");
+    }
+
+    function onItemDragStart(e, item, parentPath) {
+      state.dragInfo = { type: item.type, path: item.path, parent: parentPath, name: item.name };
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", item.path);
+      if (item.type === "file") {
+        document.getElementById("root-drop-zone").classList.remove("hidden");
+      }
+    }
+
+    function onItemDragEnd() {
+      state.dragInfo = null;
+      document.getElementById("root-drop-zone").classList.add("hidden");
+      document.querySelectorAll(".tree-row").forEach(clearDragClasses);
+    }
+
+    function onItemDragOver(e, row, targetItem) {
+      if (!state.dragInfo || state.dragInfo.path === targetItem.path) return;
+      e.preventDefault();
+      clearDragClasses(row);
+      const rect = row.getBoundingClientRect();
+      const ratio = (e.clientY - rect.top) / rect.height;
+
+      if (targetItem.type === "folder" && state.dragInfo.type === "file" && ratio > 0.25 && ratio < 0.75) {
+        row.classList.add("drag-into");
+      } else if (ratio < 0.5) {
+        row.classList.add("drag-before");
+      } else {
+        row.classList.add("drag-after");
+      }
+    }
+
+    async function onItemDrop(e, row, targetItem, targetParent) {
+      e.preventDefault();
+      const drag = state.dragInfo;
+      const mode = row.classList.contains("drag-into") ? "into"
+        : (row.classList.contains("drag-before") ? "before" : "after");
+      clearDragClasses(row);
+      if (!drag || drag.path === targetItem.path) return;
+
+      if (mode === "into" && targetItem.type === "folder" && drag.type === "file") {
+        await moveFileToFolder(drag.path, targetItem.path);
+        return;
+      }
+
+      // 同じ親フォルダ内なら並び替え
+      if (drag.parent === targetParent) {
+        const names = getSiblingNames(targetParent).filter(n => n !== drag.name);
+        let insertIdx = names.indexOf(targetItem.name);
+        if (insertIdx === -1) insertIdx = names.length;
+        else if (mode === "after") insertIdx += 1;
+        names.splice(insertIdx, 0, drag.name);
+        state.orderMap[targetParent] = names;
+        renderTree();
+        await saveOrderToGitHub();
+      } else if (drag.type === "file") {
+        // 別フォルダのアイテム上にドロップした場合はその親フォルダへ移動
+        await moveFileToFolder(drag.path, targetParent);
+      }
+    }
+
+    function onRootDragOver(e) {
+      if (!state.dragInfo || state.dragInfo.type !== "file") return;
+      e.preventDefault();
+      document.getElementById("root-drop-zone").classList.add("drag-over");
+    }
+    function onRootDragLeave() {
+      document.getElementById("root-drop-zone").classList.remove("drag-over");
+    }
+    async function onRootDrop(e) {
+      e.preventDefault();
+      document.getElementById("root-drop-zone").classList.remove("drag-over");
+      if (state.dragInfo && state.dragInfo.type === "file") {
+        await moveFileToFolder(state.dragInfo.path, "");
+      }
+    }
+
+    /* =========================================================================
+       8. コンテキストメニュー（⋯）・移動・名前変更・作成・削除
+       ========================================================================= */
+    function openItemContextMenu(e, item, parentPath) {
+      const menu = document.getElementById("context-menu");
+      menu.innerHTML = "";
+      const addItem = (label, onClick, isDanger = false) => {
+        const btn = document.createElement("button");
+        btn.className = `ctx-item${isDanger ? " danger" : ""}`;
+        btn.textContent = label;
+        btn.onclick = () => { hideContextMenu(); onClick(); };
+        menu.appendChild(btn);
+      };
+
+      if (item.type === "file") {
+        addItem("別フォルダへ移動", () => openMoveModal(item.path));
+      }
+      addItem("名前を変更", () => openRenameModal(item.type, item.path));
+      addItem("上へ移動", () => shiftItemOrder(parentPath, item.name, -1));
+      addItem("下へ移動", () => shiftItemOrder(parentPath, item.name, 1));
+      addItem(item.type === "folder" ? "フォルダを削除" : "ファイルを削除", () => confirmDeleteItem(item.type, item.path), true);
+
+      menu.classList.remove("hidden");
+      const x = Math.min(e.clientX, window.innerWidth - 190);
+      const y = Math.min(e.clientY, window.innerHeight - 210);
+      menu.style.left = `${Math.max(8, x)}px`;
+      menu.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function hideContextMenu() {
+      document.getElementById("context-menu").classList.add("hidden");
+    }
+
+    /* 別フォルダへ移動モーダル */
+    function getAllFolderPaths() {
+      const set = new Set();
+      for (const path of Object.keys(state.files)) {
+        if (path === ORDER_FILE_PATH || path.startsWith("_data/")) continue;
+        const parts = path.split("/");
+        for (let i = 1; i < parts.length; i++) {
+          set.add(parts.slice(0, i).join("/"));
+        }
+      }
+      return [...set].sort((a, b) => a.localeCompare(b, "ja"));
+    }
+
+    function openMoveModal(filePath) {
+      if (!filePath || !state.files[filePath]) {
+        showToast("移動するファイルを選択してください", "error");
+        return;
+      }
+      state.moveTargetPath = filePath;
+      const currentParent = filePath.includes("/") ? filePath.slice(0, filePath.lastIndexOf("/")) : "";
+      document.getElementById("move-target-label").textContent = `移動対象: ${filePath}`;
+
+      const list = document.getElementById("move-folder-list");
+      list.innerHTML = "";
+
+      const folders = ["", ...getAllFolderPaths()];
+      folders.forEach(folderPath => {
+        const depth = folderPath ? folderPath.split("/").length : 0;
+        const btn = document.createElement("button");
+        btn.className = `move-folder-item${folderPath === currentParent ? " current" : ""}`;
+        btn.style.paddingLeft = `${depth * 14 + 10}px`;
+        btn.innerHTML = `<span>${folderPath === "" ? "📁 / （ルート最上位）" : "📁 " + escHtml(folderPath)}</span>`;
+        btn.onclick = () => {
+          closeModal("modal-move");
+          if (folderPath !== currentParent) moveFileToFolder(filePath, folderPath);
+        };
+        list.appendChild(btn);
+      });
+
+      openModal("modal-move");
+    }
+
+    async function moveFileToFolder(oldPath, targetFolder) {
+      const fileName = oldPath.split("/").pop();
+      const newPath = targetFolder ? `${targetFolder}/${fileName}` : fileName;
+      if (oldPath === newPath) return;
+      if (state.files[newPath]) {
+        showToast("移動先に同じ名前のファイルが存在します", "error");
+        return;
+      }
+
+      // 未読み込みの場合は先に取得
+      if (state.connected && !state.files[oldPath].loaded) {
+        await openFile(oldPath);
+      }
+      const content = state.currentFile === oldPath
+        ? document.getElementById("editor-textarea").value
+        : (state.files[oldPath].content || "");
+      const oldSha = state.files[oldPath].sha;
+
+      let newSha = null;
+      if (state.connected) {
+        setSyncStatus("syncing");
+        try {
+          newSha = await ghPutFile(newPath, content, `Move ${oldPath} -> ${newPath}`);
+          if (oldSha) await ghDeleteFile(oldPath, oldSha, `Remove old path ${oldPath}`);
+          setSyncStatus("synced");
+        } catch (err) {
+          setSyncStatus("error");
+          showToast(`移動エラー: ${err.message}`, "error");
+          return;
+        }
+      }
+
+      delete state.files[oldPath];
+      state.files[newPath] = { content, sha: newSha, loaded: true };
+      if (targetFolder) {
+        const segs = targetFolder.split("/");
+        for (let i = 1; i <= segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
+      }
+      if (state.currentFile === oldPath) {
+        state.currentFile = newPath;
+        document.getElementById("current-file-path").textContent = newPath;
+      }
+
+      persistLocal();
+      renderTree();
+      await saveOrderToGitHub();
+      showToast(`「${fileName}」を移動しました`, "success");
+    }
+
+    /* 新規作成 */
+    function openCreateModal(type, parentPath) {
+      state.createType = type;
+      document.getElementById("create-modal-title").textContent = type === "folder" ? "新規フォルダ作成" : "新規ファイル作成";
+      document.getElementById("create-name-label").textContent = type === "folder" ? "フォルダ名" : "ファイル名（.md 省略可）";
+      document.getElementById("create-parent").value = parentPath || "";
+      document.getElementById("create-name").value = "";
+      document.getElementById("create-name").placeholder = type === "folder" ? "例: 演習ノート" : "例: 問題2.md";
+      openModal("modal-create");
+      setTimeout(() => document.getElementById("create-name").focus(), 40);
+    }
+
+    async function executeCreate() {
+      const parent = document.getElementById("create-parent").value.trim().replace(/^\/+|\/+$/g, "");
+      let name = document.getElementById("create-name").value.trim().replace(/^\/+|\/+$/g, "");
+      if (!name) { showToast("名前を入力してください", "error"); return; }
+
+      let fullPath = parent ? `${parent}/${name}` : name;
+
+      if (state.createType === "folder") {
+        const keepPath = `${fullPath}/.gitkeep`;
+        let sha = null;
+        if (state.connected) {
+          setSyncStatus("syncing");
+          try {
+            sha = await ghPutFile(keepPath, "", `Create folder ${fullPath}`);
+            setSyncStatus("synced");
+          } catch (err) {
+            setSyncStatus("error");
+            showToast(`作成エラー: ${err.message}`, "error");
+            return;
+          }
+        }
+        state.files[keepPath] = { content: "", sha, loaded: true };
+        const segs = fullPath.split("/");
+        for (let i = 1; i <= segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
+        closeModal("modal-create");
+        persistLocal();
+        renderTree();
+        showToast(`フォルダ「${fullPath}」を作成しました`, "success");
+      } else {
+        if (!name.includes(".")) fullPath += ".md";
+        if (state.files[fullPath]) { showToast("同名のファイルが既にあります", "error"); return; }
+        const initText = `# ${name.replace(/\.(md|txt)$/i, "")}\n\n`;
+        state.files[fullPath] = { content: initText, sha: null, loaded: true };
+        const segs = fullPath.split("/");
+        for (let i = 1; i < segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
+        closeModal("modal-create");
+        await openFile(fullPath);
+        await saveCurrentFile();
+      }
+    }
+
+    /* 名前変更 */
+    function openRenameModal(type, path) {
+      state.renameTarget = { type, path };
+      document.getElementById("rename-input").value = path.split("/").pop();
+      openModal("modal-rename");
+      setTimeout(() => document.getElementById("rename-input").focus(), 40);
+    }
+
+    async function executeRename() {
+      const target = state.renameTarget;
+      const newName = document.getElementById("rename-input").value.trim().replace(/[\/]/g, "");
+      if (!target || !newName) return;
+
+      const parent = target.path.includes("/") ? target.path.slice(0, target.path.lastIndexOf("/")) : "";
+      const newPath = parent ? `${parent}/${newName}` : newName;
+      if (newPath === target.path) { closeModal("modal-rename"); return; }
+
+      closeModal("modal-rename");
+
+      if (target.type === "file") {
+        if (state.files[newPath]) { showToast("同名のファイルが既にあります", "error"); return; }
+        if (state.connected && !state.files[target.path].loaded) await openFile(target.path);
+        const content = state.currentFile === target.path ? document.getElementById("editor-textarea").value : state.files[target.path].content;
+        const oldSha = state.files[target.path].sha;
+        let newSha = null;
+        if (state.connected) {
+          setSyncStatus("syncing");
+          try {
+            newSha = await ghPutFile(newPath, content, `Rename ${target.path} -> ${newPath}`);
+            if (oldSha) await ghDeleteFile(target.path, oldSha, `Delete old ${target.path}`);
+            setSyncStatus("synced");
+          } catch (err) {
+            setSyncStatus("error");
+            showToast(`名前変更エラー: ${err.message}`, "error");
+            return;
+          }
+        }
+        delete state.files[target.path];
+        state.files[newPath] = { content, sha: newSha, loaded: true };
+        if (state.currentFile === target.path) {
+          state.currentFile = newPath;
+          document.getElementById("current-file-path").textContent = newPath;
+        }
+      } else {
+        // フォルダ配下の全ファイルを移動
+        const prefix = target.path + "/";
+        const targets = Object.keys(state.files).filter(p => p.startsWith(prefix));
+        for (const oldP of targets) {
+          const destP = newPath + "/" + oldP.slice(prefix.length);
+          const f = state.files[oldP];
+          let content = f.content;
+          if (state.connected && !f.loaded) {
+            const res = await ghApi(`/contents/${encPath(oldP)}?ref=${encodeURIComponent(state.config.branch)}`);
+            content = base64ToUtf8(res.content);
+          }
+          let newSha = null;
+          if (state.connected) {
+            newSha = await ghPutFile(destP, content, `Rename folder ${target.path} -> ${newPath}`);
+            if (f.sha) await ghDeleteFile(oldP, f.sha, `Delete old ${oldP}`);
+          }
+          delete state.files[oldP];
+          state.files[destP] = { content, sha: newSha, loaded: true };
+          if (state.currentFile === oldP) {
+            state.currentFile = destP;
+            document.getElementById("current-file-path").textContent = destP;
+          }
+        }
+        state.openFolders.delete(target.path);
+        state.openFolders.add(newPath);
+      }
+
+      persistLocal();
+      renderTree();
+      showToast("名前を変更しました", "success");
+    }
+
+    /* 削除 */
+    function confirmDeleteItem(type, path) {
+      const msg = type === "folder"
+        ? `フォルダ「${path}」と中身のファイルをすべて削除しますか？`
+        : `ファイル「${path}」を削除しますか？`;
+      openConfirmModal("削除の確認", msg, async () => {
+        const targets = type === "folder"
+          ? Object.keys(state.files).filter(p => p.startsWith(path + "/"))
+          : [path];
+
+        if (state.connected) setSyncStatus("syncing");
+        try {
+          for (const p of targets) {
+            if (state.connected && state.files[p].sha) {
+              await ghDeleteFile(p, state.files[p].sha, `Delete ${p}`);
+            }
+            delete state.files[p];
+          }
+          if (state.connected) setSyncStatus("synced");
+        } catch (err) {
+          setSyncStatus("error");
+          showToast(`削除エラー: ${err.message}`, "error");
+          return;
+        }
+
+        if (state.currentFile && !state.files[state.currentFile]) {
+          const next = Object.keys(state.files).find(p => !isSystemFile(p));
+          if (next) openFile(next);
+          else clearEditor();
+        }
+        persistLocal();
+        renderTree();
+        showToast("削除しました", "success");
+      });
+    }
+
+    /* =========================================================================
+       9. エディタ・プレビュー・ルビ＆縦書き
+       ========================================================================= */
     async function openFile(path) {
       if (!state.files[path]) return;
       state.currentFile = path;
@@ -911,23 +2196,22 @@
       document.getElementById("unsaved-dot").classList.add("hidden");
       document.getElementById("current-file-path").textContent = path;
 
-      const fileObj = state.files[path];
-      if (state.isGitHubConnected && !fileObj.loaded) {
+      const f = state.files[path];
+      if (state.connected && !f.loaded) {
         setSyncStatus("syncing");
         try {
-          const res = await githubRequest(`/contents/${encodeGitHubPath(path)}?ref=${encodeURIComponent(state.config.branch)}&_t=${Date.now()}`);
-          fileObj.content = base64ToUtf8(res.content);
-          fileObj.sha = res.sha;
-          fileObj.loaded = true;
+          const res = await ghApi(`/contents/${encPath(path)}?ref=${encodeURIComponent(state.config.branch)}&_t=${Date.now()}`);
+          f.content = base64ToUtf8(res.content);
+          f.sha = res.sha;
+          f.loaded = true;
           setSyncStatus("synced");
         } catch (err) {
           setSyncStatus("error");
-          showToast(`読み込み失敗: ${err.message}`, "error");
+          showToast(`読み込みエラー: ${err.message}`, "error");
           return;
         }
       }
-
-      document.getElementById("editor-textarea").value = fileObj.content;
+      document.getElementById("editor-textarea").value = f.content;
       updateStatsAndPreview();
       renderTree();
       toggleMobileDrawer(false);
@@ -941,43 +2225,44 @@
       updateStatsAndPreview();
     }
 
+    let draftTimer = null;
+    function handleEditorInput() {
+      updateStatsAndPreview();
+      if (!state.currentFile) return;
+      state.unsaved = true;
+      document.getElementById("unsaved-dot").classList.remove("hidden");
+      if (state.connected) setSyncStatus("unsaved");
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => {
+        if (state.currentFile && state.files[state.currentFile]) {
+          state.files[state.currentFile].content = document.getElementById("editor-textarea").value;
+          persistLocal();
+        }
+      }, 500);
+    }
+
     async function saveCurrentFile() {
-      if (!state.currentFile) {
-        showToast("保存するファイルを選択してください", "error");
-        return;
-      }
+      if (!state.currentFile) { showToast("保存するファイルがありません", "error"); return; }
       const path = state.currentFile;
       const content = document.getElementById("editor-textarea").value;
       state.files[path].content = content;
       state.files[path].loaded = true;
-      saveLocalCache();
+      persistLocal();
 
-      if (!state.isGitHubConnected) {
+      if (!state.connected) {
         state.unsaved = false;
         document.getElementById("unsaved-dot").classList.add("hidden");
-        setSyncStatus("local");
         showToast("ローカルに保存しました", "success");
         return;
       }
 
       setSyncStatus("syncing");
       try {
-        const body = {
-          message: `Update ${path}`,
-          content: utf8ToBase64(content),
-          branch: state.config.branch
-        };
-        if (state.files[path].sha) body.sha = state.files[path].sha;
-
-        const res = await githubRequest(`/contents/${encodeGitHubPath(path)}`, {
-          method: "PUT",
-          body: JSON.stringify(body)
-        });
-        state.files[path].sha = res.content.sha;
+        state.files[path].sha = await ghPutFile(path, content, `Update ${path}`, state.files[path].sha);
         state.unsaved = false;
         document.getElementById("unsaved-dot").classList.add("hidden");
         setSyncStatus("synced");
-        saveLocalCache();
+        persistLocal();
         showToast("GitHubへ保存しました", "success");
       } catch (err) {
         setSyncStatus("error");
@@ -985,434 +2270,136 @@
       }
     }
 
-    async function syncBookmarksToGitHub() {
-      saveLocalCache();
-      if (!state.isGitHubConnected) return;
-      setSyncStatus("syncing");
-      try {
-        const jsonStr = JSON.stringify(state.bookmarks, null, 2);
-        const body = {
-          message: "Update bookmarks archive",
-          content: utf8ToBase64(jsonStr),
-          branch: state.config.branch
-        };
-        if (state.bookmarksSha) body.sha = state.bookmarksSha;
-        const res = await githubRequest(`/contents/${encodeGitHubPath(BOOKMARKS_REPO_PATH)}`, {
-          method: "PUT",
-          body: JSON.stringify(body)
-        });
-        state.bookmarksSha = res.content.sha;
-        setSyncStatus("synced");
-      } catch (err) {
-        setSyncStatus("error");
-        showToast(`記事同期エラー: ${err.message}`, "error");
-      }
-    }
-
-    /* =========================================================================
-       6. フォルダツリー構築・レンダリング・新規作成・削除
-       ========================================================================= */
-    function buildTreeStructure(paths) {
-      const root = { folders: {}, files: [] };
-      for (const path of paths) {
-        if (path === BOOKMARKS_REPO_PATH || path.startsWith("_data/")) continue;
-        const parts = path.split("/");
-        let current = root;
-        for (let i = 0; i < parts.length - 1; i++) {
-          const folderName = parts[i];
-          if (!current.folders[folderName]) {
-            current.folders[folderName] = { folders: {}, files: [], fullPath: parts.slice(0, i + 1).join("/") };
-          }
-          current = current.folders[folderName];
-        }
-        const fileName = parts[parts.length - 1];
-        if (fileName !== ".gitkeep") {
-          current.files.push({ name: fileName, path });
-        }
-      }
-      return root;
-    }
-
-    function renderTree() {
-      const container = document.getElementById("tree-container");
-      const query = (document.getElementById("tree-search").value || "").trim().toLowerCase();
-      const allPaths = Object.keys(state.files).sort((a, b) => a.localeCompare(b, "ja"));
-      const filteredPaths = query
-        ? allPaths.filter(p => !isHiddenSystemPath(p) && p.toLowerCase().includes(query))
-        : allPaths;
-
-      const tree = buildTreeStructure(filteredPaths);
-      container.innerHTML = "";
-
-      function renderNode(node, depth) {
-        const frag = document.createDocumentFragment();
-        const folderNames = Object.keys(node.folders).sort((a, b) => a.localeCompare(b, "ja"));
-
-        for (const name of folderNames) {
-          const folder = node.folders[name];
-          const isOpen = query ? true : state.openFolders.has(folder.fullPath);
-
-          const row = document.createElement("div");
-          row.className = "flex items-center justify-between group rounded-lg hover-bg px-2 py-1.5 cursor-pointer text-xs";
-          row.style.paddingLeft = `${depth * 14 + 8}px`;
-          row.innerHTML = `
-            <div class="flex items-center gap-1.5 min-w-0 flex-1" onclick="toggleFolder('${escapeAttr(folder.fullPath)}')">
-              <svg class="w-3.5 h-3.5 text-muted shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              <svg class="w-4 h-4 text-amber-500/90 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
-              <span class="truncate font-medium">${escapeHtml(name)}</span>
-            </div>
-            <button onclick="openNewFileModal('${escapeAttr(folder.fullPath)}')" class="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-black/10 text-muted" title="このフォルダに新規ファイル">＋</button>
-          `;
-          frag.appendChild(row);
-
-          if (isOpen) {
-            frag.appendChild(renderNode(folder, depth + 1));
-          }
-        }
-
-        const files = node.files.sort((a, b) => a.name.localeCompare(b.name, "ja"));
-        for (const f of files) {
-          const isActive = state.currentFile === f.path;
-          const row = document.createElement("div");
-          row.className = `flex items-center gap-1.5 rounded-lg px-2 py-1.5 cursor-pointer text-xs ${isActive ? 'active-bg' : 'hover-bg text-main'}`;
-          row.style.paddingLeft = `${depth * 14 + 22}px`;
-          row.onclick = () => openFile(f.path);
-          row.innerHTML = `
-            <svg class="w-3.5 h-3.5 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span class="truncate">${escapeHtml(f.name)}</span>
-          `;
-          frag.appendChild(row);
-        }
-        return frag;
-      }
-
-      container.appendChild(renderNode(tree, 0));
-      if (!container.hasChildNodes()) {
-        container.innerHTML = `<div class="p-4 text-center text-xs text-muted">該当するノートがありません</div>`;
-      }
-    }
-
-    function toggleFolder(fullPath) {
-      if (state.openFolders.has(fullPath)) state.openFolders.delete(fullPath);
-      else state.openFolders.add(fullPath);
-      localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify([...state.openFolders]));
-      renderTree();
-    }
-
-    function openNewFileModal(parentPath = "") {
-      state.createModalType = "file";
-      document.getElementById("modal-create-title").textContent = "新規ファイル作成";
-      document.getElementById("create-name-label").textContent = "ファイル名（.md / .txt）";
-      document.getElementById("create-parent").value = parentPath;
-      document.getElementById("create-name").value = "";
-      document.getElementById("create-name").placeholder = "例: 問題2.md";
-      openModal("modal-create");
-      setTimeout(() => document.getElementById("create-name").focus(), 50);
-    }
-
-    function openNewFolderModal(parentPath = "") {
-      state.createModalType = "folder";
-      document.getElementById("modal-create-title").textContent = "新規フォルダ作成";
-      document.getElementById("create-name-label").textContent = "フォルダ名（スラッシュ区切りで多層可）";
-      document.getElementById("create-parent").value = parentPath;
-      document.getElementById("create-name").value = "";
-      document.getElementById("create-name").placeholder = "例: 数学/解析学";
-      openModal("modal-create");
-      setTimeout(() => document.getElementById("create-name").focus(), 50);
-    }
-
-    async function executeCreate() {
-      const parent = document.getElementById("create-parent").value.trim().replace(/^\/+|\/+$/g, "");
-      let name = document.getElementById("create-name").value.trim().replace(/^\/+|\/+$/g, "");
-      if (!name) {
-        showToast("名前を入力してください", "error");
-        return;
-      }
-
-      let fullPath = parent ? `${parent}/${name}` : name;
-
-      if (state.createModalType === "folder") {
-        const gitkeepPath = `${fullPath}/.gitkeep`;
-        state.files[gitkeepPath] = { content: "", sha: null, loaded: true };
-        // 親階層も含めて開く
-        const segs = fullPath.split("/");
-        for (let i = 1; i <= segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
-        closeModal("modal-create");
-        renderTree();
-        saveLocalCache();
-
-        if (state.isGitHubConnected) {
-          setSyncStatus("syncing");
-          try {
-            const res = await githubRequest(`/contents/${encodeGitHubPath(gitkeepPath)}`, {
-              method: "PUT",
-              body: JSON.stringify({ message: `Create folder ${fullPath}`, content: "", branch: state.config.branch })
-            });
-            state.files[gitkeepPath].sha = res.content.sha;
-            setSyncStatus("synced");
-          } catch (err) {
-            setSyncStatus("error");
-            showToast(`フォルダ作成エラー: ${err.message}`, "error");
-            return;
-          }
-        }
-        showToast(`フォルダ「${fullPath}」を作成しました`, "success");
-      } else {
-        if (!name.includes(".")) fullPath += ".md";
-        if (state.files[fullPath]) {
-          showToast("同じ名前のファイルが既に存在します", "error");
-          return;
-        }
-        const initialContent = `# ${name.replace(/\.(md|txt)$/i, "")}\n\n`;
-        state.files[fullPath] = { content: initialContent, sha: null, loaded: true };
-        const segs = fullPath.split("/");
-        for (let i = 1; i < segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
-        closeModal("modal-create");
-        await openFile(fullPath);
-        await saveCurrentFile();
-      }
-    }
-
-    function confirmDeleteCurrentFile() {
-      if (!state.currentFile) return;
-      const target = state.currentFile;
-      openConfirmModal("ファイルの削除", `「${target}」を削除しますか？この操作は取り消せません。`, async () => {
-        if (state.isGitHubConnected && state.files[target].sha) {
-          setSyncStatus("syncing");
-          try {
-            await githubRequest(`/contents/${encodeGitHubPath(target)}`, {
-              method: "DELETE",
-              body: JSON.stringify({
-                message: `Delete ${target}`,
-                sha: state.files[target].sha,
-                branch: state.config.branch
-              })
-            });
-            setSyncStatus("synced");
-          } catch (err) {
-            setSyncStatus("error");
-            showToast(`削除エラー: ${err.message}`, "error");
-            return;
-          }
-        }
-        delete state.files[target];
-        saveLocalCache();
-        renderTree();
-        const next = Object.keys(state.files).find(p => !isHiddenSystemPath(p));
-        if (next) openFile(next);
-        else clearEditor();
-        showToast("ファイルを削除しました", "success");
-      });
-    }
-
-    /* =========================================================================
-       7. エディタ支援・ライブプレビュー（ルビ・傍点・縦書き・Markdown）・統計
-       ========================================================================= */
-    let draftTimer = null;
-    function handleEditorInput() {
-      updateStatsAndPreview();
-      if (!state.currentFile) return;
-      state.unsaved = true;
-      document.getElementById("unsaved-dot").classList.remove("hidden");
-      if (state.isGitHubConnected) setSyncStatus("unsaved");
-
-      // ローカル自動下書き保存（デバウンス）
-      clearTimeout(draftTimer);
-      draftTimer = setTimeout(() => {
-        if (state.currentFile && state.files[state.currentFile]) {
-          state.files[state.currentFile].content = document.getElementById("editor-textarea").value;
-          saveLocalCache();
-        }
-      }, 600);
-    }
-
     function insertSnippet(before, after, placeholder = "") {
       const ta = document.getElementById("editor-textarea");
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      const selected = ta.value.substring(start, end) || placeholder;
-      const replacement = before + selected + after;
-      ta.setRangeText(replacement, start, end, "end");
-      const cursorPos = start + before.length + (ta.selectionStart === ta.selectionEnd ? 0 : selected.length);
+      const s = ta.selectionStart, e = ta.selectionEnd;
+      const sel = ta.value.slice(s, e) || placeholder;
+      ta.setRangeText(before + sel + after, s, e, "end");
       ta.focus();
-      ta.setSelectionRange(start + before.length, start + before.length + selected.length);
+      ta.setSelectionRange(s + before.length, s + before.length + sel.length);
       handleEditorInput();
     }
 
     function insertRuby() {
       const ta = document.getElementById("editor-textarea");
-      const start = ta.selectionStart;
-      const end = ta.selectionEnd;
-      const selected = ta.value.substring(start, end) || "漢字";
-      const snippet = `｜${selected}《かんじ》`;
-      ta.setRangeText(snippet, start, end, "end");
-      const rubyStart = start + 1 + selected.length + 1;
+      const s = ta.selectionStart, e = ta.selectionEnd;
+      const sel = ta.value.slice(s, e) || "漢字";
+      ta.setRangeText(`｜${sel}《かんじ》`, s, e, "end");
+      const rs = s + 1 + sel.length + 1;
       ta.focus();
-      ta.setSelectionRange(rubyStart, rubyStart + 3);
+      ta.setSelectionRange(rs, rs + 3);
       handleEditorInput();
     }
 
-    function renderNovelMarkdown(text) {
-      let html = escapeHtml(text);
+    function toggleVerticalQuick() {
+      if (!state.previewVisible) togglePreview(true);
+      setWritingMode(state.writingMode === "vertical" ? "horizontal" : "vertical");
+    }
 
-      // コードブロック（```...```）
-      html = html.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
-
-      // 傍点：《《文字》》
+    function renderPreviewHtml(text) {
+      let html = escHtml(text);
+      html = html.replace(/```([\s\S]*?)```/g, (_, c) => `<pre><code>${c.trim()}</code></pre>`);
       html = html.replace(/《《([^《》\n]+)》》/g, '<span class="bouten">$1</span>');
-
-      // ルビ：｜親文字《ルビ》
       html = html.replace(/[｜|]([^｜|《》\n]+)《([^《》\n]+)》/g, '<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>');
-
-      // ルビ（漢字連続自動判定）：漢字《ルビ》
       html = html.replace(/([一-龥々ヶ]+)《([^《》\n]+)》/g, '<ruby>$1<rp>(</rp><rt>$2</rt><rp>)</rp></ruby>');
+      html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
 
-      // インラインMarkdown
-      html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-
-      // 行単位のブロック変換
-      const lines = html.split("\n");
-      const out = [];
-      let inList = false;
-
-      for (const line of lines) {
-        if (/^### (.+)$/.test(line)) {
-          if (inList) { out.push("</ul>"); inList = false; }
-          out.push(`<h3>${line.slice(4)}</h3>`);
-        } else if (/^## (.+)$/.test(line)) {
-          if (inList) { out.push("</ul>"); inList = false; }
-          out.push(`<h2>${line.slice(3)}</h2>`);
-        } else if (/^# (.+)$/.test(line)) {
-          if (inList) { out.push("</ul>"); inList = false; }
-          out.push(`<h1>${line.slice(2)}</h1>`);
-        } else if (/^&gt; (.+)$/.test(line)) {
-          if (inList) { out.push("</ul>"); inList = false; }
-          out.push(`<blockquote>${line.slice(5)}</blockquote>`);
-        } else if (/^[-*] (.+)$/.test(line)) {
-          if (!inList) { out.push("<ul>"); inList = true; }
-          out.push(`<li>${line.slice(2)}</li>`);
-        } else if (line.trim() === "") {
-          if (inList) { out.push("</ul>"); inList = false; }
-          out.push("<br />");
-        } else {
-          if (inList) { out.push("</ul>"); inList = false; }
-          out.push(`<p>${line}</p>`);
-        }
-      }
-      if (inList) out.push("</ul>");
-      return out.join("");
+      return html.split("\n").map(line => {
+        if (line.startsWith("### ")) return `<h3>${line.slice(4)}</h3>`;
+        if (line.startsWith("## ")) return `<h2>${line.slice(3)}</h2>`;
+        if (line.startsWith("# ")) return `<h1>${line.slice(2)}</h1>`;
+        if (line.startsWith("&gt; ")) return `<blockquote>${line.slice(5)}</blockquote>`;
+        if (line.trim() === "") return "<br />";
+        return `<p>${line}</p>`;
+      }).join("");
     }
 
     function updateStatsAndPreview() {
       const text = document.getElementById("editor-textarea").value;
-      const total = text.length;
       const noSpace = text.replace(/\s/g, "").length;
-      const lines = text === "" ? 0 : text.split("\n").length;
-      const sheets = (noSpace / 400).toFixed(1);
+      document.getElementById("stat-chars").textContent = text.length.toLocaleString();
+      document.getElementById("stat-lines").textContent = (text ? text.split("\n").length : 0).toLocaleString();
+      document.getElementById("stat-sheets").textContent = `${(noSpace / 400).toFixed(1)}枚`;
+      document.getElementById("preview-output").innerHTML = renderPreviewHtml(text);
+    }
 
-      document.getElementById("stat-total").textContent = total.toLocaleString();
-      document.getElementById("stat-nospace").textContent = noSpace.toLocaleString();
-      document.getElementById("stat-lines").textContent = lines.toLocaleString();
-      document.getElementById("stat-sheets").textContent = `${sheets}枚`;
+    function togglePreview(force) {
+      state.previewVisible = force !== undefined ? force : !state.previewVisible;
+      updatePreviewUI();
+    }
 
-      document.getElementById("preview-output").innerHTML = renderNovelMarkdown(text);
+    function updatePreviewUI() {
+      document.getElementById("preview-pane").classList.toggle("hidden", !state.previewVisible);
+      document.getElementById("btn-toggle-preview").classList.toggle("active", state.previewVisible);
     }
 
     function setWritingMode(mode, save = true) {
       state.writingMode = mode;
-      const out = document.getElementById("preview-output");
-      out.classList.toggle("vertical-mode", mode === "vertical");
-      document.getElementById("btn-wm-h").className = `px-2 py-0.5 rounded font-medium ${mode === "horizontal" ? "active-bg" : "text-muted"}`;
-      document.getElementById("btn-wm-v").className = `px-2 py-0.5 rounded font-medium ${mode === "vertical" ? "active-bg" : "text-muted"}`;
+      document.getElementById("preview-output").classList.toggle("vertical", mode === "vertical");
+      document.getElementById("btn-wm-h").classList.toggle("active", mode === "horizontal");
+      document.getElementById("btn-wm-v").classList.toggle("active", mode === "vertical");
       if (save) savePrefs();
     }
 
     /* =========================================================================
-       8. モードB：記事アーカイブ・タグ付きURL管理
+       10. 記事アーカイブ（bookmarks.json）
        ========================================================================= */
     function renderArchive() {
-      const query = (document.getElementById("archive-search").value || "").trim().toLowerCase();
-      const catFilter = document.getElementById("archive-category-filter").value;
+      const q = (document.getElementById("archive-search").value || "").trim().toLowerCase();
+      const tagMap = {};
+      state.bookmarks.forEach(b => (b.tags || []).forEach(t => { tagMap[t] = (tagMap[t] || 0) + 1; }));
 
-      // 全タグ集計
-      const tagCounts = {};
-      state.bookmarks.forEach(b => (b.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+      const tagEl = document.getElementById("archive-tags");
+      tagEl.innerHTML = "";
+      Object.keys(tagMap).sort((a, b) => tagMap[b] - tagMap[a]).forEach(tag => {
+        const btn = document.createElement("button");
+        btn.className = `tag-pill${state.selectedTags.has(tag) ? " active" : ""}`;
+        btn.textContent = `#${tag} (${tagMap[tag]})`;
+        btn.onclick = () => {
+          if (state.selectedTags.has(tag)) state.selectedTags.delete(tag);
+          else state.selectedTags.add(tag);
+          renderArchive();
+        };
+        tagEl.appendChild(btn);
+      });
 
-      const chipsEl = document.getElementById("archive-tag-chips");
-      chipsEl.innerHTML = `<span class="text-[11px] text-muted mr-1">タグ絞込:</span>`;
-      const allTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]);
-
-      if (allTags.length === 0) {
-        chipsEl.innerHTML += `<span class="text-[11px] text-muted">タグ未登録</span>`;
-      } else {
-        allTags.forEach(tag => {
-          const active = state.selectedTags.has(tag);
-          const btn = document.createElement("button");
-          btn.className = `px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-colors ${active ? "accent-btn border-transparent" : "input-bg border-theme text-main hover-bg"}`;
-          btn.textContent = `#${tag} (${tagCounts[tag]})`;
-          btn.onclick = () => {
-            if (state.selectedTags.has(tag)) state.selectedTags.delete(tag);
-            else state.selectedTags.add(tag);
-            renderArchive();
-          };
-          chipsEl.appendChild(btn);
-        });
-        if (state.selectedTags.size > 0) {
-          const clearBtn = document.createElement("button");
-          clearBtn.className = "px-2 py-0.5 text-[11px] text-muted hover:text-main underline";
-          clearBtn.textContent = "クリア";
-          clearBtn.onclick = () => { state.selectedTags.clear(); renderArchive(); };
-          chipsEl.appendChild(clearBtn);
-        }
-      }
-
-      // 記事フィルタリング（AND絞り込み）
       const filtered = state.bookmarks.filter(b => {
-        if (catFilter !== "all" && b.category !== catFilter) return false;
-        for (const reqTag of state.selectedTags) {
-          if (!(b.tags || []).includes(reqTag)) return false;
-        }
-        if (query) {
+        for (const t of state.selectedTags) if (!(b.tags || []).includes(t)) return false;
+        if (q) {
           const hay = `${b.title} ${b.url} ${b.memo} ${(b.tags || []).join(" ")}`.toLowerCase();
-          if (!hay.includes(query)) return false;
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       const grid = document.getElementById("archive-grid");
       grid.innerHTML = "";
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-muted">条件に一致する記事がありません</div>`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--text-muted);font-size:13px;">記事がありません</div>`;
         return;
       }
 
       filtered.forEach(b => {
         const card = document.createElement("article");
-        card.className = "surface border border-theme rounded-xl p-4 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition-shadow";
-        const catColor = b.category === "はてなブログ控え"
-          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-          : b.category === "参考文献"
-            ? "bg-purple-500/15 text-purple-700 dark:text-purple-300"
-            : "accent-soft";
-
+        card.className = "bm-card";
         card.innerHTML = `
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${catColor}">${escapeHtml(b.category)}</span>
-              <span class="text-[11px] text-muted">${escapeHtml(b.date || "")}</span>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="bm-cat">${escHtml(b.category || "記事")}</span>
+              <span style="font-size:11px;color:var(--text-muted);">${escHtml(b.date || "")}</span>
             </div>
-            <h3 class="font-semibold text-sm leading-snug text-main">${escapeHtml(b.title)}</h3>
-            ${b.memo ? `<p class="text-xs text-muted leading-relaxed whitespace-pre-wrap line-clamp-4">${escapeHtml(b.memo)}</p>` : ""}
-            <div class="flex flex-wrap gap-1 pt-1">
-              ${(b.tags || []).map(t => `<span class="px-2 py-0.5 rounded-full input-bg border border-theme text-[10px] text-muted">#${escapeHtml(t)}</span>`).join("")}
+            <div class="bm-title">${escHtml(b.title)}</div>
+            ${b.memo ? `<div class="bm-memo">${escHtml(b.memo)}</div>` : ""}
+            <div class="tag-bar" style="margin-top:8px;">
+              ${(b.tags || []).map(t => `<span class="tag-pill" style="font-size:10px;padding:2px 7px;">#${escHtml(t)}</span>`).join("")}
             </div>
           </div>
-          <div class="pt-2 border-t border-theme flex items-center justify-between text-xs">
-            ${b.url ? `<a href="${escapeAttr(b.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 font-medium">記事を開く ↗</a>` : `<span class="text-muted text-[11px]">URL未設定</span>`}
-            <div class="flex items-center gap-1">
-              <button onclick="openBookmarkModal('${escapeAttr(b.id)}')" class="px-2 py-1 rounded hover-bg text-muted hover:text-main">編集</button>
-              <button onclick="deleteBookmark('${escapeAttr(b.id)}')" class="px-2 py-1 rounded hover-bg text-muted hover:text-red-500">削除</button>
+          <div class="bm-footer">
+            ${b.url ? `<a class="bm-link" href="${escAttr(b.url)}" target="_blank" rel="noopener noreferrer">開く ↗</a>` : `<span style="color:var(--text-muted);font-size:11px;">URLなし</span>`}
+            <div style="display:flex;gap:8px;">
+              <button class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="openBookmarkModal('${escAttr(b.id)}')">編集</button>
+              <button class="btn-outline" style="padding:3px 8px;font-size:11px;color:var(--danger);" onclick="deleteBookmark('${escAttr(b.id)}')">削除</button>
             </div>
           </div>
         `;
@@ -1421,8 +2408,8 @@
     }
 
     function openBookmarkModal(id = null) {
-      const bm = id ? state.bookmarks.find(b => b.id === id) : null;
-      document.getElementById("modal-bookmark-title").textContent = bm ? "記事を編集" : "記事を登録";
+      const bm = id ? state.bookmarks.find(x => x.id === id) : null;
+      document.getElementById("bm-modal-title").textContent = bm ? "記事を編集" : "記事を登録";
       document.getElementById("bm-id").value = bm ? bm.id : "";
       document.getElementById("bm-title").value = bm ? bm.title : "";
       document.getElementById("bm-url").value = bm ? bm.url : "";
@@ -1435,7 +2422,6 @@
     async function saveBookmark() {
       const title = document.getElementById("bm-title").value.trim();
       if (!title) { showToast("タイトルを入力してください", "error"); return; }
-
       const id = document.getElementById("bm-id").value;
       const tags = document.getElementById("bm-tags").value.split(/[\s,、]+/).map(s => s.replace(/^#/, "").trim()).filter(Boolean);
       const entry = {
@@ -1447,126 +2433,57 @@
         memo: document.getElementById("bm-memo").value.trim(),
         date: new Date().toISOString().slice(0, 10)
       };
-
       if (id) {
-        const idx = state.bookmarks.findIndex(b => b.id === id);
-        if (idx >= 0) {
-          entry.date = state.bookmarks[idx].date || entry.date;
-          state.bookmarks[idx] = entry;
-        }
+        const i = state.bookmarks.findIndex(x => x.id === id);
+        if (i >= 0) state.bookmarks[i] = { ...state.bookmarks[i], ...entry };
       } else {
         state.bookmarks.unshift(entry);
       }
-
       closeModal("modal-bookmark");
       renderArchive();
-      await syncBookmarksToGitHub();
+      await saveBookmarksToGitHub();
       showToast("記事を保存しました", "success");
     }
 
     function deleteBookmark(id) {
-      const bm = state.bookmarks.find(b => b.id === id);
-      if (!bm) return;
-      openConfirmModal("記事の削除", `「${bm.title}」をアーカイブから削除しますか？`, async () => {
-        state.bookmarks = state.bookmarks.filter(b => b.id !== id);
+      openConfirmModal("記事の削除", "この記事をアーカイブから削除しますか？", async () => {
+        state.bookmarks = state.bookmarks.filter(x => x.id !== id);
         renderArchive();
-        await syncBookmarksToGitHub();
+        await saveBookmarksToGitHub();
         showToast("記事を削除しました", "success");
       });
     }
 
-    function exportBookmarksJson() {
-      const blob = new Blob([JSON.stringify(state.bookmarks, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `my-workspace-bookmarks-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      showToast("JSONファイルを書き出しました", "success");
-    }
-
-    function importBookmarksJson(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (!Array.isArray(data)) throw new Error("配列形式のJSONではありません");
-          state.bookmarks = data;
-          renderArchive();
-          await syncBookmarksToGitHub();
-          showToast(`${data.length}件の記事を読み込みました`, "success");
-        } catch (err) {
-          showToast(`読み込みエラー: ${err.message}`, "error");
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
-    }
-
     /* =========================================================================
-       9. UI制御・設定モーダル・外観・トースト
+       11. モード・外観・設定・ユーティリティ
        ========================================================================= */
     function switchMode(mode) {
       state.mode = mode;
       document.getElementById("mode-editor").classList.toggle("hidden", mode !== "editor");
       document.getElementById("mode-archive").classList.toggle("hidden", mode !== "archive");
-      document.getElementById("btn-save-file").classList.toggle("hidden", mode !== "editor");
-      document.getElementById("btn-mobile-drawer").classList.toggle("invisible", mode !== "editor");
-      document.getElementById("btn-pc-sidebar").classList.toggle("invisible", mode !== "editor");
-
-      document.getElementById("nav-pc-editor").className = `px-3 py-1 rounded-md text-xs font-medium transition-colors ${mode === "editor" ? "active-bg" : "text-muted hover:text-main"}`;
-      document.getElementById("nav-pc-archive").className = `px-3 py-1 rounded-md text-xs font-medium transition-colors ${mode === "archive" ? "active-bg" : "text-muted hover:text-main"}`;
-      document.getElementById("nav-sp-editor").className = `flex flex-col items-center gap-0.5 px-6 py-1 rounded-lg text-xs font-medium ${mode === "editor" ? "text-main font-semibold" : "text-muted"}`;
-      document.getElementById("nav-sp-archive").className = `flex flex-col items-center gap-0.5 px-6 py-1 rounded-lg text-xs font-medium ${mode === "archive" ? "text-main font-semibold" : "text-muted"}`;
+      document.getElementById("tab-editor").classList.toggle("active", mode === "editor");
+      document.getElementById("tab-archive").classList.toggle("active", mode === "archive");
+      document.getElementById("btn-header-save").classList.toggle("hidden", mode !== "editor");
     }
 
     function toggleMobileDrawer(force) {
-      const sidebar = document.getElementById("sidebar-tree");
-      const backdrop = document.getElementById("drawer-backdrop");
-      const isOpen = force !== undefined ? force : sidebar.classList.contains("-translate-x-full");
-      sidebar.classList.toggle("-translate-x-full", !isOpen);
-      backdrop.classList.toggle("hidden", !isOpen);
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("drawer-backdrop");
+      const open = force !== undefined ? force : !sb.classList.contains("open");
+      sb.classList.toggle("open", open);
+      bd.classList.toggle("hidden", !open);
     }
 
     function togglePcSidebar() {
-      const sidebar = document.getElementById("sidebar-tree");
-      sidebar.classList.toggle("md:hidden");
+      document.getElementById("sidebar").classList.toggle("collapsed");
     }
 
-    function togglePreviewPane(force) {
-      state.previewVisible = force !== undefined ? force : !state.previewVisible;
-      updatePreviewVisibilityUI();
-    }
-
-    function updatePreviewVisibilityUI() {
-      const pane = document.getElementById("preview-pane");
-      const btn = document.getElementById("btn-toggle-preview");
-      if (state.previewVisible) {
-        pane.classList.remove("hidden", "md:hidden");
-        pane.classList.add("flex");
-        btn.classList.add("active-bg");
-      } else {
-        pane.classList.add("hidden");
-        pane.classList.remove("flex", "md:flex");
-        btn.classList.remove("active-bg");
-      }
-    }
-
-    function setSyncStatus(status) {
-      state.syncStatus = status;
+    function setSyncStatus(s) {
       const dot = document.getElementById("sync-dot");
-      const label = document.getElementById("sync-label");
-      const map = {
-        local: ["bg-slate-400", "ローカルモード"],
-        synced: ["bg-emerald-500", "同期済み"],
-        unsaved: ["bg-amber-500", "未保存"],
-        syncing: ["bg-blue-500 animate-pulse", "同期中..."],
-        error: ["bg-red-500", "同期エラー"]
-      };
-      const [dotClass, text] = map[status] || map.local;
-      dot.className = `w-2 h-2 rounded-full ${dotClass}`;
-      label.textContent = text;
+      const txt = document.getElementById("sync-text");
+      dot.className = `sync-dot ${s}`;
+      const labels = { local: "ローカル", synced: "同期済み", unsaved: "未保存", syncing: "同期中", error: "エラー" };
+      txt.textContent = labels[s] || "ローカル";
     }
 
     function openSettingsModal() {
@@ -1577,103 +2494,85 @@
       openModal("modal-settings");
     }
 
-    function toggleTokenVisibility() {
-      const input = document.getElementById("cfg-token");
-      const btn = document.getElementById("btn-toggle-token");
-      const isPass = input.type === "password";
-      input.type = isPass ? "text" : "password";
-      btn.textContent = isPass ? "隠す" : "表示";
-    }
-
     async function saveSettingsAndConnect() {
       const owner = document.getElementById("cfg-owner").value.trim();
       const repo = document.getElementById("cfg-repo").value.trim();
       const branch = document.getElementById("cfg-branch").value.trim() || "main";
       const token = document.getElementById("cfg-token").value.trim();
-
-      if (!owner || !repo || !token) {
-        showToast("ユーザー名・リポジトリ名・トークンをすべて入力してください", "error");
-        return;
-      }
+      if (!owner || !repo || !token) { showToast("3項目すべて入力してください", "error"); return; }
       state.config = { owner, repo, branch, token };
-      state.isGitHubConnected = true;
-      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config));
-      document.getElementById("btn-sync-refresh").classList.remove("hidden");
+      state.connected = true;
+      localStorage.setItem(KEYS.CONFIG, JSON.stringify(state.config));
+      document.getElementById("btn-pull-sync").classList.remove("hidden");
       closeModal("modal-settings");
       await syncFromGitHub();
     }
 
-    function disconnectGitHub() {
-      localStorage.removeItem(STORAGE_KEYS.CONFIG);
+    function clearGitHubConfig() {
+      localStorage.removeItem(KEYS.CONFIG);
       state.config = { owner: "", repo: "", branch: "main", token: "" };
-      state.isGitHubConnected = false;
-      document.getElementById("btn-sync-refresh").classList.add("hidden");
+      state.connected = false;
+      document.getElementById("btn-pull-sync").classList.add("hidden");
       closeModal("modal-settings");
-      loadLocalFallback();
+      loadLocalData();
       setSyncStatus("local");
-      showToast("ローカルモードに切り替えました", "info");
+      showToast("GitHub設定をクリアしました");
     }
 
-    /* 外観設定 */
-    function toggleAppearancePopover() {
-      document.getElementById("appearance-popover").classList.toggle("hidden");
-    }
     function setTheme(theme, save = true) {
       document.documentElement.setAttribute("data-theme", theme);
-      const colors = { light: "#ffffff", paper: "#faf7f0", dark: "#181b21" };
-      document.getElementById("meta-theme-color").setAttribute("content", colors[theme] || "#faf7f0");
-      document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("active-bg", b.dataset.themeBtn === theme));
+      const colors = { paper: "#f5f1e6", light: "#ffffff", dark: "#18191c" };
+      document.getElementById("theme-color-meta").setAttribute("content", colors[theme] || "#f5f1e6");
+      document.querySelectorAll("[data-theme-opt]").forEach(b => b.classList.toggle("active", b.dataset.themeOpt === theme));
       if (save) savePrefs();
     }
+
     function setFont(font, save = true) {
       document.documentElement.setAttribute("data-font", font);
-      document.querySelectorAll("[data-font-btn]").forEach(b => b.classList.toggle("active-bg", b.dataset.fontBtn === font));
+      document.querySelectorAll("[data-font-opt]").forEach(b => b.classList.toggle("active", b.dataset.fontOpt === font));
       if (save) savePrefs();
     }
-    function setFontSize(size, save = true) {
-      document.documentElement.setAttribute("data-size", size);
-      document.querySelectorAll("[data-size-btn]").forEach(b => b.classList.toggle("active-bg", b.dataset.sizeBtn === size));
+
+    function setFontSize(val, save = true) {
+      const size = Number(val) || 16;
+      document.documentElement.style.setProperty("--editor-size", `${size}px`);
+      document.getElementById("font-size-slider").value = size;
+      document.getElementById("font-size-val").textContent = `${size}px`;
       if (save) savePrefs();
     }
+
     function savePrefs() {
-      localStorage.setItem(STORAGE_KEYS.PREFS, JSON.stringify({
+      localStorage.setItem(KEYS.PREFS, JSON.stringify({
         theme: document.documentElement.getAttribute("data-theme"),
         font: document.documentElement.getAttribute("data-font"),
-        size: document.documentElement.getAttribute("data-size"),
+        fontSize: Number(document.getElementById("font-size-slider").value),
         writingMode: state.writingMode
       }));
     }
 
-    /* モーダル・トースト・エスケープ */
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-    function openConfirmModal(title, message, onOk) {
+    function openConfirmModal(title, msg, onOk) {
       document.getElementById("confirm-title").textContent = title;
-      document.getElementById("confirm-message").textContent = message;
-      const okBtn = document.getElementById("confirm-ok-btn");
-      okBtn.onclick = async () => { closeModal("modal-confirm"); await onOk(); };
+      document.getElementById("confirm-msg").textContent = msg;
+      document.getElementById("confirm-ok").onclick = async () => { closeModal("modal-confirm"); await onOk(); };
       openModal("modal-confirm");
     }
 
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toast-container");
-      const toast = document.createElement("div");
-      const style = type === "success"
-        ? "bg-emerald-600 text-white"
-        : type === "error"
-          ? "bg-red-600 text-white"
-          : "bg-slate-800 text-white";
-      toast.className = `toast-anim px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium ${style}`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3000);
+    function showToast(msg, type = "") {
+      const c = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    function escHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
-    function escapeAttr(str) {
-      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    function escAttr(s) {
+      return String(s).replace(/'/g, "\\'").replace(/"/g, "&quot;");
     }
 
     window.onload = initApp;
