@@ -17,7 +17,7 @@
 
   <style>
     /* =====================================================================
-       1. テーマ変数（100%不透明・曇りゼロ設計）
+       1. テーマ変数（完全不透明・高コントラスト設計）
        ===================================================================== */
     :root,
     html[data-theme="paper"] {
@@ -30,14 +30,15 @@
       --bg-active: #dfd3bc;
       --border: #d8ccb4;
       --text-main: #2b2623;
-      --text-muted: #70665c;
+      --text-muted: #6e645a;
       --accent: #a84a20;
       --accent-soft: #f2e0d4;
       --accent-text: #8c3b17;
       --danger: #c53030;
+      --danger-soft: #fde8e8;
       --ok: #15803d;
       --warn: #b45309;
-      --shadow: 0 10px 28px rgba(43, 38, 35, 0.14);
+      --shadow: 0 10px 28px rgba(43, 38, 35, 0.16);
     }
 
     html[data-theme="light"] {
@@ -55,9 +56,10 @@
       --accent-soft: #e8f0fe;
       --accent-text: #1d4ed8;
       --danger: #dc2626;
+      --danger-soft: #fee2e2;
       --ok: #16a34a;
       --warn: #d97706;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
     }
 
     html[data-theme="dark"] {
@@ -75,9 +77,10 @@
       --accent-soft: #223047;
       --accent-text: #93c5fd;
       --danger: #f87171;
+      --danger-soft: #3b1c1c;
       --ok: #4ade80;
       --warn: #fbbf24;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
     html[data-font="mincho"] {
@@ -90,12 +93,13 @@
     :root {
       --editor-size: 16px;
       --editor-lh: 1.95;
+      --header-top-spacer: 0px;
       --ui-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
       --mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     /* =====================================================================
-       2. ベースレイアウト（iOSステータスバー背後にスクロールさせない）
+       2. ベースレイアウト（iOS上部ぼかし回避のため画面全体スクロール禁止）
        ===================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -139,9 +143,23 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       3. ヘッダー（完全不透明・safe-area-inset-top対応）
+       3. ヘッダー（通常flex子要素・不透明スペーサー付き・backdrop-filter完全無効）
        ===================================================================== */
+    .ios-top-spacer {
+      width: 100%;
+      height: var(--header-top-spacer);
+      background-color: var(--bg-header);
+      flex-shrink: 0;
+      display: none;
+    }
+    @media (max-width: 767px) {
+      .ios-top-spacer {
+        display: block;
+      }
+    }
+
     .app-header {
+      position: relative;
       background-color: var(--bg-header);
       border-bottom: 1px solid var(--border);
       backdrop-filter: none !important;
@@ -152,7 +170,7 @@
 
     .header-inner {
       height: 48px;
-      padding: 0 10px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -292,6 +310,28 @@
       50% { opacity: 0.35; }
     }
 
+    /* エラー・警告バナー */
+    .alert-banner {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-bottom: 1px solid var(--danger);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+    .alert-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     /* =====================================================================
        4. メイン領域・サイドバー・ドロワー
        ===================================================================== */
@@ -332,15 +372,14 @@
       transition: transform 0.2s ease;
     }
 
-    /* モバイルではドロワー表示 */
     @media (max-width: 767px) {
       .sidebar {
         position: fixed;
         top: 0;
         bottom: 0;
         left: 0;
-        padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
+        padding-top: var(--header-top-spacer);
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
         transform: translateX(-100%);
         box-shadow: var(--shadow);
       }
@@ -371,7 +410,7 @@
     }
 
     .sidebar-actions .btn-outline {
-      padding: 5px 8px;
+      padding: 6px 8px;
       font-size: 11px;
       flex: 1;
       justify-content: center;
@@ -386,7 +425,7 @@
       background-color: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px 6px 30px;
+      padding: 7px 10px 7px 30px;
       font-size: 12px;
       outline: none;
     }
@@ -400,7 +439,6 @@
       pointer-events: none;
     }
 
-    /* ルート移動用ドロップゾーン（ドラッグ時表示） */
     .root-drop-zone {
       margin: 6px 8px 0;
       padding: 7px 10px;
@@ -424,12 +462,11 @@
       padding: 6px 6px 24px;
     }
 
-    /* ツリー行 */
     .tree-row {
       display: flex;
       align-items: center;
       gap: 4px;
-      min-height: 36px;
+      min-height: 38px;
       padding: 3px 6px;
       border-radius: 8px;
       font-size: 13px;
@@ -458,7 +495,7 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      padding: 3px 0;
+      padding: 4px 0;
     }
     .tree-name {
       overflow: hidden;
@@ -473,10 +510,9 @@
       flex-shrink: 0;
     }
 
-    /* 常に表示されるコンパクトなタッチ対応ボタン */
     .row-icon-btn {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 6px;
       display: inline-flex;
       align-items: center;
@@ -516,7 +552,7 @@
     }
 
     .file-bar {
-      height: 38px;
+      height: 40px;
       padding: 0 12px;
       border-bottom: 1px solid var(--border);
       background-color: var(--bg-surface);
@@ -578,7 +614,7 @@
       font-family: var(--editor-font);
       font-size: var(--editor-size);
       line-height: var(--editor-lh);
-      padding: 18px 16px 28px;
+      padding: 18px 18px 28px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       tab-size: 2;
@@ -586,21 +622,6 @@
     @media (min-width: 768px) {
       #editor-textarea { padding: 26px 36px 40px; }
     }
-
-    .stats-bar {
-      height: 30px;
-      padding: 0 12px;
-      border-top: 1px solid var(--border);
-      background-color: var(--bg-sidebar);
-      color: var(--text-muted);
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .stats-bar strong { color: var(--text-main); }
 
     /* 右プレビューペイン */
     .preview-pane {
@@ -625,7 +646,7 @@
 
     .preview-header {
       height: 36px;
-      padding: 0 10px;
+      padding: 0 12px;
       border-bottom: 1px solid var(--border);
       background-color: var(--bg-sidebar);
       display: flex;
@@ -665,48 +686,104 @@
     .preview-content h2 { font-size: 1.2em; margin: 0.6em 0 0.35em; }
     .preview-content h3 { font-size: 1.08em; margin: 0.5em 0 0.3em; }
     .preview-content p { margin: 0 0 0.7em; }
-    /* スマホ下部クイック入力ツールバー（iPhone幅375pxでも見切れず均等配置） */
+    .preview-content blockquote {
+      margin: 0.6em 0;
+      padding: 0.4em 0.9em;
+      border-left: 3px solid var(--accent);
+      background-color: var(--bg-sidebar);
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+    .preview-content pre {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-family: var(--mono-font);
+      font-size: 0.85em;
+    }
+    .preview-content code {
+      font-family: var(--mono-font);
+      background-color: var(--bg-input);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    .preview-content pre code { background: transparent; padding: 0; }
+    .preview-content .bouten {
+      text-emphasis: dot;
+      -webkit-text-emphasis: dot;
+      text-emphasis-position: over right;
+      -webkit-text-emphasis-position: over right;
+    }
+
+    /* =====================================================================
+       6. 下部2段バー（上：タップ操作の入力補助バー / 下：ステータスバー）
+       ===================================================================== */
     .quick-toolbar {
       background-color: var(--bg-header);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      padding: 8px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+      gap: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       flex-shrink: 0;
     }
     .quick-toolbar::-webkit-scrollbar { display: none; }
 
     .qt-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 7px 2px;
-      border-radius: 7px;
+      flex: 0 0 auto;
+      min-width: 50px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 9px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-main);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       white-space: nowrap;
     }
+    .qt-btn:active {
+      background-color: var(--bg-active);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
     @media (min-width: 768px) {
-      .quick-toolbar {
-        justify-content: flex-start;
-        gap: 6px;
-      }
       .qt-btn {
-        flex: 0 0 auto;
-        padding: 6px 12px;
+        height: 34px;
+        font-size: 12px;
       }
     }
-    .qt-btn:active { background-color: var(--bg-active); }
-    .qt-btn.accent { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* 一番下のステータスバー（角丸・ホームバーを避けるクッション領域） */
+    .stats-bar {
+      padding: 7px 18px max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .stats-bar strong { color: var(--text-main); }
+    @media (min-width: 768px) {
+      .stats-bar {
+        padding: 6px 18px;
+      }
+    }
 
     /* =====================================================================
-       6. 記事アーカイブ（bookmarks.json）
+       7. 記事アーカイブ（bookmarks.json）
        ===================================================================== */
     .archive-wrap {
       flex: 1;
@@ -758,7 +835,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px));
     }
     .archive-grid {
       max-width: 980px;
@@ -800,7 +877,7 @@
     .bm-link:hover { text-decoration: underline; }
 
     /* =====================================================================
-       7. ポップオーバー・モーダル・コンテキストメニュー・トースト
+       8. モーダル・コンテキストメニュー・トースト
        ===================================================================== */
     .modal-overlay {
       position: fixed;
@@ -856,6 +933,12 @@
       margin-bottom: 5px;
       color: var(--text-main);
     }
+    .field .help-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
     .field input, .field select, .field textarea {
       width: 100%;
       background-color: var(--bg-input);
@@ -870,7 +953,7 @@
     .move-folder-item {
       width: 100%;
       text-align: left;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       font-size: 13px;
       display: flex;
@@ -881,11 +964,10 @@
     .move-folder-item:hover { background-color: var(--bg-hover); }
     .move-folder-item.current { background-color: var(--bg-active); color: var(--accent-text); font-weight: 700; }
 
-    /* コンテキストメニュー（⋯） */
     .context-menu {
       position: fixed;
       z-index: 70;
-      min-width: 176px;
+      min-width: 180px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -898,7 +980,7 @@
     .ctx-item {
       width: 100%;
       text-align: left;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 7px;
       font-size: 13px;
       display: flex;
@@ -909,46 +991,49 @@
     .ctx-item:hover { background-color: var(--bg-hover); }
     .ctx-item.danger { color: var(--danger); }
 
-    /* トースト */
     #toast-container {
       position: fixed;
       right: 14px;
-      bottom: calc(62px + env(safe-area-inset-bottom));
+      bottom: calc(106px + env(safe-area-inset-bottom, 0px));
       z-index: 80;
       display: flex;
       flex-direction: column;
       gap: 8px;
       pointer-events: none;
+      max-width: calc(100vw - 28px);
     }
     @media (min-width: 768px) {
-      #toast-container { bottom: 20px; }
+      #toast-container { bottom: 24px; }
     }
     .toast {
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
       color: #ffffff;
       background-color: #27272a;
       box-shadow: var(--shadow);
+      line-height: 1.45;
     }
     .toast.success { background-color: #15803d; }
     .toast.error { background-color: #b91c1c; }
+    .toast.warn { background-color: #b45309; }
   </style>
 </head>
 <body>
 
+  <!-- iPhone上部ぼやけ回避用・不透明スペーサー（設定モーダルで 0px / 24px / 44px 切替） -->
+  <div id="ios-top-spacer" class="ios-top-spacer"></div>
+
   <!-- =====================================================================
-       トップヘッダー（完全不透明・iOSステータスバー対応）
+       トップヘッダー（通常のflex子要素・不透明・ぼかし無効）
        ===================================================================== -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-left">
-        <!-- モバイル用ドロワーボタン -->
         <button id="btn-mobile-menu" class="icon-btn mobile-only" onclick="toggleMobileDrawer()" title="フォルダ一覧">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
-        <!-- PC用サイドバー開閉 -->
         <button id="btn-pc-sidebar" class="icon-btn pc-only" onclick="togglePcSidebar()" title="サイドバー開閉">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
         </button>
@@ -970,7 +1055,7 @@
           <span id="sync-text" class="sync-text">ローカル</span>
         </button>
 
-        <button id="btn-pull-sync" class="icon-btn hidden" onclick="syncFromGitHub()" title="GitHubから最新を取得">
+        <button id="btn-pull-sync" class="icon-btn hidden" onclick="handleManualSyncClick()" title="GitHubから最新を強制再取得">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
         </button>
 
@@ -985,6 +1070,15 @@
       </div>
     </div>
   </header>
+
+  <!-- 同期エラー・競合（409/422）通知バナー -->
+  <div id="error-banner" class="alert-banner hidden">
+    <span id="error-banner-text"></span>
+    <div class="alert-banner-actions">
+      <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="handleManualSyncClick()">今すぐ同期</button>
+      <button class="icon-btn" style="width:26px;height:26px;color:inherit;" onclick="hideErrorBanner()">✕</button>
+    </div>
+  </div>
 
   <!-- =====================================================================
        メインコンテンツ
@@ -1009,7 +1103,6 @@
           </div>
         </div>
 
-        <!-- ドラッグ中のみ表示するルート移動ゾーン -->
         <div id="root-drop-zone" class="root-drop-zone hidden"
              ondragover="onRootDragOver(event)"
              ondragleave="onRootDragLeave(event)"
@@ -1037,13 +1130,6 @@
           <!-- エディタ本体 -->
           <div class="editor-pane">
             <textarea id="editor-textarea" placeholder="ここから執筆・メモを始められます..." oninput="handleEditorInput()"></textarea>
-            <div class="stats-bar">
-              <div>
-                文字数: <strong id="stat-chars">0</strong>
-                <span style="margin-left:10px;">行数: <strong id="stat-lines">0</strong></span>
-              </div>
-              <div>400字原稿用紙: <strong id="stat-sheets">0.0枚</strong></div>
-            </div>
           </div>
 
           <!-- 右プレビューペイン -->
@@ -1064,8 +1150,8 @@
           </div>
         </div>
 
-        <!-- 下部クイック入力ツールバー（スマホで特に快適・PCでも利用可） -->
-        <div class="quick-toolbar">
+        <!-- 上段：タップ操作する入力補助ツールバー（重複する保存ボタンは除外・押しやすい高さ40px） -->
+        <div class="quick-toolbar" role="toolbar" aria-label="入力補助ツールバー">
           <button class="qt-btn" onclick="insertSnippet('「','」')">「」</button>
           <button class="qt-btn" onclick="insertSnippet('『','』')">『』</button>
           <button class="qt-btn" onclick="insertSnippet('……','')">……</button>
@@ -1073,6 +1159,15 @@
           <button class="qt-btn" onclick="insertRuby()">ルビ</button>
           <button class="qt-btn" onclick="insertSnippet('《《','》》','強調')">傍点</button>
           <button class="qt-btn" onclick="toggleVerticalQuick()">縦書き</button>
+        </div>
+
+        <!-- 最下段：見るだけのステータスバー（画面の角丸・ホームバーを避けるクッション） -->
+        <div class="stats-bar">
+          <div>
+            文字数: <strong id="stat-chars">0</strong>
+            <span style="margin-left:10px;">行数: <strong id="stat-lines">0</strong></span>
+          </div>
+          <div>400字原稿用紙: <strong id="stat-sheets">0.0枚</strong></div>
         </div>
       </div>
     </section>
@@ -1112,7 +1207,6 @@
         <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal('modal-settings')">✕</button>
       </div>
       <div class="modal-body">
-        <!-- 外観設定 -->
         <div class="field">
           <label>テーマ</label>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
@@ -1132,10 +1226,18 @@
           <label>文字サイズ: <span id="font-size-val">16px</span></label>
           <input id="font-size-slider" type="range" min="13" max="22" step="1" value="16" oninput="setFontSize(this.value)" />
         </div>
+        <div class="field">
+          <label>iPhone上部ぼやけ回避（ヘッダー上余白）</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <button class="btn-outline" style="justify-content:center;" data-spacer-opt="0" onclick="setTopSpacer(0)">標準 (0px)</button>
+            <button class="btn-outline" style="justify-content:center;" data-spacer-opt="24" onclick="setTopSpacer(24)">広め (24px)</button>
+            <button class="btn-outline" style="justify-content:center;" data-spacer-opt="44" onclick="setTopSpacer(44)">最大 (44px)</button>
+          </div>
+          <div class="help-text">※スマホ画面上部のボタンがiOSのぼかし領域に掛かる場合は「広め」または「最大」を選ぶとクッキリ表示されます。</div>
+        </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
 
-        <!-- GitHub同期設定 -->
         <div style="font-weight:700;font-size:13px;">GitHub Privateリポジトリ同期</div>
         <div class="field">
           <label>GitHub ユーザー名</label>
@@ -1154,6 +1256,7 @@
         <div class="field">
           <label>Personal Access Token (github_pat_...)</label>
           <input id="cfg-token" type="password" placeholder="github_pat_..." style="font-family:var(--mono-font);" />
+          <div class="help-text">※トークンはこの端末のブラウザ内（localStorage）にのみ保存されます。</div>
         </div>
       </div>
       <div class="modal-foot" style="justify-content:space-between;">
@@ -1311,7 +1414,7 @@
     })();
 
     /* =========================================================================
-       2. 定数・初期データ・状態管理
+       2. 定数・サンプルデータ・状態管理
        ========================================================================= */
     const KEYS = {
       CONFIG: "mw_github_config",
@@ -1349,7 +1452,7 @@
       config: { owner: "", repo: "", branch: "main", token: "" },
       connected: false,
       files: {}, // { path: { content, sha, loaded } }
-      orderMap: {}, // { parentPath: ["name1", "name2", ...] }
+      orderMap: {},
       orderSha: null,
       bookmarks: [],
       bookmarksPath: DEFAULT_BM_PATH,
@@ -1361,14 +1464,14 @@
       previewVisible: window.innerWidth >= 768,
       writingMode: "horizontal",
       selectedTags: new Set(),
-      dragInfo: null, // { type: 'file'|'folder', path, parent, name }
+      dragInfo: null,
       createType: "file",
-      renameTarget: null, // { type, path }
+      renameTarget: null,
       moveTargetPath: null
     };
 
     /* =========================================================================
-       3. UTF-8 安全な Base64 ＆ GitHub REST API
+       3. UTF-8 安全な Base64 ＆ パスエンコード ＆ GitHub REST API
        ========================================================================= */
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
@@ -1380,20 +1483,27 @@
     }
 
     function base64ToUtf8(b64) {
-      const bin = atob(b64.replace(/\s/g, ""));
+      const cleaned = String(b64 || "").replace(/[\r\n\s]/g, "");
+      if (!cleaned) return "";
+      const bin = atob(cleaned);
       const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
       return new TextDecoder("utf-8").decode(bytes);
     }
 
-    function encPath(p) {
-      return p.split("/").map(encodeURIComponent).join("/");
+    /** 日本語フォルダ名や半角スペースを含むパスを安全にエンコード */
+    function encPath(path) {
+      return String(path).split("/").map(encodeURIComponent).join("/");
     }
 
+    /** GitHub API 共通呼び出し（GET時は必ず cache: 'no-store'・カスタムCache-Controlヘッダ不使用） */
     async function ghApi(endpoint, options = {}) {
       const { owner, repo, token } = state.config;
-      const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${endpoint}`, {
-        ...options,
+      const method = (options.method || "GET").toUpperCase();
+      const fetchOpts = {
+        method,
         headers: {
           "Authorization": `Bearer ${token}`,
           "Accept": "application/vnd.github+json",
@@ -1401,12 +1511,46 @@
           ...(options.body ? { "Content-Type": "application/json" } : {}),
           ...(options.headers || {})
         }
-      });
+      };
+      if (method === "GET") {
+        fetchOpts.cache = "no-store";
+      }
+      if (options.body) {
+        fetchOpts.body = options.body;
+      }
+
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${endpoint}`;
+      const res = await fetch(url, fetchOpts);
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.message || `GitHub API Error (${res.status})`);
+        const err = new Error(data.message || `GitHub API Error (${res.status})`);
+        err.status = res.status;
+        throw err;
       }
       return res.status === 204 ? null : res.json();
+    }
+
+    /** 最新本文取得：blob sha 経由（スペース入りパスやキャッシュに強い）→ 失敗時 /contents フォールバック */
+    async function fetchRemoteFileContent(path, knownSha = null) {
+      const { branch } = state.config;
+      if (knownSha) {
+        try {
+          const blob = await ghApi(`/git/blobs/${encodeURIComponent(knownSha)}`);
+          if (blob && typeof blob.content === "string") {
+            return {
+              content: blob.encoding === "base64" ? base64ToUtf8(blob.content) : blob.content,
+              sha: blob.sha || knownSha
+            };
+          }
+        } catch (e) {
+          console.warn("Blob fetch failed, falling back to /contents:", e);
+        }
+      }
+      const res = await ghApi(`/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`);
+      return {
+        content: res.encoding === "base64" ? base64ToUtf8(res.content) : (res.content || ""),
+        sha: res.sha
+      };
     }
 
     function isSystemFile(path) {
@@ -1424,34 +1568,33 @@
        4. 初期化・ローカルキャッシュ
        ========================================================================= */
     function initApp() {
-      // 外観復元
       const prefs = JSON.parse(localStorage.getItem(KEYS.PREFS) || "{}");
       setTheme(prefs.theme || "paper", false);
       setFont(prefs.font || "mincho", false);
       setFontSize(prefs.fontSize || 16, false);
       setWritingMode(prefs.writingMode || "horizontal", false);
+      // iPhone上部ぼやけ回避のデフォルトはモバイルで適度な余白（24px）
+      const defaultSpacer = prefs.topSpacer !== undefined ? prefs.topSpacer : 24;
+      setTopSpacer(defaultSpacer, false);
 
-      // フォルダ開閉状態・並び順復元
       const savedFolders = JSON.parse(localStorage.getItem(KEYS.FOLDERS) || "null");
       if (Array.isArray(savedFolders)) state.openFolders = new Set(savedFolders);
       state.orderMap = JSON.parse(localStorage.getItem(KEYS.ORDER) || "{}");
 
-      // GitHub設定復元
       const cfg = JSON.parse(localStorage.getItem(KEYS.CONFIG) || "null");
       if (cfg && cfg.owner && cfg.repo && cfg.token) {
         state.config = { branch: "main", ...cfg };
         state.connected = true;
         document.getElementById("btn-pull-sync").classList.remove("hidden");
-        loadLocalData();
-        syncFromGitHub();
+        loadLocalData(false);
+        syncFromGitHub(true);
       } else {
-        loadLocalData();
+        loadLocalData(true);
         setSyncStatus("local");
       }
 
       updatePreviewUI();
 
-      // Cmd+S / Ctrl+S 保存
       window.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
           e.preventDefault();
@@ -1459,7 +1602,6 @@
         }
       });
 
-      // コンテキストメニュー外クリックで閉じる
       document.addEventListener("click", (e) => {
         if (!e.target.closest("#context-menu") && !e.target.closest(".row-menu-trigger")) {
           hideContextMenu();
@@ -1467,7 +1609,7 @@
       });
     }
 
-    function loadLocalData() {
+    function loadLocalData(openFirst = true) {
       const rawFiles = JSON.parse(localStorage.getItem(KEYS.FILES) || "null");
       const src = rawFiles && Object.keys(rawFiles).length ? rawFiles : DEFAULT_FILES;
       state.files = {};
@@ -1482,8 +1624,10 @@
 
       renderTree();
       renderArchive();
-      const first = Object.keys(state.files).find(p => !isSystemFile(p));
-      if (first) openFile(first);
+      if (openFirst) {
+        const first = Object.keys(state.files).find(p => !isSystemFile(p));
+        if (first) openFile(first);
+      }
     }
 
     function persistLocal() {
@@ -1497,46 +1641,75 @@
     }
 
     /* =========================================================================
-       5. GitHub 同期（ツリー・並び順・記事アーカイブ）
+       5. GitHub 同期（最新ref -> commit -> tree sha 取得 & 強制最新本文取得）
        ========================================================================= */
-    async function syncFromGitHub() {
+    function handleManualSyncClick() {
+      if (!state.connected) {
+        openSettingsModal();
+        return;
+      }
+      if (state.unsaved) {
+        openConfirmModal(
+          "未保存の変更があります",
+          "現在編集中の未保存データを破棄して、GitHubから最新の内容を再取得しますか？",
+          () => syncFromGitHub(true)
+        );
+      } else {
+        syncFromGitHub(true);
+      }
+    }
+
+    async function syncFromGitHub(forceReloadCurrent = true) {
       if (!state.connected) return;
       setSyncStatus("syncing");
+      hideErrorBanner();
       try {
         const { branch } = state.config;
-        const treeRes = await ghApi(`/git/trees/${encodeURIComponent(branch)}?recursive=1&_t=${Date.now()}`);
+        // 1. ブランチの最新refを取得（iOSキャッシュ回避のため no-store）
+        const refRes = await ghApi(`/git/ref/heads/${encodeURIComponent(branch)}`);
+        const commitSha = refRes.object && refRes.object.sha;
+        if (!commitSha) throw new Error("ブランチの最新コミットSHAを取得できませんでした");
+
+        // 2. 最新コミットから tree sha を取得
+        const commitRes = await ghApi(`/git/commits/${encodeURIComponent(commitSha)}`);
+        const treeSha = commitRes.tree && commitRes.tree.sha;
+        if (!treeSha) throw new Error("最新のツリーSHAを取得できませんでした");
+
+        // 3. 全階層ツリーを取得
+        const treeRes = await ghApi(`/git/trees/${encodeURIComponent(treeSha)}?recursive=1`);
         const nextFiles = {};
         for (const item of (treeRes.tree || [])) {
           if (item.type === "blob") {
             const prev = state.files[item.path];
+            const sameSha = !!(prev && prev.sha === item.sha && prev.loaded);
             nextFiles[item.path] = {
-              content: prev && prev.sha === item.sha ? prev.content : "",
+              content: sameSha ? prev.content : "",
               sha: item.sha,
-              loaded: !!(prev && prev.sha === item.sha && prev.loaded)
+              loaded: sameSha
             };
           }
         }
         state.files = nextFiles;
 
-        // .workspace-order.json 読み込み
+        // .workspace-order.json 取得
         if (state.files[ORDER_FILE_PATH]) {
           try {
-            const ord = await ghApi(`/contents/${encPath(ORDER_FILE_PATH)}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`);
+            const ord = await fetchRemoteFileContent(ORDER_FILE_PATH, state.files[ORDER_FILE_PATH].sha);
             state.orderSha = ord.sha;
-            state.orderMap = JSON.parse(base64ToUtf8(ord.content)) || {};
+            state.orderMap = JSON.parse(ord.content) || {};
           } catch (e) {}
         }
 
-        // bookmarks.json または _data/bookmarks.json 読み込み
+        // bookmarks.json 取得
         const bmPath = state.files[DEFAULT_BM_PATH]
           ? DEFAULT_BM_PATH
           : (state.files["_data/bookmarks.json"] ? "_data/bookmarks.json" : DEFAULT_BM_PATH);
         state.bookmarksPath = bmPath;
         if (state.files[bmPath]) {
           try {
-            const bmRes = await ghApi(`/contents/${encPath(bmPath)}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`);
-            state.bookmarksSha = bmRes.sha;
-            const parsed = JSON.parse(base64ToUtf8(bmRes.content));
+            const bm = await fetchRemoteFileContent(bmPath, state.files[bmPath].sha);
+            state.bookmarksSha = bm.sha;
+            const parsed = JSON.parse(bm.content);
             state.bookmarks = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
           } catch (e) {}
         }
@@ -1545,18 +1718,20 @@
         renderTree();
         renderArchive();
 
+        // 現在開いているファイル（または最初のファイル）をGitHubから強制再取得して反映
         if (state.currentFile && state.files[state.currentFile]) {
-          await openFile(state.currentFile);
+          await openFile(state.currentFile, { forceRemote: forceReloadCurrent });
         } else {
           const first = Object.keys(state.files).find(p => !isSystemFile(p));
-          if (first) await openFile(first);
+          if (first) await openFile(first, { forceRemote: true });
           else clearEditor();
         }
 
         setSyncStatus("synced");
-        showToast("GitHubと同期しました", "success");
+        showToast("GitHubと最新同期しました", "success");
       } catch (err) {
         setSyncStatus("error");
+        showErrorBanner(`同期エラー: ${err.message}`);
         showToast(`同期エラー: ${err.message}`, "error");
       }
     }
@@ -1611,12 +1786,33 @@
         setSyncStatus("synced");
       } catch (err) {
         setSyncStatus("error");
-        showToast(`記事同期エラー: ${err.message}`, "error");
+        handleApiError("記事の保存", err);
       }
     }
 
+    function handleApiError(actionLabel, err) {
+      let msg = `${actionLabel}エラー: ${err.message}`;
+      if (err.status === 409 || err.status === 422) {
+        msg = `${actionLabel}失敗（競合・SHA不一致）: 別端末で更新されています。右上の同期ボタン（↻）で最新を取得してから保存してください。`;
+      } else if (err.status === 401 || err.status === 403) {
+        msg = `${actionLabel}失敗（認証エラー）: トークンの有効期限や Contents (Read and write) 権限を設定画面で確認してください。`;
+      } else if (err.status === 404) {
+        msg = `${actionLabel}失敗（404）: リポジトリ名・ブランチ名・ファイルパスを確認してください。`;
+      }
+      showErrorBanner(msg);
+      showToast(msg, "error");
+    }
+
+    function showErrorBanner(text) {
+      document.getElementById("error-banner-text").textContent = text;
+      document.getElementById("error-banner").classList.remove("hidden");
+    }
+    function hideErrorBanner() {
+      document.getElementById("error-banner").classList.add("hidden");
+    }
+
     /* =========================================================================
-       6. ツリー構築・カスタム並び替え・レンダリング
+       6. ツリー構築・並び替え・レンダリング
        ========================================================================= */
     function buildTree(paths) {
       const root = { folders: {}, files: [], fullPath: "" };
@@ -1675,7 +1871,6 @@
           row.style.paddingLeft = `${depth * 14 + 6}px`;
           row.draggable = true;
 
-          // PC Drag & Drop
           row.ondragstart = (e) => onItemDragStart(e, item, node.fullPath);
           row.ondragend = onItemDragEnd;
           row.ondragover = (e) => onItemDragOver(e, row, item);
@@ -1684,7 +1879,6 @@
 
           const isOpen = q ? true : state.openFolders.has(item.path);
 
-          // ラベル部分
           const label = document.createElement("div");
           label.className = "tree-label";
           if (item.type === "folder") {
@@ -1695,7 +1889,7 @@
               <span class="tree-name">${escHtml(item.name)}</span>
             `;
           } else {
-            label.onclick = () => openFile(item.path);
+            label.onclick = () => handleSelectFile(item.path);
             label.innerHTML = `
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;color:var(--text-muted);margin-left:14px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
               <span class="tree-name">${escHtml(item.name)}</span>
@@ -1703,12 +1897,10 @@
           }
           row.appendChild(label);
 
-          // 右側アクションボタン（常に表示・タッチしやすいサイズ）
           const btns = document.createElement("div");
           btns.className = "tree-row-btns";
 
           if (state.reorderMode) {
-            // 並び替えモード時：▲ ▼ ボタンを強調表示
             const up = document.createElement("button");
             up.className = "reorder-btn";
             up.textContent = "▲";
@@ -1726,7 +1918,6 @@
             btns.appendChild(up);
             btns.appendChild(dn);
           } else if (item.type === "folder") {
-            // フォルダ行：+File / +Folder / ⋯
             const addFile = document.createElement("button");
             addFile.className = "row-icon-btn";
             addFile.title = "このフォルダにファイルを作成";
@@ -1749,7 +1940,6 @@
             btns.appendChild(addDir);
             btns.appendChild(more);
           } else {
-            // ファイル行：移動 / ⋯
             const mv = document.createElement("button");
             mv.className = "row-icon-btn";
             mv.title = "別フォルダへ移動";
@@ -1795,7 +1985,6 @@
       renderTree();
     }
 
-    /* 並び順の変更（▲ / ▼ / D&D） */
     function getSiblingNames(parentPath) {
       const tree = buildTree(Object.keys(state.files));
       let node = tree;
@@ -1870,7 +2059,6 @@
         return;
       }
 
-      // 同じ親フォルダ内なら並び替え
       if (drag.parent === targetParent) {
         const names = getSiblingNames(targetParent).filter(n => n !== drag.name);
         let insertIdx = names.indexOf(targetItem.name);
@@ -1881,7 +2069,6 @@
         renderTree();
         await saveOrderToGitHub();
       } else if (drag.type === "file") {
-        // 別フォルダのアイテム上にドロップした場合はその親フォルダへ移動
         await moveFileToFolder(drag.path, targetParent);
       }
     }
@@ -1903,7 +2090,7 @@
     }
 
     /* =========================================================================
-       8. コンテキストメニュー（⋯）・移動・名前変更・作成・削除
+       8. コンテキストメニュー・移動・作成・名前変更・削除
        ========================================================================= */
     function openItemContextMenu(e, item, parentPath) {
       const menu = document.getElementById("context-menu");
@@ -1926,7 +2113,7 @@
 
       menu.classList.remove("hidden");
       const x = Math.min(e.clientX, window.innerWidth - 190);
-      const y = Math.min(e.clientY, window.innerHeight - 210);
+      const y = Math.min(e.clientY, window.innerHeight - 220);
       menu.style.left = `${Math.max(8, x)}px`;
       menu.style.top = `${Math.max(8, y)}px`;
     }
@@ -1935,7 +2122,6 @@
       document.getElementById("context-menu").classList.add("hidden");
     }
 
-    /* 別フォルダへ移動モーダル */
     function getAllFolderPaths() {
       const set = new Set();
       for (const path of Object.keys(state.files)) {
@@ -1986,14 +2172,21 @@
         return;
       }
 
-      // 未読み込みの場合は先に取得
-      if (state.connected && !state.files[oldPath].loaded) {
-        await openFile(oldPath);
-      }
-      const content = state.currentFile === oldPath
+      let content = state.currentFile === oldPath
         ? document.getElementById("editor-textarea").value
         : (state.files[oldPath].content || "");
-      const oldSha = state.files[oldPath].sha;
+      let oldSha = state.files[oldPath].sha;
+
+      if (state.connected && (!state.files[oldPath].loaded || state.currentFile !== oldPath)) {
+        try {
+          const remote = await fetchRemoteFileContent(oldPath, oldSha);
+          content = remote.content;
+          oldSha = remote.sha;
+        } catch (err) {
+          handleApiError("移動元ファイルの取得", err);
+          return;
+        }
+      }
 
       let newSha = null;
       if (state.connected) {
@@ -2004,7 +2197,7 @@
           setSyncStatus("synced");
         } catch (err) {
           setSyncStatus("error");
-          showToast(`移動エラー: ${err.message}`, "error");
+          handleApiError("ファイル移動", err);
           return;
         }
       }
@@ -2026,7 +2219,6 @@
       showToast(`「${fileName}」を移動しました`, "success");
     }
 
-    /* 新規作成 */
     function openCreateModal(type, parentPath) {
       state.createType = type;
       document.getElementById("create-modal-title").textContent = type === "folder" ? "新規フォルダ作成" : "新規ファイル作成";
@@ -2055,7 +2247,7 @@
             setSyncStatus("synced");
           } catch (err) {
             setSyncStatus("error");
-            showToast(`作成エラー: ${err.message}`, "error");
+            handleApiError("フォルダ作成", err);
             return;
           }
         }
@@ -2074,12 +2266,11 @@
         const segs = fullPath.split("/");
         for (let i = 1; i < segs.length; i++) state.openFolders.add(segs.slice(0, i).join("/"));
         closeModal("modal-create");
-        await openFile(fullPath);
+        await openFile(fullPath, { forceRemote: false });
         await saveCurrentFile();
       }
     }
 
-    /* 名前変更 */
     function openRenameModal(type, path) {
       state.renameTarget = { type, path };
       document.getElementById("rename-input").value = path.split("/").pop();
@@ -2100,9 +2291,15 @@
 
       if (target.type === "file") {
         if (state.files[newPath]) { showToast("同名のファイルが既にあります", "error"); return; }
-        if (state.connected && !state.files[target.path].loaded) await openFile(target.path);
-        const content = state.currentFile === target.path ? document.getElementById("editor-textarea").value : state.files[target.path].content;
-        const oldSha = state.files[target.path].sha;
+        let content = state.currentFile === target.path
+          ? document.getElementById("editor-textarea").value
+          : state.files[target.path].content;
+        let oldSha = state.files[target.path].sha;
+        if (state.connected && (!state.files[target.path].loaded || state.currentFile !== target.path)) {
+          const remote = await fetchRemoteFileContent(target.path, oldSha);
+          content = remote.content;
+          oldSha = remote.sha;
+        }
         let newSha = null;
         if (state.connected) {
           setSyncStatus("syncing");
@@ -2112,7 +2309,7 @@
             setSyncStatus("synced");
           } catch (err) {
             setSyncStatus("error");
-            showToast(`名前変更エラー: ${err.message}`, "error");
+            handleApiError("名前変更", err);
             return;
           }
         }
@@ -2123,28 +2320,37 @@
           document.getElementById("current-file-path").textContent = newPath;
         }
       } else {
-        // フォルダ配下の全ファイルを移動
         const prefix = target.path + "/";
         const targets = Object.keys(state.files).filter(p => p.startsWith(prefix));
-        for (const oldP of targets) {
-          const destP = newPath + "/" + oldP.slice(prefix.length);
-          const f = state.files[oldP];
-          let content = f.content;
-          if (state.connected && !f.loaded) {
-            const res = await ghApi(`/contents/${encPath(oldP)}?ref=${encodeURIComponent(state.config.branch)}`);
-            content = base64ToUtf8(res.content);
+        try {
+          if (state.connected) setSyncStatus("syncing");
+          for (const oldP of targets) {
+            const destP = newPath + "/" + oldP.slice(prefix.length);
+            const f = state.files[oldP];
+            let content = f.content;
+            let oldSha = f.sha;
+            if (state.connected && !f.loaded) {
+              const remote = await fetchRemoteFileContent(oldP, oldSha);
+              content = remote.content;
+              oldSha = remote.sha;
+            }
+            let newSha = null;
+            if (state.connected) {
+              newSha = await ghPutFile(destP, content, `Rename folder ${target.path} -> ${newPath}`);
+              if (oldSha) await ghDeleteFile(oldP, oldSha, `Delete old ${oldP}`);
+            }
+            delete state.files[oldP];
+            state.files[destP] = { content, sha: newSha, loaded: true };
+            if (state.currentFile === oldP) {
+              state.currentFile = destP;
+              document.getElementById("current-file-path").textContent = destP;
+            }
           }
-          let newSha = null;
-          if (state.connected) {
-            newSha = await ghPutFile(destP, content, `Rename folder ${target.path} -> ${newPath}`);
-            if (f.sha) await ghDeleteFile(oldP, f.sha, `Delete old ${oldP}`);
-          }
-          delete state.files[oldP];
-          state.files[destP] = { content, sha: newSha, loaded: true };
-          if (state.currentFile === oldP) {
-            state.currentFile = destP;
-            document.getElementById("current-file-path").textContent = destP;
-          }
+          if (state.connected) setSyncStatus("synced");
+        } catch (err) {
+          setSyncStatus("error");
+          handleApiError("フォルダ名変更", err);
+          return;
         }
         state.openFolders.delete(target.path);
         state.openFolders.add(newPath);
@@ -2155,7 +2361,6 @@
       showToast("名前を変更しました", "success");
     }
 
-    /* 削除 */
     function confirmDeleteItem(type, path) {
       const msg = type === "folder"
         ? `フォルダ「${path}」と中身のファイルをすべて削除しますか？`
@@ -2176,7 +2381,7 @@
           if (state.connected) setSyncStatus("synced");
         } catch (err) {
           setSyncStatus("error");
-          showToast(`削除エラー: ${err.message}`, "error");
+          handleApiError("削除", err);
           return;
         }
 
@@ -2194,32 +2399,57 @@
     /* =========================================================================
        9. エディタ・プレビュー・ルビ＆縦書き
        ========================================================================= */
-    async function openFile(path) {
+    function handleSelectFile(path) {
+      if (state.currentFile === path) {
+        toggleMobileDrawer(false);
+        return;
+      }
+      if (state.unsaved) {
+        openConfirmModal(
+          "未保存の変更があります",
+          `「${state.currentFile}」の未保存の変更を破棄して、別のファイルを開きますか？`,
+          () => openFile(path, { forceRemote: true })
+        );
+      } else {
+        openFile(path, { forceRemote: true });
+      }
+    }
+
+    /**
+     * ファイルを開く
+     * GitHub接続済みで未保存変更がない場合は、古いlocalStorageキャッシュを優先せず
+     * 必ずGitHubから最新本文（blob sha経由 / 失敗時 contents）を取得する。
+     */
+    async function openFile(path, options = {}) {
       if (!state.files[path]) return;
+      const forceRemote = options.forceRemote !== undefined ? options.forceRemote : true;
+
       state.currentFile = path;
       state.unsaved = false;
       document.getElementById("unsaved-dot").classList.add("hidden");
       document.getElementById("current-file-path").textContent = path;
+      renderTree();
+      toggleMobileDrawer(false);
 
       const f = state.files[path];
-      if (state.connected && !f.loaded) {
+      if (state.connected && forceRemote && f.sha) {
         setSyncStatus("syncing");
         try {
-          const res = await ghApi(`/contents/${encPath(path)}?ref=${encodeURIComponent(state.config.branch)}&_t=${Date.now()}`);
-          f.content = base64ToUtf8(res.content);
-          f.sha = res.sha;
+          const remote = await fetchRemoteFileContent(path, f.sha);
+          f.content = remote.content;
+          f.sha = remote.sha;
           f.loaded = true;
+          persistLocal();
           setSyncStatus("synced");
         } catch (err) {
           setSyncStatus("error");
-          showToast(`読み込みエラー: ${err.message}`, "error");
+          handleApiError("ファイル読み込み", err);
           return;
         }
       }
-      document.getElementById("editor-textarea").value = f.content;
+
+      document.getElementById("editor-textarea").value = f.content || "";
       updateStatsAndPreview();
-      renderTree();
-      toggleMobileDrawer(false);
     }
 
     function clearEditor() {
@@ -2262,6 +2492,7 @@
       }
 
       setSyncStatus("syncing");
+      hideErrorBanner();
       try {
         state.files[path].sha = await ghPutFile(path, content, `Update ${path}`, state.files[path].sha);
         state.unsaved = false;
@@ -2271,7 +2502,7 @@
         showToast("GitHubへ保存しました", "success");
       } catch (err) {
         setSyncStatus("error");
-        showToast(`保存エラー: ${err.message}`, "error");
+        handleApiError("保存", err);
       }
     }
 
@@ -2510,7 +2741,7 @@
       localStorage.setItem(KEYS.CONFIG, JSON.stringify(state.config));
       document.getElementById("btn-pull-sync").classList.remove("hidden");
       closeModal("modal-settings");
-      await syncFromGitHub();
+      await syncFromGitHub(true);
     }
 
     function clearGitHubConfig() {
@@ -2518,8 +2749,9 @@
       state.config = { owner: "", repo: "", branch: "main", token: "" };
       state.connected = false;
       document.getElementById("btn-pull-sync").classList.add("hidden");
+      hideErrorBanner();
       closeModal("modal-settings");
-      loadLocalData();
+      loadLocalData(true);
       setSyncStatus("local");
       showToast("GitHub設定をクリアしました");
     }
@@ -2546,12 +2778,21 @@
       if (save) savePrefs();
     }
 
+    function setTopSpacer(px, save = true) {
+      const val = Number(px) || 0;
+      document.documentElement.style.setProperty("--header-top-spacer", `${val}px`);
+      document.querySelectorAll("[data-spacer-opt]").forEach(b => b.classList.toggle("active", Number(b.dataset.spacerOpt) === val));
+      if (save) savePrefs();
+    }
+
     function savePrefs() {
+      const activeSpacerBtn = document.querySelector("[data-spacer-opt].active");
       localStorage.setItem(KEYS.PREFS, JSON.stringify({
         theme: document.documentElement.getAttribute("data-theme"),
         font: document.documentElement.getAttribute("data-font"),
         fontSize: Number(document.getElementById("font-size-slider").value),
-        writingMode: state.writingMode
+        writingMode: state.writingMode,
+        topSpacer: activeSpacerBtn ? Number(activeSpacerBtn.dataset.spacerOpt) : 24
       }));
     }
 
@@ -2570,7 +2811,7 @@
       el.className = `toast ${type}`;
       el.textContent = msg;
       c.appendChild(el);
-      setTimeout(() => el.remove(), 2800);
+      setTimeout(() => el.remove(), 3400);
     }
 
     function escHtml(s) {
