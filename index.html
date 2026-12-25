@@ -2,7 +2,7 @@
 <html lang="ja" data-theme="paper" data-font="mincho">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -108,6 +108,7 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       background-color: var(--bg-header);
       color: var(--text-main);
       font-family: var(--ui-font);
@@ -143,7 +144,8 @@
     .app-header {
       background-color: var(--bg-header);
       border-bottom: 1px solid var(--border);
-      padding-top: env(safe-area-inset-top);
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       flex-shrink: 0;
       z-index: 30;
     }
@@ -418,6 +420,7 @@
     .tree-scroll {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 6px 6px 24px;
     }
 
@@ -577,6 +580,7 @@
       line-height: var(--editor-lh);
       padding: 18px 16px 28px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       tab-size: 2;
     }
     @media (min-width: 768px) {
@@ -636,6 +640,7 @@
     .preview-scroll {
       flex: 1;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 20px;
     }
 
@@ -660,42 +665,42 @@
     .preview-content h2 { font-size: 1.2em; margin: 0.6em 0 0.35em; }
     .preview-content h3 { font-size: 1.08em; margin: 0.5em 0 0.3em; }
     .preview-content p { margin: 0 0 0.7em; }
-    .preview-content.vertical p { margin: 0 0 0 0.7em; }
-    .preview-content blockquote { border-left: 3px solid var(--accent); padding-left: 0.8em; margin: 0.6em 0; color: var(--text-muted); }
-    .preview-content.vertical blockquote { border-left: none; border-top: 3px solid var(--accent); padding: 0.8em 0 0; margin: 0 0.6em; }
-    .preview-content code { font-family: var(--mono-font); font-size: 0.88em; background-color: var(--bg-input); padding: 0.1em 0.35em; border-radius: 4px; }
-    .preview-content pre { background-color: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
-    .preview-content ruby rt { font-size: 0.55em; color: var(--text-muted); }
-    .bouten {
-      text-emphasis: filled sesame;
-      -webkit-text-emphasis: filled sesame;
-      text-emphasis-position: over right;
-      -webkit-text-emphasis-position: over right;
-    }
-
-    /* スマホ下部クイック入力ツールバー（safe-area-inset-bottom対応） */
+    /* スマホ下部クイック入力ツールバー（iPhone幅375pxでも見切れず均等配置） */
     .quick-toolbar {
       background-color: var(--bg-header);
       border-top: 1px solid var(--border);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 4px;
       overflow-x: auto;
       flex-shrink: 0;
     }
     .quick-toolbar::-webkit-scrollbar { display: none; }
 
     .qt-btn {
-      padding: 6px 10px;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 7px 2px;
       border-radius: 7px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-main);
       font-size: 12px;
       font-weight: 600;
+      text-align: center;
       white-space: nowrap;
-      flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+      .quick-toolbar {
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .qt-btn {
+        flex: 0 0 auto;
+        padding: 6px 12px;
+      }
     }
     .qt-btn:active { background-color: var(--bg-active); }
     .qt-btn.accent { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
@@ -751,6 +756,7 @@
     .archive-scroll {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 14px;
       padding-bottom: calc(20px + env(safe-area-inset-bottom));
     }
@@ -1067,7 +1073,6 @@
           <button class="qt-btn" onclick="insertRuby()">ルビ</button>
           <button class="qt-btn" onclick="insertSnippet('《《','》》','強調')">傍点</button>
           <button class="qt-btn" onclick="toggleVerticalQuick()">縦書き</button>
-          <button class="qt-btn accent" onclick="saveCurrentFile()">保存</button>
         </div>
       </div>
     </section>
